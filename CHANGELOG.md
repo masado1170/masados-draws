@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04
+
+TOP Draws:
+- Fixed a reaction that could randomly freeze Minion.
+- Conga line spots are spread out more.
+- Tank mitigation: adds Paladin sets (including Paladin with Warrior, Dark Knight or Gunbreaker) and more Dark Knight and Gunbreaker presses, and retimes several existing Warrior, Dark Knight and Gunbreaker presses.
+- Adds tank LB3 for Cosmo Memory and Magic Number, and Warrior Onslaught and potion timings.
+
 ## 2026-11-27
 
 TOP Draws:
