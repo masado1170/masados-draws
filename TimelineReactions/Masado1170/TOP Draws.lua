@@ -1508,6 +1508,176 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"77fa28d5-1013-ee55-9a24-c0b9f88c20cf",
+									true,
+								},
+								
+								{
+									"6184f77e-bb18-0906-bb50-aae02b9f38c0",
+									true,
+								},
+								
+								{
+									"bdbed47d-8287-80d6-8640-94dfebe1df11",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "ba3dc3a1-271f-28ec-afce-b04f19f12ef4",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "77fa28d5-1013-ee55-9a24-c0b9f88c20cf",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Event",
+							comparator = 2,
+							eventCountdownTime = 1.5,
+							name = "Countdown 1.5s",
+							uuid = "6184f77e-bb18-0906-bb50-aae02b9f38c0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "bdbed47d-8287-80d6-8640-94dfebe1df11",
+							version = 3,
+						},
+					},
+				},
+				eventType = 16,
+				mechanicTime = 3.4,
+				name = "[Tank Mit] PLD P1 Prepull - Buddy Mit (Intervention OT)",
+				timelineIndex = 1,
+				uuid = "3b36ccab-4aa1-b96f-b17d-606f780db9ac",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"7bed6b97-f150-ac0b-a7e9-561c63477694",
+									true,
+								},
+								
+								{
+									"e5b85428-ee13-45f1-b061-e24ffd4f97d2",
+									true,
+								},
+								
+								{
+									"e5a43492-1b80-959e-a15d-7d732ee92475",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Potion",
+							name = "Potion",
+							uuid = "16a9db6c-4891-9ee6-967e-b1ea8ea10ad8",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "7bed6b97-f150-ac0b-a7e9-561c63477694",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "e5b85428-ee13-45f1-b061-e24ffd4f97d2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no potion of mine in the last 60 s\nreturn not (data.topWarPot ~= nil and Now() - data.topWarPot < 60000)",
+							name = "No potion in 60 s",
+							uuid = "e5a43492-1b80-959e-a15d-7d732ee92475",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 3.4,
+				name = "[WAR Opt] Potion Opener",
+				throttleTime = 1500,
+				timeRange = true,
+				timelineIndex = 1,
+				timerEndOffset = 2.6,
+				timerStartOffset = -2.9,
+				uuid = "c45e8369-50a3-3a52-9196-d82b790c9eb1",
+				version = 2,
+			},
+		},
 	}, 
 	[3] = 
 	{
@@ -1761,7 +1931,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- NAUR Party Roster (shared by the TEA/UCOB/UWU NAUR settings windows and TOP; same block in each, newest version wins).\n-- v7 (2026-11-15): the window is \"Party Roster\" (everyone's roster, not NAUR's). Seating is by role everywhere (phys R1,\n-- caster R2), except TOP (map 1122) with the NA region, which seats the caster R1 and phys ranged R2. The Region combo\n-- shows in TOP only. Everything else is as v6.\n-- v8 (2026-11-23): in TOP the Region follows the Preset by itself (no combo), and R1/R2 follow its rule even in a saved roster.\n-- Seats by NAUR rules (Regen H1, Shield H2, melee M1/M2, phys R1, caster R2), editable, saved per party.\n-- Same API as Anyone's roster; falls back to Anyone's roster when off or without 8 members.\nif not NAUR_Roster or (NAUR_Roster.version or 0) < 9 then\n local old = NAUR_Roster\n local R = { version = 9, slots = { \"T1\", \"T2\", \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" } }\n R.folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\n R.path = R.folder .. [[NAUR-Roster.lua]]\n local saved = FileExists(R.path) and FileLoad(R.path)\n if type(saved) ~= \"table\" then saved = {} end\n R.enabled = saved.enabled ~= false\n R.REGIONS = { \"NA\", \"Elemental\", \"OCE\", \"LPDU\", \"Mana\" }\n R.region = \"NA\"\n for _, name in ipairs(R.REGIONS) do if saved.region == name then R.region = name end end\n function R.inTop() return Player ~= nil and Player.localmapid == 1122 end\n R.records = type(saved.records) == \"table\" and saved.records or {}\n R.show = old and old.show or false\n R.openedMap = old and old.openedMap\n R.lastDraw = old and old.lastDraw\n function R.save()\n  if not FolderExists(R.folder) then FolderCreate(R.folder) end\n  FileSave(R.path, { enabled = R.enabled, records = R.records, region = R.region })\n end\n local function anyone() return AnyoneCore and AnyoneCore[\"Roster\"] end\n local TANK = { [1] = true, [3] = true, [19] = true, [21] = true, [32] = true, [37] = true }\n local HEALER = { [6] = true, [24] = true, [28] = true, [33] = true, [40] = true }\n local REGEN = { [6] = true, [24] = true, [33] = true }\n local MELEE = { [2] = true, [4] = true, [20] = true, [22] = true, [29] = true, [30] = true, [34] = true, [39] = true, [41] = true }\n local PHYS = { [5] = true, [23] = true, [31] = true, [38] = true }\n local function partyList()\n  local rows = {}\n  for k, e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n   if e and e.id then\n    local key = e.guid and tostring(e.guid) or e.name\n    if key then rows[#rows + 1] = { order = tonumber(k) or e.id, id = e.id, guid = key, key = key, job = e.job, name = e.name or \"?\" } end\n   end\n  end\n  table.sort(rows, function(a, b) return a.order < b.order end)\n  return rows\n end\n function R.autofill(list)\n  local bySlot, used = {}, {}\n  local function put(slot, row) if row and not bySlot[slot] and not used[row] then bySlot[slot] = row; used[row] = true end end\n  local tanks, healers, melee, ranged = {}, {}, {}, {}\n  for _, row in ipairs(list) do\n   if TANK[row.job] then tanks[#tanks + 1] = row\n   elseif HEALER[row.job] then healers[#healers + 1] = row\n   elseif MELEE[row.job] then melee[#melee + 1] = row\n   elseif row.job then ranged[#ranged + 1] = row end\n  end\n  table.sort(healers, function(a, b)\n   local ra, rb = REGEN[a.job] and 0 or 1, REGEN[b.job] and 0 or 1\n   if ra ~= rb then return ra < rb end\n   return a.order < b.order\n  end)\n  table.sort(ranged, function(a, b)\n   local pa, pb = PHYS[a.job] and 0 or 1, PHYS[b.job] and 0 or 1\n   -- TOP with the NA region: the caster takes R1 and physical ranged R2. Everywhere else physical ranged takes R1.\n   if pa ~= pb then if R.inTop() and R.region == \"NA\" then return pa > pb end return pa < pb end\n   return a.order < b.order\n  end)\n  put(\"T1\", tanks[1]); put(\"T2\", tanks[2])\n  put(\"H1\", healers[1]); put(\"H2\", healers[2])\n  put(\"M1\", melee[1]); put(\"M2\", melee[2])\n  put(\"R1\", ranged[1]); put(\"R2\", ranged[2])\n  for _, slot in ipairs(R.slots) do\n   if not bySlot[slot] then\n    for _, row in ipairs(list) do if not used[row] then put(slot, row) break end end\n   end\n  end\n  return bySlot\n end\n function R.build()\n  if R.inTop() and R.presetOf then local p = R.presetOf() if p and p ~= R.region then R.region = p end end\n  local list = partyList()\n  local map = Player and Player.localmapid\n  -- v9 (2026-11-23): a dead player drops out of the Party group list. Keep the last full roster while everyone visible is in it.\n  if #list ~= 8 then\n   local last = R.lastFull\n   if last == nil or last.map ~= map or #list == 0 then return nil end\n   for _, row in ipairs(list) do if not last.s.byKey[row.key] then return nil end end\n   return last.s\n  end\n  local keys = {}\n  for i, row in ipairs(list) do keys[i] = row.key end\n  table.sort(keys)\n  local party = table.concat(keys, \",\")\n  local rec, bySlot = R.records[party], nil\n  if type(rec) == \"table\" then\n   bySlot = {}\n   local taken = {}\n   for _, slot in ipairs(R.slots) do\n    for _, row in ipairs(list) do\n     if row.key == rec[slot] and not taken[row] then bySlot[slot] = row; taken[row] = true end\n    end\n    if not bySlot[slot] then bySlot = nil break end\n   end\n   if not bySlot then rec = nil end\n  else\n   rec = nil\n  end\n  bySlot = bySlot or R.autofill(list)\n  if R.inTop() and bySlot.R1 and bySlot.R2 then\n   local p1, p2 = PHYS[bySlot.R1.job] and true or false, PHYS[bySlot.R2.job] and true or false\n   if p1 ~= p2 and p1 ~= (R.region ~= \"NA\") then bySlot.R1, bySlot.R2 = bySlot.R2, bySlot.R1 end\n  end\n  local s = { party = party, list = list, bySlot = bySlot, byId = {}, byKey = {}, saved = rec ~= nil, members = {} }\n  for _, slot in ipairs(R.slots) do\n   local row = bySlot[slot]\n   if not row then return nil end\n   row.slot = slot\n   s.byId[row.id] = row\n   s.byKey[row.key] = row\n   s.members[slot] = { guid = row.guid, job = row.job, name = row.name, id = row.id }\n  end\n  R.lastFull = { s = s, map = map }\n  return s\n end\n function R.state()\n  if not R.enabled then return nil end\n  local now = os.clock()\n  if not R.cache or now - R.cache.t > 0.5 or now < R.cache.t then R.cache = { t = now, s = R.build() } end\n  return R.cache.s\n end\n function R.current() local s = R.state() if s then return s end local a = anyone() return a and a.current() end\n function R.members() local s = R.state() if s then return s.members end local a = anyone() return a and a.members() end\n function R.idOf(slot)\n  local s = R.state()\n  if s then local row = s.bySlot[slot] return row and row.id end\n  local a = anyone() return a and a.idOf(slot)\n end\n function R.entOf(slot)\n  local s = R.state()\n  if s then\n   local row = s.bySlot[slot]\n   if not row then return nil end\n   local me = TensorCore.mGetPlayer()\n   if me and me.id == row.id then return me end\n   return TensorCore.mGetEntity(row.id)\n  end\n  local a = anyone() return a and a.entOf(slot)\n end\n function R.slotOf(x)\n  local s = R.state()\n  if s then\n   local row = (type(x) == \"number\" and s.byId[x]) or s.byKey[tostring(x)]\n   return row and row.slot\n  end\n  local a = anyone() return a and a.slotOf(x)\n end\n function R.mySlot()\n  local s = R.state()\n  if s then\n   local me = TensorCore.mGetPlayer()\n   local row = me and s.byId[me.id]\n   return row and row.slot\n  end\n  local a = anyone() return a and a.mySlot()\n end\n function R.isReady()\n  local s = R.state()\n  if s then\n   for _, slot in ipairs(R.slots) do if not R.entOf(slot) then return false end end\n   return true\n  end\n  local a = anyone() return a and a.isReady()\n end\n local function recordOf(s)\n  local rec = {}\n  for _, slot in ipairs(R.slots) do rec[slot] = s.bySlot[slot].key end\n  return rec\n end\n local JOBNAME = { [1] = \"Gladiator\", [2] = \"Pugilist\", [3] = \"Marauder\", [4] = \"Lancer\", [5] = \"Archer\", [6] = \"Conjurer\",\n  [7] = \"Thaumaturge\", [19] = \"Paladin\", [20] = \"Monk\", [21] = \"Warrior\", [22] = \"Dragoon\", [23] = \"Bard\", [24] = \"WhiteMage\",\n  [25] = \"BlackMage\", [26] = \"Arcanist\", [27] = \"Summoner\", [28] = \"Scholar\", [29] = \"Rogue\", [30] = \"Ninja\", [31] = \"Machinist\",\n  [32] = \"DarkKnight\", [33] = \"Astrologian\", [34] = \"Samurai\", [35] = \"RedMage\", [36] = \"BlueMage\", [37] = \"Gunbreaker\",\n  [38] = \"Dancer\", [39] = \"Reaper\", [40] = \"Sage\", [41] = \"Viper\", [42] = \"Pictomancer\" }\n local LABEL = { T1 = \"MT\", T2 = \"OT\", H1 = \"H1\", H2 = \"H2\", M1 = \"M1\", M2 = \"M2\", R1 = \"R1\", R2 = \"R2\" }\n -- Job icons ship with the profile: LuaMods\\TensorReactions\\Images\\NAURRoster\\<Job>.png (no addon needed).\n R.icons = {}\n function R.drawIcon(job, size)\n  local path = R.icons[job]\n  if path == nil then\n   local name = JOBNAME[job]\n   path = name and (GetLuaModsPath() .. [[TensorReactions\\Images\\NAURRoster\\]] .. name .. \".png\") or false\n   if path and not FileExists(path) then path = false end\n   R.icons[job] = path\n  end\n  if path then GUI:Image(path, size, size) end\n end\n local function roleColor(slot)\n  local c = slot:sub(1, 1)\n  if c == \"T\" then return 0.45, 0.62, 1.00 elseif c == \"H\" then return 0.40, 0.82, 0.40 end\n  return 0.95, 0.38, 0.38\n end\n local function swap(s, a, b)\n  if not a or not b or a == b then return end\n  local rec = recordOf(s)\n  rec[a], rec[b] = rec[b], rec[a]\n  R.records[s.party] = rec\n  R.save()\n  R.cache = nil\n end\n function R.draw()\n  -- Open once on entering the instance: a new map, or the profile wasn't drawing for a while (we were outside).\n  local now = os.clock()\n  local map = Player and Player.localmapid\n  if map and map ~= R.openedMap then R.show = true end -- v6 (2026-11-13): auto-open only when entering the instance, not after a wipe/reset gap\n  R.openedMap = map or R.openedMap\n  R.lastDraw = now\n  if not R.show then R.drag = nil return end\n  local visible, open = GUI:Begin(\"Party Roster###NAURPartyRoster\", true, GUI.WindowFlags_AlwaysAutoResize)\n  if visible then\n   local s = R.enabled and R.state()\n   GUI:PushStyleVar(GUI.StyleVar_FrameRounding, 6)\n   GUI:PushStyleColor(GUI.Col_Button, 0.20, 0.22, 0.32, 1)\n   GUI:PushStyleColor(GUI.Col_ButtonHovered, 0.20, 0.22, 0.32, 1)\n   GUI:PushStyleColor(GUI.Col_ButtonActive, 0.20, 0.22, 0.32, 1)\n   GUI:Button(\"Roster##NAURRosterPill\")\n   GUI:PopStyleColor(3)\n   GUI:SameLine()\n   if not R.enabled then\n    GUI:Text(\"Off - the draws use Anyone's Party Roster.\")\n   elseif not s then\n    GUI:Text(\"Waiting for 8 party members (Anyone's roster until then).\")\n   elseif s.saved then\n    GUI:Text(\"Saved roster for this party.\")\n   else\n    GUI:Text(\"New party - seated by \" .. (R.inTop() and (R.region .. \" rules\") or \"role\") .. \". Confirm or adjust.\")\n   end\n   local on, onChanged = GUI:Checkbox(\"Use this roster##NAURRosterOn\", R.enabled)\n   if onChanged then R.enabled = on; R.cache = nil; R.save() end\n   if GUI:IsItemHovered() then GUI:SetTooltip(\"Off: the draws use Anyone's Party Roster.\") end\n   GUI:SameLine()\n   if GUI:Button(\"Anyone's roster##NAURRosterAnyone\") and AnyoneCore and AnyoneCore.RosterPopup and AnyoneCore.RosterPopup.openManual then\n    AnyoneCore.RosterPopup.openManual()\n   end\n   if R.inTop() then\n    GUI:Text(\"Region: \" .. tostring(R.region) .. \" (follows the Preset)\")\n    if GUI:IsItemHovered() then GUI:SetTooltip(\"NA: caster R1, physical ranged R2.\\nElemental, OCE, LPDU, Mana: physical ranged R1, caster R2.\") end\n   end\n   if s then\n    local W, H = 320, 34\n    local mx, my = GUI:GetMousePos()\n    local rects = {}\n    for _, slot in ipairs(R.slots) do\n     local row = s.bySlot[slot]\n     local x, y = GUI:GetCursorScreenPos()\n     rects[slot] = { x, y, x + W, y + H }\n     local over = R.drag and R.drag ~= slot and mx and mx >= x and mx <= x + W and my >= y and my <= y + H\n     local base = (R.drag == slot and 0.24) or (over and 0.30) or 0.14\n     GUI:PushStyleColor(GUI.Col_Button, base, base, base + 0.03, 1)\n     GUI:PushStyleColor(GUI.Col_ButtonHovered, 0.20, 0.20, 0.24, 1)\n     GUI:PushStyleColor(GUI.Col_ButtonActive, 0.24, 0.24, 0.28, 1)\n     GUI:Button(\"##NAURRosterRow\" .. slot, W, H)\n     GUI:PopStyleColor(3)\n     if GUI:IsItemActive() and GUI:IsMouseDragging(0) then R.drag = R.drag or slot end\n     if GUI:IsItemHovered() and not R.drag then GUI:SetTooltip(row.name) end\n     if GUI:IsItemClicked(1) then R.pick = slot; GUI:OpenPopup(\"NAURRosterPick\") end\n     local r, g, b = roleColor(slot)\n     GUI:SetCursorScreenPos(x + 14, y + 9)\n     GUI:TextColored(r, g, b, 1, LABEL[slot])\n     if row.job then\n      GUI:SetCursorScreenPos(x + 50, y + 4)\n      R.drawIcon(row.job, 26)\n     end\n     GUI:SetCursorScreenPos(x + 88, y + 9)\n     GUI:Text(JOBNAME[row.job] or tostring(row.job))\n     GUI:SetCursorScreenPos(x, y + H + 5)\n    end\n    GUI:Dummy(W, 1)\n    if R.drag and not GUI:IsMouseDown(0) then\n     for slot, rc in pairs(rects) do\n      if mx and mx >= rc[1] and mx <= rc[3] and my >= rc[2] and my <= rc[4] then swap(s, R.drag, slot) break end\n     end\n     R.drag = nil\n    end\n    if GUI:BeginPopup(\"NAURRosterPick\") then\n     GUI:Text((LABEL[R.pick] or \"?\") .. \" is:\")\n     for _, row in ipairs(s.list) do\n      local a, c = GUI:Selectable((JOBNAME[row.job] or \"?\") .. \"  \" .. row.name .. \"##NAURPick\" .. row.key, row.slot == R.pick)\n      if (c == nil and a) or c then swap(s, R.pick, row.slot); GUI:CloseCurrentPopup() end\n     end\n     GUI:EndPopup()\n    end\n    if GUI:Button(\"Default Order##NAURRosterAuto\", 104, 26) then R.records[s.party] = nil; R.save(); R.cache = nil end\n    if GUI:IsItemHovered() then GUI:SetTooltip(\"Forget this party's saved roster and seat by role (TOP: by the Region).\") end\n    GUI:SameLine()\n    if GUI:Button(\"Confirm##NAURRosterSave\", 104, 26) then R.records[s.party] = recordOf(s); R.save(); R.cache = nil; R.show = false; R.drag = nil end\n    GUI:SameLine()\n    if GUI:Button(\"Show labels##NAURRosterLabels\", 104, 26) and AnyoneCore and AnyoneCore.addTimedWorldTextOnEnt then\n     for _, slot in ipairs(R.slots) do AnyoneCore.addTimedWorldTextOnEnt(5000, LABEL[slot], s.bySlot[slot].id, 0xFFFFFFFF, true, 1.8, 0.3) end\n    end\n    GUI:TextColored(0.55, 0.55, 0.6, 1, \"Drag a row onto another to swap. Right-click for a direct pick.\")\n   end\n   GUI:PopStyleVar(1)\n  end\n  GUI:End()\n  if open == false then R.show = false; R.drag = nil end\n end\n setmetatable(R, { __index = function(_, k) local a = anyone() return a and a[k] end })\n NAUR_Roster = R\nend\nNAUR_Roster.draw()\n\n-- [Looper] Options settings, saved to LuaMods\\TensorReactions\\TopLooperSettings.lua.\nlocal cfg = data.topLooperSettings\nif cfg == nil or cfg.version ~= 41 then\n    cfg = {\n        version = 41,\n        path = GetLuaModsPath() .. [[TensorReactions\\TopLooperSettings.lua]],\n        -- Distances and the angle are measured from the guide's slides.\n        defaults = {\n            -- All mechanics\n            rosterOpen = true, labelSize = 2, tts = true, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            -- P1\n            arrow = true, nextRing = true, callouts = true, topUp = true,\n            tetherRadius = 16, tetherAngle = 7, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true,\n            -- Mana: arrow to my Wave Cannon Kyrios spot after Pantokrator.\n            kyrArrow = true,\n            -- P2\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            -- Which Party Synergy stack flexes: the strat's rule, or always the one closest to / furthest from the eye.\n            synFlexRule = \"Strat default\",\n            -- P3\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = true, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            -- P5\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            -- P6\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            -- Boss attack draws, from the game's own AOE data\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            -- Line colour for the \"Tether\" style (the user, 2026-11-15; it used to come out white).\n            tetherColor = \"Red\",\n            -- Guide style per mechanic, like Frog Draws: \"Arrow\" or \"Tether\" (a line from me to the spot).\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n        values = {},\n    }\n    cfg.STYLE_KEYS = { \"stLoop\", \"stSyn\", \"stLim\", \"stInt\", \"stHel\", \"stMon\", \"stDel\", \"stSig\", \"stOme\", \"stExa\", \"stUwc\", \"stClk\" }\n    -- Tether line colours (ABGR). Every colour slot of the line drawer gets the same one: with a white outline slot the\n    -- line came out white.\n    cfg.TETHER_COLOR_NAMES = { \"Red\", \"Orange\", \"Yellow\", \"Green\", \"Cyan\", \"Blue\", \"Magenta\", \"White\" }\n    cfg.TETHER_COLORS = { Red = 0xFF0000FF, Orange = 0xFF0088FF, Yellow = 0xFF00FFFF, Green = 0xFF00FF00, Cyan = 0xFFFFFF00,\n                          Blue = 0xFFFF0000, Magenta = 0xFFFF00FF, White = 0xFFFFFFFF }\n    -- Stands in for a script's arrow drawer: the usual arrow, or with that mechanic set to \"Tether\", a red line from me to the\n    -- spot. The arrow's start, heading and length give the spot (game heading: 0 south, pi/2 east). Reads the live setting.\n    function cfg.styledArrow(key, real)\n        local proxy = {}\n        function proxy.addArrow(_, x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            local live = data.topLooperSettings\n            if live and live.values[key] == \"Tether\" then\n                local reach = length + tipLength\n                local colors = live.TETHER_COLORS or {}\n                local color = colors[live.values.tetherColor] or 0xFF0000FF\n                live.tetherDrawers = live.tetherDrawers or {}\n                local drawer = live.tetherDrawers[color]\n                if drawer == nil then\n                    local overlay = Argus2 and Argus2.RenderFlags and Argus2.RenderFlags.FLAG_RENDER_OVERLAY or 0\n                    drawer = TensorCore.getCachedDrawer(color, color, color, color, 2, 0, overlay)\n                    live.tetherDrawers[color] = drawer\n                end\n                drawer:addLine(x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3)\n            else\n                real:addArrow(x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            end\n        end\n        return proxy\n    end\n    local loaded = FileExists(cfg.path) and FileLoad(cfg.path)\n    if type(loaded) ~= \"table\" then loaded = {} end\n    for key, default in pairs(cfg.defaults) do\n        if type(loaded[key]) == type(default) then\n            cfg.values[key] = loaded[key]\n        else\n            cfg.values[key] = default\n        end\n    end\n    data.topLooperSettings = cfg\n    -- Who's who for the flex. Sometimes a pull starts with only me in the party list, so the Roster never gets ready:\n    -- then match its saved jobs to the players around me and do the same flex here.\n    cfg.rosterView = function(Roster, me)\n        if Roster.isReady() and not (Roster.state and Roster.state()) then\n            return { ready = true, groups = Roster.groups, idOf = Roster.idOf, slotOf = Roster.slotOf,\n                     resolveFlex = Roster.resolveFlex, mySlot = Roster.mySlot,\n                     publish = function(key, byId)\n                         Roster.pull.set(key, byId)\n                         return Roster.my(key)\n                     end }\n        end\n        local saved = Roster.current()\n        local naur = Roster.state and Roster.state()\n        if naur then\n            saved = { members = {}, jobs = {} }\n            for slot, row in pairs(naur.bySlot) do saved.members[row.key] = slot; saved.jobs[row.key] = row.job end\n        end\n        if saved == nil or saved.members == nil or saved.jobs == nil then return nil end\n        local slotOfJob = {}\n        for guid, slot in pairs(saved.members) do\n            if saved.jobs[guid] == nil then return nil end\n            slotOfJob[saved.jobs[guid]] = slot\n        end\n        local ids, slots, count = {}, {}, 0\n        local function add(id, job)\n            local slot = slotOfJob[job]\n            if slot and ids[slot] == nil then\n                ids[slot], slots[id] = id, slot\n                count = count + 1\n            end\n        end\n        add(me.id, me.job)\n        for id, e in pairs(TensorCore.entityList(\"type=1,chartype=4\")) do\n            add(id, e.job)\n        end\n        if count ~= 8 then return nil end\n        local view = { ready = false }\n        function view.idOf(slot) return ids[slot] end\n        function view.slotOf(id) return slots[id] end\n        function view.mySlot() return slots[me.id] end\n        function view.publish(_, byId) return byId[me.id] end\n        function view.groups(name)\n            if name == \"g1\" then return { ids.T1, ids.M1, ids.R1, ids.H1 } end\n            return { ids.T2, ids.M2, ids.R2, ids.H2 }\n        end\n        -- In a group holding the same line twice, the higher priority player swaps across.\n        function view.resolveFlex(args)\n            local rank, i = {}, 0\n            for slot in args.prio:gmatch(\"%S+\") do\n                i = i + 1\n                rank[ids[slot]] = i\n            end\n            local function movers(list)\n                local seen, moved = {}, {}\n                for _, id in ipairs(list) do\n                    local line = args.attrOf[id]\n                    if seen[line] then\n                        moved[#moved + 1] = rank[id] < rank[seen[line]] and id or seen[line]\n                    else\n                        seen[line] = id\n                    end\n                end\n                return moved\n            end\n            local one, two = movers(args.groups.g1), movers(args.groups.g2)\n            local function after(list, leave, join)\n                local result = {}\n                for _, id in ipairs(list) do\n                    local gone = false\n                    for _, other in ipairs(leave) do\n                        if other == id then gone = true end\n                    end\n                    if not gone then result[#result + 1] = id end\n                end\n                for _, id in ipairs(join) do result[#result + 1] = id end\n                return result\n            end\n            local swaps = {}\n            for n = 1, #one do swaps[n] = { a = one[n], b = two[n] } end\n            return { g1 = after(args.groups.g1, one, two), g2 = after(args.groups.g2, two, one) }, swaps\n        end\n        return view\n    end\nend\n\n-- Guidance look (2026-11-25): one style for every guidance spot. mine(x, y, z, left, total): green ring with a disc that shrinks to nothing at\n-- the hit (left seconds of total; nil = ring only). other(x, y, z): a thin dim ring. Every guidance reaction falls back to its old ring without it.\nif data.topLook == nil or data.topLook.v ~= 1 then\n    local L = { v = 1 }\n    L.ring = TensorCore.getCachedDrawer(nil, nil, 0x2200FF00, 0xFF00FF00, 3)\n    L.disc = TensorCore.getCachedDrawer(nil, nil, 0x6600FF00, 0x0000FF00, 1)\n    L.thin = TensorCore.getCachedDrawer(nil, nil, 0x00FFFFFF, 0x88FFFFFF, 1.5)\n    function L.mine(x, y, z, left, total)\n        L.ring:addCircle(x, y, z, 1)\n        if left and total and total > 0 and left > 0 then\n            local r = math.min(1, left / total)\n            if r > 0.05 then L.disc:addCircle(x, y, z, r) end\n        end\n    end\n    function L.other(x, y, z)\n        L.thin:addCircle(x, y, z, 0.8)\n    end\n    data.topLook = L\nend\nif NAUR_Roster then NAUR_Roster.presetOf = function() local values = cfg.values return values.mana and \"Mana\" or values.ldpu and \"LPDU\" or values.oce and \"OCE\" or values.elemental and \"Elemental\" or \"NA\" end end\n-- The saved Tank mitigation choice, loaded even while the options window is closed (2026-11-25).\nif data.topTankMit == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-TankMit.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    data.topTankMit = { path = path, on = type(saved) == \"table\" and saved.on == true }\nend\nif data.topLooperOptionsClosed then\n    self.used = true\n    return\nend\nif cfg.sections == nil then\n    -- A row with a range is a slider; without one it is a checkbox; \"style\" makes an Arrow/Tether choice; \"choice\" picks from\n    -- the list in the row's 4th field. A new setting only\n    -- needs a row and a default.\n    -- In fight order. Each section runs arrow, spots, labels, then warnings and extras; draws that overlap something else are off by default.\n    cfg.sections = {\n        { \"All mechanics\", {\n            { \"rosterOpen\", \"Open Party Roster at the start\" },\n            { \"labelSize\", \"Spot label size\", 1, 3, \"%.1f\" },\n            { \"tts\", \"Callout text-to-speech\" },\n            { \"mitOn\", \"Mitigation (from the mit sheet)\" },\n        } },\n        { \"P1  Program Loop\", {\n            { \"arrow\", \"Arrow##loop\" },\n            { \"stLoop\", \"Arrow or tether##loop\", \"style\" },\n            { \"nextRing\", \"Next-spot ring\" },\n            { \"callouts\", \"Callouts\" },\n            { \"topUp\", \"Tank/healer top-up reminder\" },\n            { \"tetherRadius\", \"Tether spot distance (y)\", 12, 19, \"%.1f\" },\n            { \"tetherAngle\", \"Tether cheat angle (deg)\", 0, 14, \"%.0f\" },\n            { \"grabDistance\", \"Tether grab distance from boss (y)\", 2, 9, \"%.1f\" },\n            { \"towerOffset\", \"Tower off-centre (y)\", 0, 2.5, \"%.1f\" },\n        } },\n        { \"P1  Pantokrator\", {\n            { \"panCallouts\", \"Flex and bait callouts\" },\n        } },\n        { \"P2  Party Synergy\", {\n            { \"synArrow\", \"Arrow##syn\" },\n            { \"stSyn\", \"Arrow or tether##syn\", \"style\" },\n            { \"synSpots\", \"Spots##syn\" },\n            { \"synLabels\", \"My label##syn\" },\n            { \"synOthers\", \"Other roles' labels##syn\" },\n            { \"synFlex\", \"Flex reminder\" },\n            { \"synFlexRule\", \"Which stack flexes\", \"choice\", { \"Strat default\", \"Closest to eye\", \"Furthest from eye\" } },\n            { \"synKnock\", \"Knockback spots\" },\n            { \"synAoe\", \"Optical Laser draw (boss attack)\" },\n        } },\n        { \"P2  Limitless Synergy\", {\n            { \"limTank\", \"Tank tether arrow\" },\n            { \"limAoe\", \"Sagittarius Arrow draw (boss attack)\" },\n            { \"stLim\", \"Arrow or tether##lim\", \"style\" },\n        } },\n        { \"P3  Intermission\", {\n            { \"intArrow\", \"Arrow##int\" },\n            { \"stInt\", \"Arrow or tether##int\", \"style\" },\n            { \"intSpots\", \"Spots##int\" },\n            { \"intLabels\", \"Labels##int\" },\n        } },\n        { \"P3  Hello World\", {\n            { \"helArrow\", \"Arrow##hel\" },\n            { \"stHel\", \"Arrow or tether##hel\", \"style\" },\n            { \"helSpots\", \"Spots##hel\" },\n            { \"helLabels\", \"Labels##hel\" },\n            { \"helConga\", \"Conga spots after Critical Error\" },\n        } },\n        { \"P3  Monitors\", {\n            { \"monArrow\", \"Arrow##mon\" },\n            { \"stMon\", \"Arrow or tether##mon\", \"style\" },\n            { \"monRing\", \"Ring##mon\" },\n            { \"monFace\", \"Face lock##mon\" },\n            { \"monFacing\", \"Facing line (if not face locking)\" },\n            { \"monSouth\", \"Monitor 3 extra south (y)\", 0, 5, \"%.1f\" },\n        } },\n        { \"P4  Wave Cannons\", {\n            { \"wcAoe\", \"Wave Cannon line draws (boss attack)\" },\n        } },\n        { \"P5  Delta\", {\n            { \"delArrow\", \"Arrow##del\" },\n            { \"stDel\", \"Arrow or tether##del\", \"style\" },\n            { \"delSpots\", \"Spots##del\" },\n            { \"delLabels\", \"My label##del\" },\n            { \"delOthers\", \"Other roles' labels##del\" },\n            { \"delBreak\", \"Tether break warning\" },\n            { \"delSwap\", \"Fist swap reminder\" },\n            { \"delMonitor\", \"Monitor guidance\" },\n            { \"delFace\", \"Face lock##del\" },\n            { \"delOtherBeams\", \"Other players' monitor beams\" },\n            { \"delBossHalf\", \"Final Omega's monitor half\" },\n            { \"delAoe\", \"Optical Laser and fist puddle draws (boss attacks)\" },\n        } },\n        { \"P5  Sigma\", {\n            { \"sigArrow\", \"Arrow##sig\" },\n            { \"stSig\", \"Arrow or tether##sig\", \"style\" },\n            { \"sigSpots\", \"Spots##sig\" },\n            { \"sigLabels\", \"My label##sig\" },\n            { \"sigOthers\", \"Other roles' labels##sig\" },\n            { \"sigAoe\", \"Rear Lasers draw (boss attack)\" },\n        } },\n        { \"P5  Omega\", {\n            { \"omeArrow\", \"Arrow##ome\" },\n            { \"stOme\", \"Arrow or tether##ome\", \"style\" },\n            { \"omeSpots\", \"Spots##ome\" },\n            { \"omeLabels\", \"Labels##ome\" },\n            { \"omeClones\", \"Clone attack predraws (your MuAi cones cover it)\" },\n            { \"omeSafe\", \"  Clone predraws as safe area (off: red attacks)\" },\n            { \"omePreview\", \"  Preview the next pair (red attacks)\" },\n        } },\n        { \"P5  World bounces\", {\n            { \"worldDraw\", \"Near/Far bounce prediction\" },\n        } },\n        { \"P6  Exasquares\", {\n            { \"exaArrow\", \"Dodge arrow##exa\" },\n            { \"stExa\", \"Arrow or tether##exa\", \"style\" },\n            { \"exaDpsSupport\", \"  Side dodges##exa\" },\n            { \"exaZone\", \"Line draws##exa\" },\n            { \"exaSafe\", \"  Line draws as safe area (off: red lines)##exa\" },\n        } },\n        { \"P6  Unlimited Wave Cannon\", {\n            { \"uwcArrow\", \"Exaflare puddle arrow (both)\" },\n            { \"stUwc\", \"Arrow or tether##uwc\", \"style\" },\n        } },\n        { \"P6  Clock spots\", {\n            { \"clkWave\", \"Wave Cannon 1 clock spot arrow\" },\n            { \"clkMeteor\", \"Cosmo Meteor arrow\" },\n            { \"clkFlare\", \"Flare marker arrow\" },\n            { \"stClk\", \"Arrow or tether##clk\", \"style\" },\n        } },\n    }\n    -- The user's settings on 2026-11-08, saved as the NA preset. Every row has a value here.\n    cfg.presets = {\n        NA = {\n            rosterOpen = false, labelSize = 1.5, tts = false, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            arrow = true, nextRing = true, callouts = false, topUp = false,\n            tetherRadius = 16, tetherAngle = 0, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true, kyrArrow = true,\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            synFlexRule = \"Strat default\",\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = false, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n    }\nend\nlocal values = cfg.values\nlocal visible, open = GUI:Begin(\"Masado's draws###TopLooperOptions\", true, GUI.WindowFlags_AlwaysAutoResize)\nif visible then\n    local Roster = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n    if Roster ~= nil and Roster.current() ~= nil then\n        local slot = Roster.mySlot()\n        local base = (slot == \"H1\" or slot == \"R1\" or slot == \"M1\" or slot == \"T1\") and \"G1\" or \"G2\"\n        GUI:TextColored(0.4, 1, 0.4, 1, \"Party Roster: \" .. tostring(slot) .. \", base group \" .. base)\n    else\n        GUI:TextColored(1, 0.4, 0.4, 1, \"Party Roster not set: flex and role spots won't work\")\n    end\n    -- Opens our NAUR roster window when it is loaded, Anyone's popup otherwise (the user, 2026-11-15).\n    local popup = AnyoneCore and AnyoneCore.RosterPopup\n    if (NAUR_Roster or (popup and popup.openManual)) and GUI:Button(\"Edit Party Roster\") then\n        if NAUR_Roster then NAUR_Roster.show = true else popup.openManual() end\n    end\n    GUI:Spacing()\n    -- Strat presets, laid out like Frog Draws on DSR: plain name buttons, the strat in use drawn green. NA applies the user's\n    -- saved settings (NA guides); Elemental (ffxiv.tuufless.com/elemental/top) and OCE (materiaraiding.com/ultimate/top)\n    -- only switch the strat, for the solvers that have it. LPDU is the user's name for the raidplan/toolbox guides (2026-11-08).\n    -- One option row (the user, 2026-11-23): the name on the left, a dropdown lined up on the right. Returns the picked index.\n    local function optRow(label, id, current, items)\n        GUI:Text(label)\n        GUI:SameLine(230)\n        GUI:PushItemWidth(150)\n        local picked = GUI:Combo(\"##\" .. id, current, items)\n        GUI:PopItemWidth()\n        return picked\n    end\n    -- Mana: the JP Mana guide (lodestone blog 5536808).\n    local current = values.mana and \"Mana\" or values.ldpu and \"LPDU\" or values.oce and \"OCE\" or values.elemental and \"Elemental\" or \"NA\"\n    local strats = { \"NA\", \"Elemental\", \"OCE\", \"LPDU\", \"Mana\" }\n    local cur = 1\n    for i, strat in ipairs(strats) do if strat == current then cur = i end end\n    local pick = optRow(\"Preset\", \"TopStrat\", cur, strats)\n    if pick ~= cur and strats[pick] then\n        local strat = strats[pick]\n        if strat == \"NA\" then\n            for key, value in pairs(cfg.presets.NA) do\n                if cfg.defaults[key] ~= nil then values[key] = value end\n            end\n        end\n        values.elemental = strat == \"Elemental\"\n        values.oce = strat == \"OCE\"\n        values.ldpu = strat == \"LPDU\"\n        values.mana = strat == \"Mana\"\n        cfg.dirty = true\n    end\n    -- LPDU's second Exasquare already uses the \"Side dodges\" layout, so the box shows ticked while LPDU is the preset (the user,\n    -- 2026-11-11). It changes nothing there; the NA preset button puts it back to the saved NA choice.\n    if values.ldpu and not values.exaDpsSupport then\n        values.exaDpsSupport = true\n        cfg.dirty = true\n    end\n    -- The NA mit sheet plan ([Mit] reactions) on or off, styled like the presets (the user, 2026-11-08): the one in use drawn green.\n    do\n        local pick = optRow(\"Mitigation\", \"TopMit\", values.mitOn and 1 or 2, { \"NA\", \"Off\" })\n        if (pick == 1) ~= (values.mitOn == true) then values.mitOn = pick == 1 cfg.dirty = true end\n    end\n    -- Tank mitigation (the user, 2026-11-22): the [Tank Mit] reactions for the Warrior, Reprisal/Shake It Off from TOP Mitty plus the personal\n    -- mits and Provoke/Shirk of Warrior MT test. Off by default. Saved on its own (TOP-TankMit.lua): the settings block only keeps its own keys.\n    local tank = data.topTankMit\n    do\n        local pick = optRow(\"Tank mitigation\", \"TopTankMit\", tank.on and 1 or 2, { \"On\", \"Off\" })\n        if (pick == 1) ~= (tank.on == true) then tank.on = pick == 1 pcall(FileSave, tank.path, { on = tank.on }) end\n    end\n    -- Automarkers (the user, 2026-11-22: \"combine the option into Masado's draws\"): drawn here, written by [AM] Writer (no targeting).\n    local am = data.topAM\n    if am and am.drawOptions then\n        GUI:Spacing()\n        if GUI:CollapsingHeader(\"Automarkers##TopAMHeader\") then am.drawOptions() end\n    else\n        GUI:TextColored(0.55, 0.55, 0.6, 1, \"Automarkers: loading...\")\n    end\n    -- Boss draws (2026-11-22, the user: \"make all of the necessary looking good draws for everything\"): which groups of the\n    -- [Boss AoE] Everything row are drawn. Saved in Settings\\TOP-Draws.lua.\n    GUI:Spacing()\n    if GUI:CollapsingHeader(\"Optional boss draws##TopBossDraws\") then\n            local D = data.topDraws\n            if D == nil then\n                local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-Draws.lua]]\n                local saved = FileExists(path) and FileLoad(path)\n                D = { path = path, values = type(saved) == \"table\" and saved or {} }\n                D.defaults = { all = true, weapons = true, p2tank = true, p5 = true, p6 = true, p1 = false, p3 = false, rings = true, masado = true }\n                function D.on(group)\n                    local v = D.values[group]\n                    if v == nil then v = D.defaults[group] end\n                    return v == true\n                end\n                data.topDraws = D\n            end\n        if D.defaults.worlds == nil then D.defaults.worlds = true end -- [World] Jumps (2026-11-26), on by default\n        -- The necessary draws are always on (no options); only the two groups the user removed earlier stay switchable. Saved \"off\" values of the\n        -- always-on groups are cleared once.\n        if not D.cleaned then\n            D.cleaned = true\n            local dirty\n            for _, key in ipairs({ \"all\", \"weapons\", \"p2tank\", \"p5\", \"p6\", \"rings\", \"masado\", \"lpdu\" }) do\n                if D.values[key] == false then D.values[key] = nil dirty = true end\n            end\n            if dirty then pcall(FileSave, D.path, D.values) end\n        end\n        local groups = {\n            { \"p1\", \"P1 Pantokrator flamethrowers and missile puddles\" },\n            { \"p3\", \"P3 Wave Repeater rings and hand slams, Hello World circles\" },\n            { \"worlds\", \"P5 Hello Near/Distant World jumps\" },\n        }\n        for _, g in ipairs(groups) do\n            local cur = D.on(g[1]) and 1 or 2\n            local pick = optRow(g[2], \"TopDraw\" .. g[1], cur, { \"Enabled\", \"Disabled\" })\n            if pick ~= cur then\n                D.values[g[1]] = pick == 1\n                pcall(FileSave, D.path, D.values)\n            end\n        end\n    end\n    -- Auto LB (the user, 2026-11-23): the caster LB3 at Cosmo Meteor and the phys ranged LB3 after it. Default On, saved in TOP-AutoLB.lua.\n    local autoLB = data.topAutoLB\n    if autoLB == nil then\n        local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-AutoLB.lua]]\n        local saved = FileExists(path) and FileLoad(path)\n        autoLB = { path = path, on = not (type(saved) == \"table\" and saved.on == false) }\n        data.topAutoLB = autoLB\n    end\n    do\n        local pick = optRow(\"Auto LB\", \"TopAutoLB\", autoLB.on and 1 or 2, { \"On\", \"Off\" })\n        if (pick == 1) ~= (autoLB.on == true) then autoLB.on = pick == 1 pcall(FileSave, autoLB.path, { on = autoLB.on }) end\n    end\n    -- Like Frog Draws' \"Quick style\": every mechanic's guide as arrows or as tethers. Lit when they all match.\n    do\n        local allArrow, allTether = true, true\n        for _, key in ipairs(cfg.STYLE_KEYS) do\n            if values[key] ~= \"Arrow\" then allArrow = false end\n            if values[key] ~= \"Tether\" then allTether = false end\n        end\n        local items = { \"All arrows\", \"All tethers\", \"Mixed\" }\n        local cur = allArrow and 1 or allTether and 2 or 3\n        local pick = optRow(\"Quick style\", \"TopStyle\", cur, items)\n        if pick ~= cur and pick <= 2 then\n            for _, key in ipairs(cfg.STYLE_KEYS) do values[key] = pick == 1 and \"Arrow\" or \"Tether\" end\n            cfg.dirty = true\n        end\n    end\n    -- Colour of the \"Tether\" lines, for every mechanic (the user, 2026-11-15).\n    GUI:PushItemWidth(170)\n    local names = cfg.TETHER_COLOR_NAMES\n    local currentColor = 1\n    for i, name in ipairs(names) do\n        if name == values.tetherColor then currentColor = i end\n    end\n    GUI:Text(\"Tether colour\")\n    GUI:SameLine(230)\n    local pickedColor = GUI:Combo(\"##TopTetherColor\", currentColor, names)\n    if pickedColor ~= currentColor and names[pickedColor] then\n        values.tetherColor = names[pickedColor]\n        cfg.dirty = true\n    end\n    GUI:PopItemWidth()\n    GUI:Spacing()\n    GUI:PushItemWidth(150)\n    for _, section in ipairs(cfg.sections) do\n        if GUI:CollapsingHeader(section[1]) then\n            GUI:Indent()\n            for _, row in ipairs(section[2]) do\n                local value, changed\n                -- Row look (the user, 2026-11-23, screenshot): the name on the left, a dropdown lined up on the right.\n                local label = tostring(row[2]):gsub(\"##.*$\", \"\")\n                local id = \"##TopOpt\" .. tostring(row[1])\n                GUI:Text(label)\n                GUI:SameLine(230)\n                if row[3] == nil then\n                    local items = { \"Enabled\", \"Disabled\" }\n                    local current = values[row[1]] and 1 or 2\n                    local picked = GUI:Combo(id, current, items)\n                    if picked ~= current and items[picked] then value, changed = picked == 1, true end\n                elseif row[3] == \"style\" then\n                    -- Frog Draws' per-mechanic style: Arrow or Tether.\n                    local items = { \"Arrow\", \"Tether\" }\n                    local current = values[row[1]] == \"Tether\" and 2 or 1\n                    local picked = GUI:Combo(id, current, items)\n                    if picked ~= current and items[picked] then value, changed = items[picked], true end\n                elseif row[3] == \"choice\" then\n                    local items = row[4]\n                    local current = 1\n                    for i, item in ipairs(items) do\n                        if item == values[row[1]] then current = i end\n                    end\n                    local picked = GUI:Combo(id, current, items)\n                    if picked ~= current and items[picked] then value, changed = items[picked], true end\n                else\n                    value, changed = GUI:SliderFloat(id, values[row[1]], row[3], row[4], row[5])\n                end\n                if changed then\n                    values[row[1]] = value\n                    cfg.dirty = true\n                end\n            end\n            GUI:Unindent()\n            GUI:Spacing()\n        end\n    end\n    GUI:PopItemWidth()\n    GUI:Spacing()\n    if GUI:Button(\"Reset to defaults\") then\n        for key, default in pairs(cfg.defaults) do\n            values[key] = default\n        end\n        cfg.dirty = true\n    end\n    -- Callout text-to-speech on or off, one click from the bottom of the window.\n    GUI:SameLine()\n    if GUI:Button(values.tts and \"TTS: On###TopTts\" or \"TTS: Off###TopTts\") then\n        values.tts = not values.tts\n        cfg.dirty = true\n    end\n    -- Every callout (text and speech) on or off, beside TTS (the user, 2026-11-08).\n    GUI:SameLine()\n    if GUI:Button(values.calloutOn and \"Callouts: On###TopCallouts\" or \"Callouts: Off###TopCallouts\") then\n        values.calloutOn = not values.calloutOn\n        cfg.dirty = true\n    end\nend\n-- Save once a slider is released rather than on every drag step.\nif cfg.dirty and not GUI:IsAnyItemActive() then\n    cfg.dirty = false\n    FileSave(cfg.path, values)\nend\nGUI:End()\nif open == false then\n    data.topLooperOptionsClosed = true\nend\nself.used = true\n",
+							actionLua = "-- NAUR Party Roster (shared by the TEA/UCOB/UWU NAUR settings windows and TOP; same block in each, newest version wins).\n-- v7 (2026-11-15): the window is \"Party Roster\" (everyone's roster, not NAUR's). Seating is by role everywhere (phys R1,\n-- caster R2), except TOP (map 1122) with the NA region, which seats the caster R1 and phys ranged R2. The Region combo\n-- shows in TOP only. Everything else is as v6.\n-- v8 (2026-11-23): in TOP the Region follows the Preset by itself (no combo), and R1/R2 follow its rule even in a saved roster.\n-- Seats by NAUR rules (Regen H1, Shield H2, melee M1/M2, phys R1, caster R2), editable, saved per party.\n-- Same API as Anyone's roster; falls back to Anyone's roster when off or without 8 members.\nif not NAUR_Roster or (NAUR_Roster.version or 0) < 9 then\n local old = NAUR_Roster\n local R = { version = 9, slots = { \"T1\", \"T2\", \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" } }\n R.folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\n R.path = R.folder .. [[NAUR-Roster.lua]]\n local saved = FileExists(R.path) and FileLoad(R.path)\n if type(saved) ~= \"table\" then saved = {} end\n R.enabled = saved.enabled ~= false\n R.REGIONS = { \"NA\", \"Elemental\", \"OCE\", \"LPDU\", \"Mana\" }\n R.region = \"NA\"\n for _, name in ipairs(R.REGIONS) do if saved.region == name then R.region = name end end\n function R.inTop() return Player ~= nil and Player.localmapid == 1122 end\n R.records = type(saved.records) == \"table\" and saved.records or {}\n R.show = old and old.show or false\n R.openedMap = old and old.openedMap\n R.lastDraw = old and old.lastDraw\n function R.save()\n  if not FolderExists(R.folder) then FolderCreate(R.folder) end\n  FileSave(R.path, { enabled = R.enabled, records = R.records, region = R.region })\n end\n local function anyone() return AnyoneCore and AnyoneCore[\"Roster\"] end\n local TANK = { [1] = true, [3] = true, [19] = true, [21] = true, [32] = true, [37] = true }\n local HEALER = { [6] = true, [24] = true, [28] = true, [33] = true, [40] = true }\n local REGEN = { [6] = true, [24] = true, [33] = true }\n local MELEE = { [2] = true, [4] = true, [20] = true, [22] = true, [29] = true, [30] = true, [34] = true, [39] = true, [41] = true }\n local PHYS = { [5] = true, [23] = true, [31] = true, [38] = true }\n local function partyList()\n  local rows = {}\n  for k, e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n   if e and e.id then\n    local key = e.guid and tostring(e.guid) or e.name\n    if key then rows[#rows + 1] = { order = tonumber(k) or e.id, id = e.id, guid = key, key = key, job = e.job, name = e.name or \"?\" } end\n   end\n  end\n  table.sort(rows, function(a, b) return a.order < b.order end)\n  return rows\n end\n function R.autofill(list)\n  local bySlot, used = {}, {}\n  local function put(slot, row) if row and not bySlot[slot] and not used[row] then bySlot[slot] = row; used[row] = true end end\n  local tanks, healers, melee, ranged = {}, {}, {}, {}\n  for _, row in ipairs(list) do\n   if TANK[row.job] then tanks[#tanks + 1] = row\n   elseif HEALER[row.job] then healers[#healers + 1] = row\n   elseif MELEE[row.job] then melee[#melee + 1] = row\n   elseif row.job then ranged[#ranged + 1] = row end\n  end\n  table.sort(healers, function(a, b)\n   local ra, rb = REGEN[a.job] and 0 or 1, REGEN[b.job] and 0 or 1\n   if ra ~= rb then return ra < rb end\n   return a.order < b.order\n  end)\n  table.sort(ranged, function(a, b)\n   local pa, pb = PHYS[a.job] and 0 or 1, PHYS[b.job] and 0 or 1\n   -- TOP with the NA region: the caster takes R1 and physical ranged R2. Everywhere else physical ranged takes R1.\n   if pa ~= pb then if R.inTop() and R.region == \"NA\" then return pa > pb end return pa < pb end\n   return a.order < b.order\n  end)\n  put(\"T1\", tanks[1]); put(\"T2\", tanks[2])\n  put(\"H1\", healers[1]); put(\"H2\", healers[2])\n  put(\"M1\", melee[1]); put(\"M2\", melee[2])\n  put(\"R1\", ranged[1]); put(\"R2\", ranged[2])\n  for _, slot in ipairs(R.slots) do\n   if not bySlot[slot] then\n    for _, row in ipairs(list) do if not used[row] then put(slot, row) break end end\n   end\n  end\n  return bySlot\n end\n function R.build()\n  if R.inTop() and R.presetOf then local p = R.presetOf() if p and p ~= R.region then R.region = p end end\n  local list = partyList()\n  local map = Player and Player.localmapid\n  -- v9 (2026-11-23): a dead player drops out of the Party group list. Keep the last full roster while everyone visible is in it.\n  if #list ~= 8 then\n   local last = R.lastFull\n   if last == nil or last.map ~= map or #list == 0 then return nil end\n   for _, row in ipairs(list) do if not last.s.byKey[row.key] then return nil end end\n   return last.s\n  end\n  local keys = {}\n  for i, row in ipairs(list) do keys[i] = row.key end\n  table.sort(keys)\n  local party = table.concat(keys, \",\")\n  local rec, bySlot = R.records[party], nil\n  if type(rec) == \"table\" then\n   bySlot = {}\n   local taken = {}\n   for _, slot in ipairs(R.slots) do\n    for _, row in ipairs(list) do\n     if row.key == rec[slot] and not taken[row] then bySlot[slot] = row; taken[row] = true end\n    end\n    if not bySlot[slot] then bySlot = nil break end\n   end\n   if not bySlot then rec = nil end\n  else\n   rec = nil\n  end\n  bySlot = bySlot or R.autofill(list)\n  if R.inTop() and bySlot.R1 and bySlot.R2 then\n   local p1, p2 = PHYS[bySlot.R1.job] and true or false, PHYS[bySlot.R2.job] and true or false\n   if p1 ~= p2 and p1 ~= (R.region ~= \"NA\") then bySlot.R1, bySlot.R2 = bySlot.R2, bySlot.R1 end\n  end\n  local s = { party = party, list = list, bySlot = bySlot, byId = {}, byKey = {}, saved = rec ~= nil, members = {} }\n  for _, slot in ipairs(R.slots) do\n   local row = bySlot[slot]\n   if not row then return nil end\n   row.slot = slot\n   s.byId[row.id] = row\n   s.byKey[row.key] = row\n   s.members[slot] = { guid = row.guid, job = row.job, name = row.name, id = row.id }\n  end\n  R.lastFull = { s = s, map = map }\n  return s\n end\n function R.state()\n  if not R.enabled then return nil end\n  local now = os.clock()\n  if not R.cache or now - R.cache.t > 0.5 or now < R.cache.t then R.cache = { t = now, s = R.build() } end\n  return R.cache.s\n end\n function R.current() local s = R.state() if s then return s end local a = anyone() return a and a.current() end\n function R.members() local s = R.state() if s then return s.members end local a = anyone() return a and a.members() end\n function R.idOf(slot)\n  local s = R.state()\n  if s then local row = s.bySlot[slot] return row and row.id end\n  local a = anyone() return a and a.idOf(slot)\n end\n function R.entOf(slot)\n  local s = R.state()\n  if s then\n   local row = s.bySlot[slot]\n   if not row then return nil end\n   local me = TensorCore.mGetPlayer()\n   if me and me.id == row.id then return me end\n   return TensorCore.mGetEntity(row.id)\n  end\n  local a = anyone() return a and a.entOf(slot)\n end\n function R.slotOf(x)\n  local s = R.state()\n  if s then\n   local row = (type(x) == \"number\" and s.byId[x]) or s.byKey[tostring(x)]\n   return row and row.slot\n  end\n  local a = anyone() return a and a.slotOf(x)\n end\n function R.mySlot()\n  local s = R.state()\n  if s then\n   local me = TensorCore.mGetPlayer()\n   local row = me and s.byId[me.id]\n   return row and row.slot\n  end\n  local a = anyone() return a and a.mySlot()\n end\n function R.isReady()\n  local s = R.state()\n  if s then\n   for _, slot in ipairs(R.slots) do if not R.entOf(slot) then return false end end\n   return true\n  end\n  local a = anyone() return a and a.isReady()\n end\n local function recordOf(s)\n  local rec = {}\n  for _, slot in ipairs(R.slots) do rec[slot] = s.bySlot[slot].key end\n  return rec\n end\n local JOBNAME = { [1] = \"Gladiator\", [2] = \"Pugilist\", [3] = \"Marauder\", [4] = \"Lancer\", [5] = \"Archer\", [6] = \"Conjurer\",\n  [7] = \"Thaumaturge\", [19] = \"Paladin\", [20] = \"Monk\", [21] = \"Warrior\", [22] = \"Dragoon\", [23] = \"Bard\", [24] = \"WhiteMage\",\n  [25] = \"BlackMage\", [26] = \"Arcanist\", [27] = \"Summoner\", [28] = \"Scholar\", [29] = \"Rogue\", [30] = \"Ninja\", [31] = \"Machinist\",\n  [32] = \"DarkKnight\", [33] = \"Astrologian\", [34] = \"Samurai\", [35] = \"RedMage\", [36] = \"BlueMage\", [37] = \"Gunbreaker\",\n  [38] = \"Dancer\", [39] = \"Reaper\", [40] = \"Sage\", [41] = \"Viper\", [42] = \"Pictomancer\" }\n local LABEL = { T1 = \"MT\", T2 = \"OT\", H1 = \"H1\", H2 = \"H2\", M1 = \"M1\", M2 = \"M2\", R1 = \"R1\", R2 = \"R2\" }\n -- Job icons ship with the profile: LuaMods\\TensorReactions\\Images\\NAURRoster\\<Job>.png (no addon needed).\n R.icons = {}\n function R.drawIcon(job, size)\n  local path = R.icons[job]\n  if path == nil then\n   local name = JOBNAME[job]\n   path = name and (GetLuaModsPath() .. [[TensorReactions\\Images\\NAURRoster\\]] .. name .. \".png\") or false\n   if path and not FileExists(path) then path = false end\n   R.icons[job] = path\n  end\n  if path then GUI:Image(path, size, size) end\n end\n local function roleColor(slot)\n  local c = slot:sub(1, 1)\n  if c == \"T\" then return 0.45, 0.62, 1.00 elseif c == \"H\" then return 0.40, 0.82, 0.40 end\n  return 0.95, 0.38, 0.38\n end\n local function swap(s, a, b)\n  if not a or not b or a == b then return end\n  local rec = recordOf(s)\n  rec[a], rec[b] = rec[b], rec[a]\n  R.records[s.party] = rec\n  R.save()\n  R.cache = nil\n end\n function R.draw()\n  -- Open once on entering the instance: a new map, or the profile wasn't drawing for a while (we were outside).\n  local now = os.clock()\n  local map = Player and Player.localmapid\n  if map and map ~= R.openedMap then R.show = true end -- v6 (2026-11-13): auto-open only when entering the instance, not after a wipe/reset gap\n  R.openedMap = map or R.openedMap\n  R.lastDraw = now\n  if not R.show then R.drag = nil return end\n  local visible, open = GUI:Begin(\"Party Roster###NAURPartyRoster\", true, GUI.WindowFlags_AlwaysAutoResize)\n  if visible then\n   local s = R.enabled and R.state()\n   GUI:PushStyleVar(GUI.StyleVar_FrameRounding, 6)\n   GUI:PushStyleColor(GUI.Col_Button, 0.20, 0.22, 0.32, 1)\n   GUI:PushStyleColor(GUI.Col_ButtonHovered, 0.20, 0.22, 0.32, 1)\n   GUI:PushStyleColor(GUI.Col_ButtonActive, 0.20, 0.22, 0.32, 1)\n   GUI:Button(\"Roster##NAURRosterPill\")\n   GUI:PopStyleColor(3)\n   GUI:SameLine()\n   if not R.enabled then\n    GUI:Text(\"Off - the draws use Anyone's Party Roster.\")\n   elseif not s then\n    GUI:Text(\"Waiting for 8 party members (Anyone's roster until then).\")\n   elseif s.saved then\n    GUI:Text(\"Saved roster for this party.\")\n   else\n    GUI:Text(\"New party - seated by \" .. (R.inTop() and (R.region .. \" rules\") or \"role\") .. \". Confirm or adjust.\")\n   end\n   local on, onChanged = GUI:Checkbox(\"Use this roster##NAURRosterOn\", R.enabled)\n   if onChanged then R.enabled = on; R.cache = nil; R.save() end\n   if GUI:IsItemHovered() then GUI:SetTooltip(\"Off: the draws use Anyone's Party Roster.\") end\n   GUI:SameLine()\n   if GUI:Button(\"Anyone's roster##NAURRosterAnyone\") and AnyoneCore and AnyoneCore.RosterPopup and AnyoneCore.RosterPopup.openManual then\n    AnyoneCore.RosterPopup.openManual()\n   end\n   if R.inTop() then\n    GUI:Text(\"Region: \" .. tostring(R.region) .. \" (follows the Preset)\")\n    if GUI:IsItemHovered() then GUI:SetTooltip(\"NA: caster R1, physical ranged R2.\\nElemental, OCE, LPDU, Mana: physical ranged R1, caster R2.\") end\n   end\n   if s then\n    local W, H = 320, 34\n    local mx, my = GUI:GetMousePos()\n    local rects = {}\n    for _, slot in ipairs(R.slots) do\n     local row = s.bySlot[slot]\n     local x, y = GUI:GetCursorScreenPos()\n     rects[slot] = { x, y, x + W, y + H }\n     local over = R.drag and R.drag ~= slot and mx and mx >= x and mx <= x + W and my >= y and my <= y + H\n     local base = (R.drag == slot and 0.24) or (over and 0.30) or 0.14\n     GUI:PushStyleColor(GUI.Col_Button, base, base, base + 0.03, 1)\n     GUI:PushStyleColor(GUI.Col_ButtonHovered, 0.20, 0.20, 0.24, 1)\n     GUI:PushStyleColor(GUI.Col_ButtonActive, 0.24, 0.24, 0.28, 1)\n     GUI:Button(\"##NAURRosterRow\" .. slot, W, H)\n     GUI:PopStyleColor(3)\n     if GUI:IsItemActive() and GUI:IsMouseDragging(0) then R.drag = R.drag or slot end\n     if GUI:IsItemHovered() and not R.drag then GUI:SetTooltip(row.name) end\n     if GUI:IsItemClicked(1) then R.pick = slot; GUI:OpenPopup(\"NAURRosterPick\") end\n     local r, g, b = roleColor(slot)\n     GUI:SetCursorScreenPos(x + 14, y + 9)\n     GUI:TextColored(r, g, b, 1, LABEL[slot])\n     if row.job then\n      GUI:SetCursorScreenPos(x + 50, y + 4)\n      R.drawIcon(row.job, 26)\n     end\n     GUI:SetCursorScreenPos(x + 88, y + 9)\n     GUI:Text(JOBNAME[row.job] or tostring(row.job))\n     GUI:SetCursorScreenPos(x, y + H + 5)\n    end\n    GUI:Dummy(W, 1)\n    if R.drag and not GUI:IsMouseDown(0) then\n     for slot, rc in pairs(rects) do\n      if mx and mx >= rc[1] and mx <= rc[3] and my >= rc[2] and my <= rc[4] then swap(s, R.drag, slot) break end\n     end\n     R.drag = nil\n    end\n    if GUI:BeginPopup(\"NAURRosterPick\") then\n     GUI:Text((LABEL[R.pick] or \"?\") .. \" is:\")\n     for _, row in ipairs(s.list) do\n      local a, c = GUI:Selectable((JOBNAME[row.job] or \"?\") .. \"  \" .. row.name .. \"##NAURPick\" .. row.key, row.slot == R.pick)\n      if (c == nil and a) or c then swap(s, R.pick, row.slot); GUI:CloseCurrentPopup() end\n     end\n     GUI:EndPopup()\n    end\n    if GUI:Button(\"Default Order##NAURRosterAuto\", 104, 26) then R.records[s.party] = nil; R.save(); R.cache = nil end\n    if GUI:IsItemHovered() then GUI:SetTooltip(\"Forget this party's saved roster and seat by role (TOP: by the Region).\") end\n    GUI:SameLine()\n    if GUI:Button(\"Confirm##NAURRosterSave\", 104, 26) then R.records[s.party] = recordOf(s); R.save(); R.cache = nil; R.show = false; R.drag = nil end\n    GUI:SameLine()\n    if GUI:Button(\"Show labels##NAURRosterLabels\", 104, 26) and AnyoneCore and AnyoneCore.addTimedWorldTextOnEnt then\n     for _, slot in ipairs(R.slots) do AnyoneCore.addTimedWorldTextOnEnt(5000, LABEL[slot], s.bySlot[slot].id, 0xFFFFFFFF, true, 1.8, 0.3) end\n    end\n    GUI:TextColored(0.55, 0.55, 0.6, 1, \"Drag a row onto another to swap. Right-click for a direct pick.\")\n   end\n   GUI:PopStyleVar(1)\n  end\n  GUI:End()\n  if open == false then R.show = false; R.drag = nil end\n end\n setmetatable(R, { __index = function(_, k) local a = anyone() return a and a[k] end })\n NAUR_Roster = R\nend\nNAUR_Roster.draw()\n\n-- [Looper] Options settings, saved to LuaMods\\TensorReactions\\TopLooperSettings.lua.\nlocal cfg = data.topLooperSettings\nif cfg == nil or cfg.version ~= 41 then\n    cfg = {\n        version = 41,\n        path = GetLuaModsPath() .. [[TensorReactions\\TopLooperSettings.lua]],\n        -- Distances and the angle are measured from the guide's slides.\n        defaults = {\n            -- All mechanics\n            rosterOpen = true, labelSize = 2, tts = true, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            -- P1\n            arrow = true, nextRing = true, callouts = true, topUp = true,\n            tetherRadius = 16, tetherAngle = 7, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true,\n            -- Mana: arrow to my Wave Cannon Kyrios spot after Pantokrator.\n            kyrArrow = true,\n            -- P2\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            -- Which Party Synergy stack flexes: the strat's rule, or always the one closest to / furthest from the eye.\n            synFlexRule = \"Strat default\",\n            -- P3\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = true, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            -- P5\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            -- P6\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            -- Boss attack draws, from the game's own AOE data\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            -- Line colour for the \"Tether\" style (the user, 2026-11-15; it used to come out white).\n            tetherColor = \"Red\",\n            -- Guide style per mechanic, like Frog Draws: \"Arrow\" or \"Tether\" (a line from me to the spot).\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n        values = {},\n    }\n    cfg.STYLE_KEYS = { \"stLoop\", \"stSyn\", \"stLim\", \"stInt\", \"stHel\", \"stMon\", \"stDel\", \"stSig\", \"stOme\", \"stExa\", \"stUwc\", \"stClk\" }\n    -- Tether line colours (ABGR). Every colour slot of the line drawer gets the same one: with a white outline slot the\n    -- line came out white.\n    cfg.TETHER_COLOR_NAMES = { \"Red\", \"Orange\", \"Yellow\", \"Green\", \"Cyan\", \"Blue\", \"Magenta\", \"White\" }\n    cfg.TETHER_COLORS = { Red = 0xFF0000FF, Orange = 0xFF0088FF, Yellow = 0xFF00FFFF, Green = 0xFF00FF00, Cyan = 0xFFFFFF00,\n                          Blue = 0xFFFF0000, Magenta = 0xFFFF00FF, White = 0xFFFFFFFF }\n    -- Stands in for a script's arrow drawer: the usual arrow, or with that mechanic set to \"Tether\", a red line from me to the\n    -- spot. The arrow's start, heading and length give the spot (game heading: 0 south, pi/2 east). Reads the live setting.\n    function cfg.styledArrow(key, real)\n        local proxy = {}\n        function proxy.addArrow(_, x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            local live = data.topLooperSettings\n            if live and live.values[key] == \"Tether\" then\n                local reach = length + tipLength\n                local colors = live.TETHER_COLORS or {}\n                local color = colors[live.values.tetherColor] or 0xFF0000FF\n                live.tetherDrawers = live.tetherDrawers or {}\n                local drawer = live.tetherDrawers[color]\n                if drawer == nil then\n                    local overlay = Argus2 and Argus2.RenderFlags and Argus2.RenderFlags.FLAG_RENDER_OVERLAY or 0\n                    drawer = TensorCore.getCachedDrawer(color, color, color, color, 2, 0, overlay)\n                    live.tetherDrawers[color] = drawer\n                end\n                drawer:addLine(x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3)\n            else\n                real:addArrow(x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            end\n        end\n        return proxy\n    end\n    local loaded = FileExists(cfg.path) and FileLoad(cfg.path)\n    if type(loaded) ~= \"table\" then loaded = {} end\n    for key, default in pairs(cfg.defaults) do\n        if type(loaded[key]) == type(default) then\n            cfg.values[key] = loaded[key]\n        else\n            cfg.values[key] = default\n        end\n    end\n    data.topLooperSettings = cfg\n    -- Who's who for the flex. Sometimes a pull starts with only me in the party list, so the Roster never gets ready:\n    -- then match its saved jobs to the players around me and do the same flex here.\n    cfg.rosterView = function(Roster, me)\n        if Roster.isReady() and not (Roster.state and Roster.state()) then\n            return { ready = true, groups = Roster.groups, idOf = Roster.idOf, slotOf = Roster.slotOf,\n                     resolveFlex = Roster.resolveFlex, mySlot = Roster.mySlot,\n                     publish = function(key, byId)\n                         Roster.pull.set(key, byId)\n                         return Roster.my(key)\n                     end }\n        end\n        local saved = Roster.current()\n        local naur = Roster.state and Roster.state()\n        if naur then\n            saved = { members = {}, jobs = {} }\n            for slot, row in pairs(naur.bySlot) do saved.members[row.key] = slot; saved.jobs[row.key] = row.job end\n        end\n        if saved == nil or saved.members == nil or saved.jobs == nil then return nil end\n        local slotOfJob = {}\n        for guid, slot in pairs(saved.members) do\n            if saved.jobs[guid] == nil then return nil end\n            slotOfJob[saved.jobs[guid]] = slot\n        end\n        local ids, slots, count = {}, {}, 0\n        local function add(id, job)\n            local slot = slotOfJob[job]\n            if slot and ids[slot] == nil then\n                ids[slot], slots[id] = id, slot\n                count = count + 1\n            end\n        end\n        add(me.id, me.job)\n        for id, e in pairs(TensorCore.entityList(\"type=1,chartype=4\")) do\n            add(id, e.job)\n        end\n        if count ~= 8 then return nil end\n        local view = { ready = false }\n        function view.idOf(slot) return ids[slot] end\n        function view.slotOf(id) return slots[id] end\n        function view.mySlot() return slots[me.id] end\n        function view.publish(_, byId) return byId[me.id] end\n        function view.groups(name)\n            if name == \"g1\" then return { ids.T1, ids.M1, ids.R1, ids.H1 } end\n            return { ids.T2, ids.M2, ids.R2, ids.H2 }\n        end\n        -- In a group holding the same line twice, the higher priority player swaps across.\n        function view.resolveFlex(args)\n            local rank, i = {}, 0\n            for slot in args.prio:gmatch(\"%S+\") do\n                i = i + 1\n                rank[ids[slot]] = i\n            end\n            local function movers(list)\n                local seen, moved = {}, {}\n                for _, id in ipairs(list) do\n                    local line = args.attrOf[id]\n                    if seen[line] then\n                        moved[#moved + 1] = rank[id] < rank[seen[line]] and id or seen[line]\n                    else\n                        seen[line] = id\n                    end\n                end\n                return moved\n            end\n            local one, two = movers(args.groups.g1), movers(args.groups.g2)\n            local function after(list, leave, join)\n                local result = {}\n                for _, id in ipairs(list) do\n                    local gone = false\n                    for _, other in ipairs(leave) do\n                        if other == id then gone = true end\n                    end\n                    if not gone then result[#result + 1] = id end\n                end\n                for _, id in ipairs(join) do result[#result + 1] = id end\n                return result\n            end\n            local swaps = {}\n            for n = 1, #one do swaps[n] = { a = one[n], b = two[n] } end\n            return { g1 = after(args.groups.g1, one, two), g2 = after(args.groups.g2, two, one) }, swaps\n        end\n        return view\n    end\nend\n\n-- Guidance look (2026-11-25): one style for every guidance spot. mine(x, y, z, left, total): green ring with a disc that shrinks to nothing at\n-- the hit (left seconds of total; nil = ring only). other(x, y, z): a thin dim ring. Every guidance reaction falls back to its old ring without it.\nif data.topLook == nil or data.topLook.v ~= 1 then\n    local L = { v = 1 }\n    L.ring = TensorCore.getCachedDrawer(nil, nil, 0x2200FF00, 0xFF00FF00, 3)\n    L.disc = TensorCore.getCachedDrawer(nil, nil, 0x6600FF00, 0x0000FF00, 1)\n    L.thin = TensorCore.getCachedDrawer(nil, nil, 0x00FFFFFF, 0x88FFFFFF, 1.5)\n    function L.mine(x, y, z, left, total)\n        L.ring:addCircle(x, y, z, 1)\n        if left and total and total > 0 and left > 0 then\n            local r = math.min(1, left / total)\n            if r > 0.05 then L.disc:addCircle(x, y, z, r) end\n        end\n    end\n    function L.other(x, y, z)\n        L.thin:addCircle(x, y, z, 0.8)\n    end\n    data.topLook = L\nend\nif NAUR_Roster then NAUR_Roster.presetOf = function() local values = cfg.values return values.mana and \"Mana\" or values.ldpu and \"LPDU\" or values.oce and \"OCE\" or values.elemental and \"Elemental\" or \"NA\" end end\n-- The saved Tank mitigation choice, loaded even while the options window is closed (2026-11-25).\nif data.topTankMit == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-TankMit.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    data.topTankMit = { path = path, on = type(saved) == \"table\" and saved.on == true }\nend\nif data.topLooperOptionsClosed then\n    self.used = true\n    return\nend\nif cfg.sections == nil then\n    -- A row with a range is a slider; without one it is a checkbox; \"style\" makes an Arrow/Tether choice; \"choice\" picks from\n    -- the list in the row's 4th field. A new setting only\n    -- needs a row and a default.\n    -- In fight order. Each section runs arrow, spots, labels, then warnings and extras; draws that overlap something else are off by default.\n    cfg.sections = {\n        { \"All mechanics\", {\n            { \"rosterOpen\", \"Open Party Roster at the start\" },\n            { \"labelSize\", \"Spot label size\", 1, 3, \"%.1f\" },\n            { \"tts\", \"Callout text-to-speech\" },\n            { \"mitOn\", \"Mitigation (from the mit sheet)\" },\n        } },\n        { \"P1  Program Loop\", {\n            { \"arrow\", \"Arrow##loop\" },\n            { \"stLoop\", \"Arrow or tether##loop\", \"style\" },\n            { \"nextRing\", \"Next-spot ring\" },\n            { \"callouts\", \"Callouts\" },\n            { \"topUp\", \"Tank/healer top-up reminder\" },\n            { \"tetherRadius\", \"Tether spot distance (y)\", 12, 19, \"%.1f\" },\n            { \"tetherAngle\", \"Tether cheat angle (deg)\", 0, 14, \"%.0f\" },\n            { \"grabDistance\", \"Tether grab distance from boss (y)\", 2, 9, \"%.1f\" },\n            { \"towerOffset\", \"Tower off-centre (y)\", 0, 2.5, \"%.1f\" },\n        } },\n        { \"P1  Pantokrator\", {\n            { \"panCallouts\", \"Flex and bait callouts\" },\n        } },\n        { \"P2  Party Synergy\", {\n            { \"synArrow\", \"Arrow##syn\" },\n            { \"stSyn\", \"Arrow or tether##syn\", \"style\" },\n            { \"synSpots\", \"Spots##syn\" },\n            { \"synLabels\", \"My label##syn\" },\n            { \"synOthers\", \"Other roles' labels##syn\" },\n            { \"synFlex\", \"Flex reminder\" },\n            { \"synFlexRule\", \"Which stack flexes\", \"choice\", { \"Strat default\", \"Closest to eye\", \"Furthest from eye\" } },\n            { \"synKnock\", \"Knockback spots\" },\n            { \"synAoe\", \"Optical Laser draw (boss attack)\" },\n        } },\n        { \"P2  Limitless Synergy\", {\n            { \"limTank\", \"Tank tether arrow\" },\n            { \"limAoe\", \"Sagittarius Arrow draw (boss attack)\" },\n            { \"stLim\", \"Arrow or tether##lim\", \"style\" },\n        } },\n        { \"P3  Intermission\", {\n            { \"intArrow\", \"Arrow##int\" },\n            { \"stInt\", \"Arrow or tether##int\", \"style\" },\n            { \"intSpots\", \"Spots##int\" },\n            { \"intLabels\", \"Labels##int\" },\n        } },\n        { \"P3  Hello World\", {\n            { \"helArrow\", \"Arrow##hel\" },\n            { \"stHel\", \"Arrow or tether##hel\", \"style\" },\n            { \"helSpots\", \"Spots##hel\" },\n            { \"helLabels\", \"Labels##hel\" },\n            { \"helConga\", \"Conga spots after Critical Error\" },\n        } },\n        { \"P3  Monitors\", {\n            { \"monArrow\", \"Arrow##mon\" },\n            { \"stMon\", \"Arrow or tether##mon\", \"style\" },\n            { \"monRing\", \"Ring##mon\" },\n            { \"monFace\", \"Face lock##mon\" },\n            { \"monFacing\", \"Facing line (if not face locking)\" },\n            { \"monSouth\", \"Monitor 3 extra south (y)\", 0, 5, \"%.1f\" },\n        } },\n        { \"P4  Wave Cannons\", {\n            { \"wcAoe\", \"Wave Cannon line draws (boss attack)\" },\n        } },\n        { \"P5  Delta\", {\n            { \"delArrow\", \"Arrow##del\" },\n            { \"stDel\", \"Arrow or tether##del\", \"style\" },\n            { \"delSpots\", \"Spots##del\" },\n            { \"delLabels\", \"My label##del\" },\n            { \"delOthers\", \"Other roles' labels##del\" },\n            { \"delBreak\", \"Tether break warning\" },\n            { \"delSwap\", \"Fist swap reminder\" },\n            { \"delMonitor\", \"Monitor guidance\" },\n            { \"delFace\", \"Face lock##del\" },\n            { \"delOtherBeams\", \"Other players' monitor beams\" },\n            { \"delBossHalf\", \"Final Omega's monitor half\" },\n            { \"delAoe\", \"Optical Laser and fist puddle draws (boss attacks)\" },\n        } },\n        { \"P5  Sigma\", {\n            { \"sigArrow\", \"Arrow##sig\" },\n            { \"stSig\", \"Arrow or tether##sig\", \"style\" },\n            { \"sigSpots\", \"Spots##sig\" },\n            { \"sigLabels\", \"My label##sig\" },\n            { \"sigOthers\", \"Other roles' labels##sig\" },\n            { \"sigAoe\", \"Rear Lasers draw (boss attack)\" },\n        } },\n        { \"P5  Omega\", {\n            { \"omeArrow\", \"Arrow##ome\" },\n            { \"stOme\", \"Arrow or tether##ome\", \"style\" },\n            { \"omeSpots\", \"Spots##ome\" },\n            { \"omeLabels\", \"Labels##ome\" },\n            { \"omeClones\", \"Clone attack predraws (your MuAi cones cover it)\" },\n            { \"omeSafe\", \"  Clone predraws as safe area (off: red attacks)\" },\n            { \"omePreview\", \"  Preview the next pair (red attacks)\" },\n        } },\n        { \"P5  World bounces\", {\n            { \"worldDraw\", \"Near/Far bounce prediction\" },\n        } },\n        { \"P6  Exasquares\", {\n            { \"exaArrow\", \"Dodge arrow##exa\" },\n            { \"stExa\", \"Arrow or tether##exa\", \"style\" },\n            { \"exaDpsSupport\", \"  Side dodges##exa\" },\n            { \"exaZone\", \"Line draws##exa\" },\n            { \"exaSafe\", \"  Line draws as safe area (off: red lines)##exa\" },\n        } },\n        { \"P6  Unlimited Wave Cannon\", {\n            { \"uwcArrow\", \"Exaflare puddle arrow (both)\" },\n            { \"stUwc\", \"Arrow or tether##uwc\", \"style\" },\n        } },\n        { \"P6  Clock spots\", {\n            { \"clkWave\", \"Wave Cannon 1 clock spot arrow\" },\n            { \"clkMeteor\", \"Cosmo Meteor arrow\" },\n            { \"clkFlare\", \"Flare marker arrow\" },\n            { \"stClk\", \"Arrow or tether##clk\", \"style\" },\n        } },\n    }\n    -- The user's settings on 2026-11-08, saved as the NA preset. Every row has a value here.\n    cfg.presets = {\n        NA = {\n            rosterOpen = false, labelSize = 1.5, tts = false, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            arrow = true, nextRing = true, callouts = false, topUp = false,\n            tetherRadius = 16, tetherAngle = 0, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true, kyrArrow = true,\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            synFlexRule = \"Strat default\",\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = false, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n    }\nend\nlocal values = cfg.values\nlocal visible, open = GUI:Begin(\"Masado's draws###TopLooperOptions\", true, GUI.WindowFlags_AlwaysAutoResize)\nif visible then\n    local Roster = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n    if Roster ~= nil and Roster.current() ~= nil then\n        local slot = Roster.mySlot()\n        local base = (slot == \"H1\" or slot == \"R1\" or slot == \"M1\" or slot == \"T1\") and \"G1\" or \"G2\"\n        GUI:TextColored(0.4, 1, 0.4, 1, \"Party Roster: \" .. tostring(slot) .. \", base group \" .. base)\n    else\n        GUI:TextColored(1, 0.4, 0.4, 1, \"Party Roster not set: flex and role spots won't work\")\n    end\n    -- Opens our NAUR roster window when it is loaded, Anyone's popup otherwise (the user, 2026-11-15).\n    local popup = AnyoneCore and AnyoneCore.RosterPopup\n    if (NAUR_Roster or (popup and popup.openManual)) and GUI:Button(\"Edit Party Roster\") then\n        if NAUR_Roster then NAUR_Roster.show = true else popup.openManual() end\n    end\n    GUI:Spacing()\n    -- Strat presets, laid out like Frog Draws on DSR: plain name buttons, the strat in use drawn green. NA applies the user's\n    -- saved settings (NA guides); Elemental (ffxiv.tuufless.com/elemental/top) and OCE (materiaraiding.com/ultimate/top)\n    -- only switch the strat, for the solvers that have it. LPDU is the user's name for the raidplan/toolbox guides (2026-11-08).\n    -- One option row (the user, 2026-11-23): the name on the left, a dropdown lined up on the right. Returns the picked index.\n    local function optRow(label, id, current, items)\n        GUI:Text(label)\n        GUI:SameLine(230)\n        GUI:PushItemWidth(150)\n        local picked = GUI:Combo(\"##\" .. id, current, items)\n        GUI:PopItemWidth()\n        return picked\n    end\n    -- Mana: the JP Mana guide (lodestone blog 5536808).\n    local current = values.mana and \"Mana\" or values.ldpu and \"LPDU\" or values.oce and \"OCE\" or values.elemental and \"Elemental\" or \"NA\"\n    local strats = { \"NA\", \"Elemental\", \"OCE\", \"LPDU\", \"Mana\" }\n    local cur = 1\n    for i, strat in ipairs(strats) do if strat == current then cur = i end end\n    local pick = optRow(\"Preset\", \"TopStrat\", cur, strats)\n    if pick ~= cur and strats[pick] then\n        local strat = strats[pick]\n        if strat == \"NA\" then\n            for key, value in pairs(cfg.presets.NA) do\n                if cfg.defaults[key] ~= nil then values[key] = value end\n            end\n        end\n        values.elemental = strat == \"Elemental\"\n        values.oce = strat == \"OCE\"\n        values.ldpu = strat == \"LPDU\"\n        values.mana = strat == \"Mana\"\n        cfg.dirty = true\n    end\n    -- LPDU's second Exasquare already uses the \"Side dodges\" layout, so the box shows ticked while LPDU is the preset (the user,\n    -- 2026-11-11). It changes nothing there; the NA preset button puts it back to the saved NA choice.\n    if values.ldpu and not values.exaDpsSupport then\n        values.exaDpsSupport = true\n        cfg.dirty = true\n    end\n    -- The NA mit sheet plan ([Mit] reactions) on or off, styled like the presets (the user, 2026-11-08): the one in use drawn green.\n    do\n        local pick = optRow(\"Mitigation\", \"TopMit\", values.mitOn and 1 or 2, { \"NA\", \"Off\" })\n        if (pick == 1) ~= (values.mitOn == true) then values.mitOn = pick == 1 cfg.dirty = true end\n    end\n    -- Tank mitigation (the user, 2026-11-22): the [Tank Mit] reactions for the Warrior, Reprisal/Shake It Off from TOP Mitty plus the personal\n    -- mits and Provoke/Shirk of Warrior MT test. Off by default. Saved on its own (TOP-TankMit.lua): the settings block only keeps its own keys.\n    local tank = data.topTankMit\n    do\n        local pick = optRow(\"Tank mitigation\", \"TopTankMit\", tank.on and 1 or 2, { \"On\", \"Off\" })\n        if (pick == 1) ~= (tank.on == true) then tank.on = pick == 1 pcall(FileSave, tank.path, { on = tank.on }) end\n    end\n    -- Automarkers (the user, 2026-11-22: \"combine the option into Masado's draws\"): drawn here, written by [AM] Writer (no targeting).\n    local am = data.topAM\n    if am and am.drawOptions then\n        GUI:Spacing()\n        if GUI:CollapsingHeader(\"Automarkers##TopAMHeader\") then am.drawOptions() end\n    else\n        GUI:TextColored(0.55, 0.55, 0.6, 1, \"Automarkers: loading...\")\n    end\n    -- Boss draws (2026-11-22, the user: \"make all of the necessary looking good draws for everything\"): which groups of the\n    -- [Boss AoE] Everything row are drawn. Saved in Settings\\TOP-Draws.lua.\n    GUI:Spacing()\n    if GUI:CollapsingHeader(\"Optional boss draws##TopBossDraws\") then\n            local D = data.topDraws\n            if D == nil then\n                local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-Draws.lua]]\n                local saved = FileExists(path) and FileLoad(path)\n                D = { path = path, values = type(saved) == \"table\" and saved or {} }\n                D.defaults = { all = true, weapons = true, p2tank = true, p5 = true, p6 = true, p1 = false, p3 = false, rings = true, masado = true }\n                function D.on(group)\n                    local v = D.values[group]\n                    if v == nil then v = D.defaults[group] end\n                    return v == true\n                end\n                data.topDraws = D\n            end\n        if D.defaults.worlds == nil then D.defaults.worlds = true end -- [World] Jumps (2026-11-26), on by default\n        -- The necessary draws are always on (no options); only the two groups the user removed earlier stay switchable. Saved \"off\" values of the\n        -- always-on groups are cleared once.\n        if not D.cleaned then\n            D.cleaned = true\n            local dirty\n            for _, key in ipairs({ \"all\", \"weapons\", \"p2tank\", \"p5\", \"p6\", \"rings\", \"masado\", \"lpdu\" }) do\n                if D.values[key] == false then D.values[key] = nil dirty = true end\n            end\n            if dirty then pcall(FileSave, D.path, D.values) end\n        end\n        local groups = {\n            { \"p1\", \"P1 Pantokrator flamethrowers and missile puddles\" },\n            { \"p3\", \"P3 Wave Repeater rings and hand slams, Hello World circles\" },\n            { \"worlds\", \"P5 Hello Near/Distant World jumps\" },\n        }\n        for _, g in ipairs(groups) do\n            local cur = D.on(g[1]) and 1 or 2\n            local pick = optRow(g[2], \"TopDraw\" .. g[1], cur, { \"Enabled\", \"Disabled\" })\n            if pick ~= cur then\n                D.values[g[1]] = pick == 1\n                pcall(FileSave, D.path, D.values)\n            end\n        end\n    end\n    -- Auto LB (the user, 2026-11-23): the caster LB3 at Cosmo Meteor and the phys ranged LB3 after it. Default On, saved in TOP-AutoLB.lua.\n    local autoLB = data.topAutoLB\n    if autoLB == nil then\n        local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-AutoLB.lua]]\n        local saved = FileExists(path) and FileLoad(path)\n        autoLB = { path = path, on = not (type(saved) == \"table\" and saved.on == false) }\n        data.topAutoLB = autoLB\n    end\n    do\n        local pick = optRow(\"Auto LB\", \"TopAutoLB\", autoLB.on and 1 or 2, { \"On\", \"Off\" })\n        if (pick == 1) ~= (autoLB.on == true) then autoLB.on = pick == 1 pcall(FileSave, autoLB.path, { on = autoLB.on }) end\n    end\n    -- Tank LB3 (the user, 2026-11-29): tick which P6 tank LB3s to press (any tank job, ACR hotbar LB). Saved in TOP-TankLB.lua.\n    do\n        local L = data.topTankLB\n        if L == nil then\n            local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-TankLB.lua]]\n            local saved = FileExists(path) and FileLoad(path)\n            if type(saved) ~= \"table\" then saved = {} end\n            L = { path = path, cm = saved.cm ~= false, mn1 = saved.mn1 == true, mn2 = saved.mn2 ~= false }\n            data.topTankLB = L\n        end\n        GUI:Text(\"Tank LB3\")\n        GUI:SameLine(230)\n        for i, o in ipairs({ { \"cm\", \"Cosmo Memory\" }, { \"mn1\", \"Magic Number 1\" }, { \"mn2\", \"Magic Number 2\" } }) do\n            if i > 1 then GUI:SameLine() end\n            local v, changed = GUI:Checkbox(o[2] .. \"##TopTankLB\" .. o[1], L[o[1]] == true)\n            if changed then\n                L[o[1]] = v\n                pcall(FileSave, L.path, { cm = L.cm, mn1 = L.mn1, mn2 = L.mn2 })\n            end\n        end\n    end\n    -- Like Frog Draws' \"Quick style\": every mechanic's guide as arrows or as tethers. Lit when they all match.\n    do\n        local allArrow, allTether = true, true\n        for _, key in ipairs(cfg.STYLE_KEYS) do\n            if values[key] ~= \"Arrow\" then allArrow = false end\n            if values[key] ~= \"Tether\" then allTether = false end\n        end\n        local items = { \"All arrows\", \"All tethers\", \"Mixed\" }\n        local cur = allArrow and 1 or allTether and 2 or 3\n        local pick = optRow(\"Quick style\", \"TopStyle\", cur, items)\n        if pick ~= cur and pick <= 2 then\n            for _, key in ipairs(cfg.STYLE_KEYS) do values[key] = pick == 1 and \"Arrow\" or \"Tether\" end\n            cfg.dirty = true\n        end\n    end\n    -- Colour of the \"Tether\" lines, for every mechanic (the user, 2026-11-15).\n    GUI:PushItemWidth(170)\n    local names = cfg.TETHER_COLOR_NAMES\n    local currentColor = 1\n    for i, name in ipairs(names) do\n        if name == values.tetherColor then currentColor = i end\n    end\n    GUI:Text(\"Tether colour\")\n    GUI:SameLine(230)\n    local pickedColor = GUI:Combo(\"##TopTetherColor\", currentColor, names)\n    if pickedColor ~= currentColor and names[pickedColor] then\n        values.tetherColor = names[pickedColor]\n        cfg.dirty = true\n    end\n    GUI:PopItemWidth()\n    GUI:Spacing()\n    GUI:PushItemWidth(150)\n    for _, section in ipairs(cfg.sections) do\n        if GUI:CollapsingHeader(section[1]) then\n            GUI:Indent()\n            for _, row in ipairs(section[2]) do\n                local value, changed\n                -- Row look (the user, 2026-11-23, screenshot): the name on the left, a dropdown lined up on the right.\n                local label = tostring(row[2]):gsub(\"##.*$\", \"\")\n                local id = \"##TopOpt\" .. tostring(row[1])\n                GUI:Text(label)\n                GUI:SameLine(230)\n                if row[3] == nil then\n                    local items = { \"Enabled\", \"Disabled\" }\n                    local current = values[row[1]] and 1 or 2\n                    local picked = GUI:Combo(id, current, items)\n                    if picked ~= current and items[picked] then value, changed = picked == 1, true end\n                elseif row[3] == \"style\" then\n                    -- Frog Draws' per-mechanic style: Arrow or Tether.\n                    local items = { \"Arrow\", \"Tether\" }\n                    local current = values[row[1]] == \"Tether\" and 2 or 1\n                    local picked = GUI:Combo(id, current, items)\n                    if picked ~= current and items[picked] then value, changed = items[picked], true end\n                elseif row[3] == \"choice\" then\n                    local items = row[4]\n                    local current = 1\n                    for i, item in ipairs(items) do\n                        if item == values[row[1]] then current = i end\n                    end\n                    local picked = GUI:Combo(id, current, items)\n                    if picked ~= current and items[picked] then value, changed = items[picked], true end\n                else\n                    value, changed = GUI:SliderFloat(id, values[row[1]], row[3], row[4], row[5])\n                end\n                if changed then\n                    values[row[1]] = value\n                    cfg.dirty = true\n                end\n            end\n            GUI:Unindent()\n            GUI:Spacing()\n        end\n    end\n    GUI:PopItemWidth()\n    GUI:Spacing()\n    if GUI:Button(\"Reset to defaults\") then\n        for key, default in pairs(cfg.defaults) do\n            values[key] = default\n        end\n        cfg.dirty = true\n    end\n    -- Callout text-to-speech on or off, one click from the bottom of the window.\n    GUI:SameLine()\n    if GUI:Button(values.tts and \"TTS: On###TopTts\" or \"TTS: Off###TopTts\") then\n        values.tts = not values.tts\n        cfg.dirty = true\n    end\n    -- Every callout (text and speech) on or off, beside TTS (the user, 2026-11-08).\n    GUI:SameLine()\n    if GUI:Button(values.calloutOn and \"Callouts: On###TopCallouts\" or \"Callouts: Off###TopCallouts\") then\n        values.calloutOn = not values.calloutOn\n        cfg.dirty = true\n    end\nend\n-- Save once a slider is released rather than on every drag step.\nif cfg.dirty and not GUI:IsAnyItemActive() then\n    cfg.dirty = false\n    FileSave(cfg.path, values)\nend\nGUI:End()\nif open == false then\n    data.topLooperOptionsClosed = true\nend\nself.used = true\n",
 							name = "Options Window",
 							uuid = "caec4781-ddb1-820b-a947-d70037b87010",
 							version = 2.1,
@@ -2250,7 +2420,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- [World] Jumps (2026-11-26, the user: \"just the main component for Hello World to avoid the froze\"; our own copy of the encrypted\n-- Hello Distant/Near World draw, which is switched off in New Universal).\n-- Near World 3442 / Distant World 3443: when the debuff runs out, the holder is hit (r8), then it jumps twice, 1s apart (r4):\n-- Near to the NEAREST player from the last one hit, Distant to the FURTHEST (confirmed in 115 logged hits).\n-- Shown while a holder has 15s or less left (like the original), then follows the real hits ([World] Hits) until the 2nd jump lands.\n-- Light on purpose: 8 players at most, nothing made per frame, nothing drawn when no debuff is near its end.\n-- Switch \"P5 Hello Near/Distant World jumps\" in Optional boss draws (Settings\\TOP-Draws.lua key \"worlds\", on by default).\nlocal D = data.topDraws\nif D == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-Draws.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    D = { path = path, values = type(saved) == \"table\" and saved or {} }\n    D.defaults = { all = true, weapons = true, p2tank = true, p5 = true, p6 = true, p1 = false, p3 = false, rings = true, worlds = true }\n    function D.on(group)\n        local v = D.values[group]\n        if v == nil then v = D.defaults[group] end\n        return v == true\n    end\n    data.topDraws = D\nend\nif D.values.worlds == false then\n    self.used = true\n    return\nend\nlocal W = data.topWorld\nif W == nil then\n    W = { party = {}, near = { hits = 0 }, distant = { hits = 0 } }\n    data.topWorld = W\nend\nif W.v ~= 1 then\n    W.v = 1\n    W.SLOTS = { \"T1\", \"T2\", \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" }\n    W.near.buff, W.near.far = 3442, false\n    W.distant.buff, W.distant.far = 3443, true\n    -- Near = blue, Distant = purple; the rings that will hit me are thicker.\n    W.near.ring = TensorCore.getCachedDrawer(nil, nil, 0x18FF8800, 0xFFFF8800, 1.5)\n    W.near.mine = TensorCore.getCachedDrawer(nil, nil, 0x30FF8800, 0xFFFFAA33, 3.5)\n    W.distant.ring = TensorCore.getCachedDrawer(nil, nil, 0x18FF33CC, 0xFFFF33CC, 1.5)\n    W.distant.mine = TensorCore.getCachedDrawer(nil, nil, 0x30FF33CC, 0xFFFF77EE, 3.5)\n    function W.alive(e) return e.hp == nil or e.hp.current == nil or e.hp.current > 0 end\n    -- The player hit next from src: nearest (Near) or furthest (Distant), never src itself.\n    function W.pick(src, far)\n        local best, bestD\n        for i = 1, W.n do\n            local e = W.party[i]\n            if e.id ~= src.id and W.alive(e) then\n                local dx, dz = e.pos.x - src.pos.x, e.pos.z - src.pos.z\n                local d2 = dx * dx + dz * dz\n                if bestD == nil or (far and d2 > bestD) or (not far and d2 < bestD) then best, bestD = e, d2 end\n            end\n        end\n        return best\n    end\n    function W.ring(k, e, r)\n        local drawer = (e.id == W.meId) and k.mine or k.ring\n        drawer:addCircle(e.pos.x, e.pos.y, e.pos.z, r)\n    end\n    -- Draws the hits still to come from src: the src ring (r8) when it is the holder, then up to `jumps` jumps (r4).\n    function W.chain(k, src, holderRing, jumps)\n        if holderRing then W.ring(k, src, 8) end\n        local from = src\n        for _ = 1, jumps do\n            local nxt = W.pick(from, k.far)\n            if nxt == nil then return end\n            W.ring(k, nxt, 4)\n            from = nxt\n        end\n    end\nend\nlocal me = TensorCore.mGetPlayer()\nif me == nil or me.pos == nil then\n    self.used = true\n    return\nend\nW.meId = me.id\nlocal now = Now()\n-- Quick exit: no chain running and no Near/Distant World debuff with 15s or less left on anyone.\nlocal busy = false\nfor _, k in ipairs({ W.near, W.distant }) do\n    if k.at and now - k.at > 3000 then k.hits = 0 end\n    if k.hits > 0 and k.hits < 3 then busy = true end\nend\n-- The party (reused table): the Party Roster, else me + the players around.\nlocal n = 0\nlocal R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R ~= nil and R.current() ~= nil then\n    for _, slot in ipairs(W.SLOTS) do\n        local r = R.entOf(slot)\n        local e = r and r.id and TensorCore.mGetEntity(r.id)\n        if e and e.pos then\n            n = n + 1\n            W.party[n] = e\n        end\n    end\nend\nif n < 2 then\n    n = 1\n    W.party[1] = me\n    for _, e in pairs(TensorCore.entityList(\"type=1,chartype=4\") or {}) do\n        if e and e.id ~= me.id and e.pos and n < 8 then\n            n = n + 1\n            W.party[n] = e\n        end\n    end\nend\nfor i = n + 1, #W.party do W.party[i] = nil end\nW.n = n\nfor _, k in ipairs({ W.near, W.distant }) do\n    if k.hits > 0 and k.hits < 3 then\n        -- After the holder's hit: from whoever was hit last, the jumps still to come.\n        local src = k.last and TensorCore.mGetEntity(k.last)\n        if src and src.pos then W.chain(k, src, false, 3 - k.hits) end\n    elseif not busy or k.hits == 0 then\n        for i = 1, n do\n            local e = W.party[i]\n            local b = W.alive(e) and TensorCore.getBuff(e.id, k.buff)\n            if b and b.duration and b.duration > 0 and b.duration <= 15 then W.chain(k, e, true, 2) end\n        end\n    end\nend\nself.used = true\n",
+							actionLua = "-- [World] Jumps (2026-11-26, the user: \"just the main component for Hello World to avoid the froze\"; our own copy of the encrypted\n-- Hello Distant/Near World draw, which is switched off in New Universal).\n-- Near World 3442 / Distant World 3443: when the debuff runs out, the holder is hit (r8), then it jumps twice, 1s apart (r4):\n-- Near to the NEAREST player from the last one hit, Distant to the FURTHEST (confirmed in 115 logged hits).\n-- Shown while a holder has 8s or less left (the user, 2026-11-29: 15s like the original was too early), then follows the real hits ([World] Hits) until the 2nd jump lands.\n-- Light on purpose: 8 players at most, nothing made per frame, nothing drawn when no debuff is near its end.\n-- Switch \"P5 Hello Near/Distant World jumps\" in Optional boss draws (Settings\\TOP-Draws.lua key \"worlds\", on by default).\nlocal D = data.topDraws\nif D == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-Draws.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    D = { path = path, values = type(saved) == \"table\" and saved or {} }\n    D.defaults = { all = true, weapons = true, p2tank = true, p5 = true, p6 = true, p1 = false, p3 = false, rings = true, worlds = true }\n    function D.on(group)\n        local v = D.values[group]\n        if v == nil then v = D.defaults[group] end\n        return v == true\n    end\n    data.topDraws = D\nend\nif D.values.worlds == false then\n    self.used = true\n    return\nend\nlocal W = data.topWorld\nif W == nil then\n    W = { party = {}, near = { hits = 0 }, distant = { hits = 0 } }\n    data.topWorld = W\nend\nif W.v ~= 1 then\n    W.v = 1\n    W.SLOTS = { \"T1\", \"T2\", \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" }\n    W.near.buff, W.near.far = 3442, false\n    W.distant.buff, W.distant.far = 3443, true\n    -- Near = blue, Distant = purple; the rings that will hit me are thicker.\n    W.near.ring = TensorCore.getCachedDrawer(nil, nil, 0x18FF8800, 0xFFFF8800, 1.5)\n    W.near.mine = TensorCore.getCachedDrawer(nil, nil, 0x30FF8800, 0xFFFFAA33, 3.5)\n    W.distant.ring = TensorCore.getCachedDrawer(nil, nil, 0x18FF33CC, 0xFFFF33CC, 1.5)\n    W.distant.mine = TensorCore.getCachedDrawer(nil, nil, 0x30FF33CC, 0xFFFF77EE, 3.5)\n    function W.alive(e) return e.hp == nil or e.hp.current == nil or e.hp.current > 0 end\n    -- The player hit next from src: nearest (Near) or furthest (Distant), never src itself.\n    function W.pick(src, far)\n        local best, bestD\n        for i = 1, W.n do\n            local e = W.party[i]\n            if e.id ~= src.id and W.alive(e) then\n                local dx, dz = e.pos.x - src.pos.x, e.pos.z - src.pos.z\n                local d2 = dx * dx + dz * dz\n                if bestD == nil or (far and d2 > bestD) or (not far and d2 < bestD) then best, bestD = e, d2 end\n            end\n        end\n        return best\n    end\n    function W.ring(k, e, r)\n        local drawer = (e.id == W.meId) and k.mine or k.ring\n        drawer:addCircle(e.pos.x, e.pos.y, e.pos.z, r)\n    end\n    -- Draws the hits still to come from src: the src ring (r8) when it is the holder, then up to `jumps` jumps (r4).\n    function W.chain(k, src, holderRing, jumps)\n        if holderRing then W.ring(k, src, 8) end\n        local from = src\n        for _ = 1, jumps do\n            local nxt = W.pick(from, k.far)\n            if nxt == nil then return end\n            W.ring(k, nxt, 4)\n            from = nxt\n        end\n    end\nend\nlocal me = TensorCore.mGetPlayer()\nif me == nil or me.pos == nil then\n    self.used = true\n    return\nend\nW.meId = me.id\nlocal now = Now()\n-- Quick exit: no chain running and no Near/Distant World debuff with 8s or less left on anyone.\nlocal busy = false\nfor _, k in ipairs({ W.near, W.distant }) do\n    if k.at and now - k.at > 3000 then k.hits = 0 end\n    if k.hits > 0 and k.hits < 3 then busy = true end\nend\n-- The party (reused table): the Party Roster, else me + the players around.\nlocal n = 0\nlocal R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R ~= nil and R.current() ~= nil then\n    for _, slot in ipairs(W.SLOTS) do\n        local r = R.entOf(slot)\n        local e = r and r.id and TensorCore.mGetEntity(r.id)\n        if e and e.pos then\n            n = n + 1\n            W.party[n] = e\n        end\n    end\nend\nif n < 2 then\n    n = 1\n    W.party[1] = me\n    for _, e in pairs(TensorCore.entityList(\"type=1,chartype=4\") or {}) do\n        if e and e.id ~= me.id and e.pos and n < 8 then\n            n = n + 1\n            W.party[n] = e\n        end\n    end\nend\nfor i = n + 1, #W.party do W.party[i] = nil end\nW.n = n\nfor _, k in ipairs({ W.near, W.distant }) do\n    if k.hits > 0 and k.hits < 3 then\n        -- After the holder's hit: from whoever was hit last, the jumps still to come.\n        local src = k.last and TensorCore.mGetEntity(k.last)\n        if src and src.pos then W.chain(k, src, false, 3 - k.hits) end\n    elseif not busy or k.hits == 0 then\n        for i = 1, n do\n            local e = W.party[i]\n            local b = W.alive(e) and TensorCore.getBuff(e.id, k.buff)\n            if b and b.duration and b.duration > 0 and b.duration <= 8 then W.chain(k, e, true, 2) end\n        end\n    end\nend\nself.used = true\n",
 							name = "[World] Jumps",
 							uuid = "09ce2d4c-aad1-3f1d-9191-bca80453042c",
 							version = 2.1,
@@ -2269,6 +2439,326 @@ local tbl =
 				timerEndOffset = 99999,
 				timerStartOffset = -30,
 				uuid = "8008cce3-f79a-9fe3-b351-b9ff78ad5a47",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"7ac99936-c948-14ff-b6f1-f4a8d801bad7",
+									true,
+								},
+								
+								{
+									"efaf3bfe-5967-0680-9a30-d9fefe5035ca",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_TheBlackestNightOT",
+							name = "TBN OT",
+							uuid = "e4f5b021-023d-d9cb-a0a8-cd87b26b51e9",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-29 [DRK filler] tbn_ot\n-- [DRK filler] helpers, built once per pull (data is cleared on wipe)\nlocal F = data.drkFill\nif F == nil then\n    F = {}\n    F.TBN = { 210.0, 290.8, 619.4, 722.2, 892.3, 974.8, 1194.3, 1242.3, 1276.2, 1307.4 }\n    F.OBL = { 210.0, 290.8, 722.2, 892.3, 974.8, 1194.3, 1276.2, 1307.4 }\n    F.LD = { { 106.5, 107.4 }, { 798.5, 804.3 }, { 1238.0, 1243.4 } }\n    -- seconds of real time until a planned use; the timeline jumps ~74 s at the P1->P2 change (~125 -> 200)\n    function F.gap(now, at)\n        local g = at - now\n        if now < 130 and at >= 200 then g = g - 74 end   -- only from P1 (the timeline skips ~126 -> 200)\n        return g\n    end\n    -- false when a planned use of the button is coming within `need` seconds, or its window started less than 6 s ago\n    function F.free(list, now, need)\n        for _, at in ipairs(list) do\n            local g = F.gap(now, at)\n            if g > -6 and g < need then return false end\n        end\n        return true\n    end\n    function F.nearLD(now)\n        for _, w in ipairs(F.LD) do\n            if now >= w[1] - 3 and now <= w[2] + 0.5 then return true end\n        end\n        return false\n    end\n    function F.targeted(id)\n        for _, e in pairs(TensorCore.entityList(\"alive,attackable,maxdistance=50\") or {}) do\n            if e.targetid == id then return true end\n        end\n        return false\n    end\n    function F.ot()\n        local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        if R == nil or R.current() == nil then return nil end\n        local mine = R.mySlot()\n        local e = R.entOf(mine == \"T1\" and \"T2\" or \"T1\")\n        local x = e and e.id and TensorCore.mGetEntity(e.id)\n        if x and x.hp and x.hp.current > 0 then return x end\n        return nil\n    end\n    function F.lowestPct()\n        local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        if R == nil or R.current() == nil then return 100 end\n        local low = 100\n        for _, s in ipairs({ \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" }) do\n            local e = R.entOf(s)\n            local x = e and e.id and TensorCore.mGetEntity(e.id)\n            if x and x.hp and x.hp.current > 0 and x.hp.percent < low then low = x.hp.percent end\n        end\n        return low\n    end\n    data.drkFill = F\nend\nlocal now = TensorReactions_CurrentTimer or 0\nlocal t = data.topTankMit\nif now <= 0 or Player == nil or Player.job ~= 32 or not (t and t.on) then return false end\nif F.nearLD(now) then return false end\nif not F.free(F.TBN, now, 17) or (Player.mp and Player.mp.current or 0) < 6000 then return false end\nlocal ot = F.ot()\nreturn ot ~= nil and F.targeted(ot.id) and not F.targeted(Player.id)",
+							name = "DRK filler: tbn_ot",
+							uuid = "7ac99936-c948-14ff-b6f1-f4a8d801bad7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7393,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "TBN OT ready",
+							uuid = "efaf3bfe-5967-0680-9a30-d9fefe5035ca",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 15,
+				name = "[Tank Mit] DRK Filler - TBN on the other tank",
+				throttleTime = 500,
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 99999,
+				timerStartOffset = -30,
+				uuid = "2c78fdbb-fcec-60df-bbf6-543f21e04b6a",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"4fb5eaec-6c6c-4d8e-b5a1-334053979b9a",
+									true,
+								},
+								
+								{
+									"2ba4129b-0837-65e1-9f85-bb82a438f342",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_TheBlackestNightLowest",
+							name = "TBN lowest",
+							uuid = "0a6f62f4-2e42-cc56-9122-ef89821e7e45",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-29 [DRK filler] tbn_low\n-- [DRK filler] helpers, built once per pull (data is cleared on wipe)\nlocal F = data.drkFill\nif F == nil then\n    F = {}\n    F.TBN = { 210.0, 290.8, 619.4, 722.2, 892.3, 974.8, 1194.3, 1242.3, 1276.2, 1307.4 }\n    F.OBL = { 210.0, 290.8, 722.2, 892.3, 974.8, 1194.3, 1276.2, 1307.4 }\n    F.LD = { { 106.5, 107.4 }, { 798.5, 804.3 }, { 1238.0, 1243.4 } }\n    -- seconds of real time until a planned use; the timeline jumps ~74 s at the P1->P2 change (~125 -> 200)\n    function F.gap(now, at)\n        local g = at - now\n        if now < 130 and at >= 200 then g = g - 74 end   -- only from P1 (the timeline skips ~126 -> 200)\n        return g\n    end\n    -- false when a planned use of the button is coming within `need` seconds, or its window started less than 6 s ago\n    function F.free(list, now, need)\n        for _, at in ipairs(list) do\n            local g = F.gap(now, at)\n            if g > -6 and g < need then return false end\n        end\n        return true\n    end\n    function F.nearLD(now)\n        for _, w in ipairs(F.LD) do\n            if now >= w[1] - 3 and now <= w[2] + 0.5 then return true end\n        end\n        return false\n    end\n    function F.targeted(id)\n        for _, e in pairs(TensorCore.entityList(\"alive,attackable,maxdistance=50\") or {}) do\n            if e.targetid == id then return true end\n        end\n        return false\n    end\n    function F.ot()\n        local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        if R == nil or R.current() == nil then return nil end\n        local mine = R.mySlot()\n        local e = R.entOf(mine == \"T1\" and \"T2\" or \"T1\")\n        local x = e and e.id and TensorCore.mGetEntity(e.id)\n        if x and x.hp and x.hp.current > 0 then return x end\n        return nil\n    end\n    function F.lowestPct()\n        local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        if R == nil or R.current() == nil then return 100 end\n        local low = 100\n        for _, s in ipairs({ \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" }) do\n            local e = R.entOf(s)\n            local x = e and e.id and TensorCore.mGetEntity(e.id)\n            if x and x.hp and x.hp.current > 0 and x.hp.percent < low then low = x.hp.percent end\n        end\n        return low\n    end\n    data.drkFill = F\nend\nlocal now = TensorReactions_CurrentTimer or 0\nlocal t = data.topTankMit\nif now <= 0 or Player == nil or Player.job ~= 32 or not (t and t.on) then return false end\nif F.nearLD(now) then return false end\nif not F.free(F.TBN, now, 17) or (Player.mp and Player.mp.current or 0) < 6000 then return false end\nlocal ot = F.ot()\nif ot ~= nil and F.targeted(ot.id) and not F.targeted(Player.id) then return false end\nreturn F.lowestPct() < 80",
+							name = "DRK filler: tbn_low",
+							uuid = "4fb5eaec-6c6c-4d8e-b5a1-334053979b9a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7393,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "TBN lowest ready",
+							uuid = "2ba4129b-0837-65e1-9f85-bb82a438f342",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 15,
+				name = "[Tank Mit] DRK Filler - TBN on the lowest member",
+				throttleTime = 500,
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 99999,
+				timerStartOffset = -30,
+				uuid = "b73dcea2-7f53-ac14-9e56-b3f9ea422287",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ce88341e-9e6e-a349-b943-9b517057af3f",
+									true,
+								},
+								
+								{
+									"0f61964f-dde2-7303-a5c3-3158fe734bdd",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_OblationOT",
+							name = "Oblation OT",
+							uuid = "7a576932-b261-3aa9-8217-cdb3dd476677",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-29 [DRK filler] obl_ot\n-- [DRK filler] helpers, built once per pull (data is cleared on wipe)\nlocal F = data.drkFill\nif F == nil then\n    F = {}\n    F.TBN = { 210.0, 290.8, 619.4, 722.2, 892.3, 974.8, 1194.3, 1242.3, 1276.2, 1307.4 }\n    F.OBL = { 210.0, 290.8, 722.2, 892.3, 974.8, 1194.3, 1276.2, 1307.4 }\n    F.LD = { { 106.5, 107.4 }, { 798.5, 804.3 }, { 1238.0, 1243.4 } }\n    -- seconds of real time until a planned use; the timeline jumps ~74 s at the P1->P2 change (~125 -> 200)\n    function F.gap(now, at)\n        local g = at - now\n        if now < 130 and at >= 200 then g = g - 74 end   -- only from P1 (the timeline skips ~126 -> 200)\n        return g\n    end\n    -- false when a planned use of the button is coming within `need` seconds, or its window started less than 6 s ago\n    function F.free(list, now, need)\n        for _, at in ipairs(list) do\n            local g = F.gap(now, at)\n            if g > -6 and g < need then return false end\n        end\n        return true\n    end\n    function F.nearLD(now)\n        for _, w in ipairs(F.LD) do\n            if now >= w[1] - 3 and now <= w[2] + 0.5 then return true end\n        end\n        return false\n    end\n    function F.targeted(id)\n        for _, e in pairs(TensorCore.entityList(\"alive,attackable,maxdistance=50\") or {}) do\n            if e.targetid == id then return true end\n        end\n        return false\n    end\n    function F.ot()\n        local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        if R == nil or R.current() == nil then return nil end\n        local mine = R.mySlot()\n        local e = R.entOf(mine == \"T1\" and \"T2\" or \"T1\")\n        local x = e and e.id and TensorCore.mGetEntity(e.id)\n        if x and x.hp and x.hp.current > 0 then return x end\n        return nil\n    end\n    function F.lowestPct()\n        local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        if R == nil or R.current() == nil then return 100 end\n        local low = 100\n        for _, s in ipairs({ \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" }) do\n            local e = R.entOf(s)\n            local x = e and e.id and TensorCore.mGetEntity(e.id)\n            if x and x.hp and x.hp.current > 0 and x.hp.percent < low then low = x.hp.percent end\n        end\n        return low\n    end\n    data.drkFill = F\nend\nlocal now = TensorReactions_CurrentTimer or 0\nlocal t = data.topTankMit\nif now <= 0 or Player == nil or Player.job ~= 32 or not (t and t.on) then return false end\nif F.nearLD(now) then return false end\nif not F.free(F.OBL, now, 62) then return false end\nlocal ot = F.ot()\nreturn ot ~= nil and F.targeted(ot.id) and not F.targeted(Player.id)",
+							name = "DRK filler: obl_ot",
+							uuid = "ce88341e-9e6e-a349-b943-9b517057af3f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25754,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Oblation OT ready",
+							uuid = "0f61964f-dde2-7303-a5c3-3158fe734bdd",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 15,
+				name = "[Tank Mit] DRK Filler - Oblation on the other tank",
+				throttleTime = 500,
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 99999,
+				timerStartOffset = -30,
+				uuid = "b9d9606d-93cb-b4ae-b06f-0dacbc193ad5",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local e = eventArgs and eventArgs.entityID and TensorCore.mGetEntity(eventArgs.entityID)\nlocal who = e and e.name or tostring(eventArgs and eventArgs.entityID)\ndata.topTankLB3Seen = { at = Now(), timer = TensorReactions_CurrentTimer or 0, who = who }\nd(\"[LB3] tank LB3 by \" .. tostring(who) .. \" at \" .. string.format(\"%.2f\", TensorReactions_CurrentTimer or 0))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"7640926f-049b-e0bd-9821-967607298acc",
+									true,
+								},
+							},
+							name = "Remember tank LB3",
+							uuid = "4a58ea04-216f-6c12-85d6-be621ba003cb",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [LB3] Tank LB seen (2026-11-29): any tank LB3 cast (Last Bastion 199, Land Waker 4240, Dark Force 4241, Gunmetal Soul 17105)\nlocal id = eventArgs ~= nil and eventArgs.spellID\nreturn id == 199 or id == 4240 or id == 4241 or id == 17105",
+							dequeueIfLuaFalse = true,
+							name = "Tank LB3 cast",
+							uuid = "7640926f-049b-e0bd-9821-967607298acc",
+							version = 3,
+						},
+					},
+				},
+				eventType = 2,
+				mechanicTime = 15,
+				name = "[LB3] Tank LB seen",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 99984,
+				timerStartOffset = -45,
+				uuid = "3624ef5e-327b-91a6-8b07-3cf11a199604",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.topWarPot = Now()\nd(\"[WAR Opt] potion at \" .. string.format(\"%.2f\", TensorReactions_CurrentTimer or 0))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"c34cdb68-71bc-1fdb-ae37-d9cbe4546b30",
+									true,
+								},
+							},
+							name = "Remember my potion",
+							uuid = "80765d7b-4013-7093-b20d-27f62323f103",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] Potion seen (2026-11-29): my item use (cast 846)\nreturn eventArgs ~= nil and eventArgs.spellID == 846 and Player ~= nil and eventArgs.entityID == Player.id",
+							dequeueIfLuaFalse = true,
+							name = "My item use",
+							uuid = "c34cdb68-71bc-1fdb-ae37-d9cbe4546b30",
+							version = 3,
+						},
+					},
+				},
+				eventType = 2,
+				mechanicTime = 15,
+				name = "[WAR Opt] Potion seen",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 99984,
+				timerStartOffset = -45,
+				uuid = "2ae6bf8c-9236-4172-b08d-93df065a159a",
 				version = 2,
 			},
 		},
@@ -3025,6 +3515,178 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"cb6872be-8a29-1be0-9ba8-cfe7d145d954",
+									true,
+								},
+								
+								{
+									"8c818a3d-2741-1548-a19a-5a625b1ea66e",
+									true,
+								},
+								
+								{
+									"e872be26-2a53-afa1-95bb-881b5ada335d",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "ecb2a00b-b706-47a3-ba98-5567c8f0cd87",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "cb6872be-8a29-1be0-9ba8-cfe7d145d954",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "8c818a3d-2741-1548-a19a-5a625b1ea66e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "e872be26-2a53-afa1-95bb-881b5ada335d",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 69.2,
+				name = "[Tank Mit] PLD T1 P1 Pantokrator - Divine Veil",
+				timeRange = true,
+				timelineIndex = 15,
+				timerEndOffset = 6.1,
+				timerStartOffset = -3,
+				uuid = "e612eb59-292a-3d03-9ab7-023f4fea61f7",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"555fa4be-f0d2-6cd4-9227-8fce622df559",
+									true,
+								},
+								
+								{
+									"0bd8f151-7366-f1b4-8763-ae5fa297cac0",
+									true,
+								},
+								
+								{
+									"c8ed0895-4215-e74f-b616-7b5649f18898",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "429bcbcb-0c1d-0ebd-bd70-4a86971f6796",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "555fa4be-f0d2-6cd4-9227-8fce622df559",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "0bd8f151-7366-f1b4-8763-ae5fa297cac0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "c8ed0895-4215-e74f-b616-7b5649f18898",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 69.2,
+				name = "[Tank Mit] PLD T2 P1 Pantokrator - Divine Veil",
+				timeRange = true,
+				timelineIndex = 15,
+				timerEndOffset = 6.1,
+				timerStartOffset = -3,
+				uuid = "fcb24901-0750-70bf-a657-ca5a57bb3d6c",
+				version = 2,
+			},
+		},
 	},
 	[16] = 
 	{
@@ -3104,8 +3766,11 @@ local tbl =
 				},
 				mechanicTime = 75.3,
 				name = "[Tank Mit] P1 WAR Reprisal (75.3 -4)",
+				timeRange = true,
 				timelineIndex = 16,
+				timerEndOffset = 5.3,
 				timerOffset = -4,
+				timerStartOffset = 1,
 				uuid = "ee48f391-aa4f-457b-bc63-3fac6d92cc8e",
 				version = 2,
 			},
@@ -3512,8 +4177,8 @@ local tbl =
 				name = "[Tank Mit] DRK T1 P1 Stack 1 - Reprisal",
 				timeRange = true,
 				timelineIndex = 17,
-				timerEndOffset = 4.7,
-				timerStartOffset = -0.3,
+				timerEndOffset = -0.3,
+				timerStartOffset = -5,
 				uuid = "1d6695cd-908a-8e46-9b68-356afea56310",
 				version = 2,
 			},
@@ -3598,9 +4263,95 @@ local tbl =
 				name = "[Tank Mit] GNB T1 P1 Stack 1 - Reprisal",
 				timeRange = true,
 				timelineIndex = 17,
-				timerEndOffset = 4.7,
-				timerStartOffset = -0.3,
+				timerEndOffset = -0.3,
+				timerStartOffset = -5,
 				uuid = "dd1a4aa6-48d1-896e-bb72-1f3208af3545",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"034acbb4-c374-6eb8-8290-af0a031eb915",
+									true,
+								},
+								
+								{
+									"3fc9a17f-7291-09f1-bfb6-083086a21a44",
+									true,
+								},
+								
+								{
+									"0dff0f7e-20e3-acc7-a3f0-9426c5bbe59b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "f23851d3-e955-415c-9e40-de2da8c79839",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "034acbb4-c374-6eb8-8290-af0a031eb915",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "3fc9a17f-7291-09f1-bfb6-083086a21a44",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "0dff0f7e-20e3-acc7-a3f0-9426c5bbe59b",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 81.3,
+				name = "[Tank Mit] PLD T1 P1 Stack 1 - Reprisal",
+				timeRange = true,
+				timelineIndex = 17,
+				timerEndOffset = -0.3,
+				timerStartOffset = -5,
+				uuid = "99dcfe29-072f-8cc4-9bc1-e540085a99aa",
 				version = 2,
 			},
 		},
@@ -4425,8 +5176,8 @@ local tbl =
 				name = "[Tank Mit] DRK T2 P1 Stack 3 - Reprisal",
 				timeRange = true,
 				timelineIndex = 21,
-				timerEndOffset = 4.7,
-				timerStartOffset = -0.3,
+				timerEndOffset = -0.3,
+				timerStartOffset = -5,
 				uuid = "f8cc6fd3-ba19-b101-99ae-ca73d0097da6",
 				version = 2,
 			},
@@ -4511,9 +5262,95 @@ local tbl =
 				name = "[Tank Mit] GNB T2 P1 Stack 3 - Reprisal",
 				timeRange = true,
 				timelineIndex = 21,
-				timerEndOffset = 4.7,
-				timerStartOffset = -0.3,
+				timerEndOffset = -0.3,
+				timerStartOffset = -5,
 				uuid = "718a91d1-20ad-2f7e-8074-8a95b922f2a9",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"294a0282-abf5-6176-8d57-c6f42934a37e",
+									true,
+								},
+								
+								{
+									"c8c4e342-5067-db60-8ce3-e4d62745a7c4",
+									true,
+								},
+								
+								{
+									"b71bd72e-c34e-9fb2-8db9-106f7cbf0cee",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "3fd3989d-f8b7-cf6e-9db2-38a6fbb50646",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "294a0282-abf5-6176-8d57-c6f42934a37e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "c8c4e342-5067-db60-8ce3-e4d62745a7c4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "b71bd72e-c34e-9fb2-8db9-106f7cbf0cee",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 93.3,
+				name = "[Tank Mit] PLD T2 P1 Stack 3 - Reprisal",
+				timeRange = true,
+				timelineIndex = 21,
+				timerEndOffset = -0.3,
+				timerStartOffset = -5,
+				uuid = "0c4f2e67-0c95-191a-809e-00b26926047c",
 				version = 2,
 			},
 		},
@@ -4617,6 +5454,7 @@ local tbl =
 				name = "[Tank Mit] P1 DWC - Holmgang (all co-tanks)",
 				timeRange = true,
 				timelineIndex = 25,
+				timerEndOffset = -0.6,
 				timerStartOffset = -1.5,
 				uuid = "a3521f22-fece-d0a4-b42f-ea04662f8937",
 				version = 2,
@@ -4700,6 +5538,7 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 108,
 				name = "[Tank Mit] DRK with Warrior P1 Diffuse Wave Cannon - Living Dead",
 				timeRange = true,
@@ -4983,6 +5822,7 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 108,
 				name = "[Tank Mit] DRK with Gunbreaker P1 Diffuse Wave Cannon - Rampart + Dark Mind + Oblation + TBN",
 				timeRange = true,
@@ -5266,6 +6106,7 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 108,
 				name = "[Tank Mit] DRK with Paladin P1 Diffuse Wave Cannon - Rampart + Dark Mind + Oblation + TBN",
 				timeRange = true,
@@ -5353,10 +6194,12 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 108,
 				name = "[Tank Mit] GNB with Warrior P1 Diffuse Wave Cannon - Superbolide",
 				timeRange = true,
 				timelineIndex = 25,
+				timerEndOffset = -0.6,
 				timerStartOffset = -1.5,
 				uuid = "f883c3dd-b7fc-d940-bb5e-e97e00a17140",
 				version = 2,
@@ -5440,10 +6283,12 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 108,
 				name = "[Tank Mit] GNB with Dark Knight P1 Diffuse Wave Cannon - Superbolide",
 				timeRange = true,
 				timelineIndex = 25,
+				timerEndOffset = -0.6,
 				timerStartOffset = -1.5,
 				uuid = "1f8d90b1-7a69-7897-beb4-8349d8770335",
 				version = 2,
@@ -5615,12 +6460,293 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 108,
 				name = "[Tank Mit] GNB with Paladin P1 Diffuse Wave Cannon - Rampart + Camouflage + Heart of Corundum",
 				timeRange = true,
 				timelineIndex = 25,
 				timerStartOffset = -1.5,
 				uuid = "620d9343-6ee4-bc9a-bc63-8b135cc5d616",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2f1d41a0-2aee-cabe-881a-8c5d30350cbe",
+									true,
+								},
+								
+								{
+									"901ba294-35df-ffbb-8db9-0b83d5f0727c",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HallowedGround",
+							name = "Hallowed Ground",
+							uuid = "999402ac-9af0-df91-b652-2551fb98c65d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "2f1d41a0-2aee-cabe-881a-8c5d30350cbe",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 30,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Hallowed Ground ready",
+							uuid = "901ba294-35df-ffbb-8db9-0b83d5f0727c",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 108,
+				name = "[Tank Mit] PLD P1 Diffuse Wave Cannon - Hallowed Ground",
+				timeRange = true,
+				timelineIndex = 25,
+				timerEndOffset = -0.6,
+				timerStartOffset = -1.5,
+				uuid = "7f262228-a4b1-dff2-8f95-4b943ab984ee",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"c3593bc4-46bb-6d7d-b592-0fadad218bbc",
+									true,
+								},
+								
+								{
+									"a47555bb-9d5a-aa46-81f0-66ebf8e2bcfe",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_LivingDead",
+							name = "Living Dead",
+							uuid = "df8d7d99-93ab-3772-b83b-203355346dcd",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Dark Knight reactions run only for a Dark Knight with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 32 and t ~= nil and t.on == true",
+							name = "Dark Knight + Tank mitigation on",
+							uuid = "c3593bc4-46bb-6d7d-b592-0fadad218bbc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3638,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Living Dead ready",
+							uuid = "a47555bb-9d5a-aa46-81f0-66ebf8e2bcfe",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 108,
+				name = "[Tank Mit] DRK P1 Diffuse Wave Cannon - Living Dead",
+				timeRange = true,
+				timelineIndex = 25,
+				timerEndOffset = -0.6,
+				timerStartOffset = -1.5,
+				uuid = "cdcb289a-d2fd-02c0-b92a-804f920f5cd3",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"c536bc9f-72c0-0b45-85f6-a72acd3c92a8",
+									true,
+								},
+								
+								{
+									"b10cfe14-b046-64e5-9894-66e5f669085f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuGNB3_Tankbar_Superbolide",
+							name = "Superbolide",
+							uuid = "e9355283-7535-7ec6-8772-bda4b941b091",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Gunbreaker reactions run only for a Gunbreaker with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 37 and t ~= nil and t.on == true",
+							name = "Gunbreaker + Tank mitigation on",
+							uuid = "c536bc9f-72c0-0b45-85f6-a72acd3c92a8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 16152,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Superbolide ready",
+							uuid = "b10cfe14-b046-64e5-9894-66e5f669085f",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 108,
+				name = "[Tank Mit] GNB P1 Diffuse Wave Cannon - Superbolide",
+				timeRange = true,
+				timelineIndex = 25,
+				timerEndOffset = -0.6,
+				timerStartOffset = -1.5,
+				uuid = "4695fe75-33d4-480e-b046-c773bbe972f1",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"77bb2287-3fc4-fa79-af5d-de6018b6398c",
+									true,
+								},
+								
+								{
+									"5a0cc6cf-55d0-a434-913f-1462b9c75257",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "f8543fa3-8871-2e98-a012-163875464c8b",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "77bb2287-3fc4-fa79-af5d-de6018b6398c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "5a0cc6cf-55d0-a434-913f-1462b9c75257",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 108,
+				name = "[Tank Mit] PLD P1 Diffuse Wave Cannon - Intervention on the co-tank",
+				timeRange = true,
+				timelineIndex = 25,
+				timerEndOffset = 4,
+				timerStartOffset = 0.5,
+				uuid = "f93a0d17-09ae-3a9d-acd0-d23253fd08b8",
 				version = 2,
 			},
 		},
@@ -5877,6 +7003,219 @@ local tbl =
 				timerEndOffset = 76,
 				timerStartOffset = -20,
 				uuid = "bb7a104f-9bb2-5e9f-8406-872be44711d2",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"88c3f39f-090e-4820-8532-f59df04886f9",
+									true,
+								},
+								
+								{
+									"f30ebb0f-7961-7237-8a90-2b71eb3f44b8",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "278b9f2d-984f-e49b-b23c-984129742d44",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "88c3f39f-090e-4820-8532-f59df04886f9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "f30ebb0f-7961-7237-8a90-2b71eb3f44b8",
+							version = 3,
+						},
+					},
+				},
+				eventType = 21,
+				mechanicTime = 127.7,
+				name = "[Tank Mit] PLD P1 Beetle death - Rampart",
+				timeRange = true,
+				timelineIndex = 29,
+				timerEndOffset = 76,
+				timerStartOffset = -20,
+				uuid = "e1a599f7-eee5-0412-9183-5c698c4ac919",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"4af4ffad-c32a-e437-a208-b58e57e4d1e0",
+									true,
+								},
+								
+								{
+									"0ffd3963-df12-c9f9-aedd-3913204f2de7",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "6953794b-9b28-cbe6-9e9a-337ed692b0a6",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Dark Knight reactions run only for a Dark Knight with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 32 and t ~= nil and t.on == true",
+							name = "Dark Knight + Tank mitigation on",
+							uuid = "4af4ffad-c32a-e437-a208-b58e57e4d1e0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "0ffd3963-df12-c9f9-aedd-3913204f2de7",
+							version = 3,
+						},
+					},
+				},
+				eventType = 21,
+				mechanicTime = 127.7,
+				name = "[Tank Mit] DRK P1 Beetle death - Rampart",
+				timeRange = true,
+				timelineIndex = 29,
+				timerEndOffset = 76,
+				timerStartOffset = -20,
+				uuid = "e88b726f-ec87-4bff-ace8-902dcb7c3872",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"4f15bff8-72b2-86d9-9091-9d55a49a14be",
+									true,
+								},
+								
+								{
+									"e4b3f63d-31da-7b16-a268-0750da53071f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuGNB3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "9f0552b2-2a62-ace4-bbbd-8af7c3a69d41",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Gunbreaker reactions run only for a Gunbreaker with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 37 and t ~= nil and t.on == true",
+							name = "Gunbreaker + Tank mitigation on",
+							uuid = "4f15bff8-72b2-86d9-9091-9d55a49a14be",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "e4b3f63d-31da-7b16-a268-0750da53071f",
+							version = 3,
+						},
+					},
+				},
+				eventType = 21,
+				mechanicTime = 127.7,
+				name = "[Tank Mit] GNB P1 Beetle death - Rampart",
+				timeRange = true,
+				timelineIndex = 29,
+				timerEndOffset = 76,
+				timerStartOffset = -20,
+				uuid = "8868de83-c1fb-dd12-a58b-4a51530288d7",
 				version = 2,
 			},
 		},
@@ -6203,6 +7542,7 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 214.5,
 				name = "[Tank Mit] DRK with Gunbreaker P2 Solar Ray - Living Dead",
 				timeRange = true,
@@ -6291,6 +7631,7 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 214.5,
 				name = "[Tank Mit] DRK with Paladin P2 Solar Ray - Living Dead",
 				timeRange = true,
@@ -6464,12 +7805,13 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				mechanicTime = 214.5,
 				name = "[Tank Mit] GNB with Paladin P2 Solar Ray - Superbolide",
 				timeRange = true,
 				timelineIndex = 34,
-				timerEndOffset = 0.5,
-				timerStartOffset = -1.5,
+				timerEndOffset = -0.5,
+				timerStartOffset = -4,
 				uuid = "7a375c3b-59ff-3aea-aa7d-24411c35b5f8",
 				version = 2,
 			},
@@ -6781,6 +8123,863 @@ local tbl =
 				timelineIndex = 34,
 				timerOffset = -3.9,
 				uuid = "8f0946a1-2870-8148-bbcf-b6d7d53fc8d1",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"aa62fd3f-65bf-28fc-aeaa-6e822bc303ba",
+									true,
+								},
+								
+								{
+									"fbb36d66-472b-a5a8-b8fe-6e008c681d3b",
+									true,
+								},
+								
+								{
+									"b6ad5928-983e-8d0d-8f3c-4a85eb2ac72f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "959b3d2c-a903-bf19-b8fb-cc36e84fe0eb",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"aa62fd3f-65bf-28fc-aeaa-6e822bc303ba",
+									true,
+								},
+								
+								{
+									"fbb36d66-472b-a5a8-b8fe-6e008c681d3b",
+									true,
+								},
+								
+								{
+									"84ac405c-7197-e699-95d0-554cb6161b12",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "3a1426e6-df7e-2f1b-a848-ad859dea8592",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"aa62fd3f-65bf-28fc-aeaa-6e822bc303ba",
+									true,
+								},
+								
+								{
+									"fbb36d66-472b-a5a8-b8fe-6e008c681d3b",
+									true,
+								},
+								
+								{
+									"bda1e529-88cb-7074-9f23-6165b96f9c45",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "9737a267-219a-2aa9-9a27-cd9079e4e3ec",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "aa62fd3f-65bf-28fc-aeaa-6e822bc303ba",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "fbb36d66-472b-a5a8-b8fe-6e008c681d3b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "b6ad5928-983e-8d0d-8f3c-4a85eb2ac72f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "84ac405c-7197-e699-95d0-554cb6161b12",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "bda1e529-88cb-7074-9f23-6165b96f9c45",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 214.5,
+				name = "[Tank Mit] PLD with Warrior P2 Solar Ray - Rampart + Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 34,
+				timerEndOffset = 0.5,
+				timerStartOffset = -4.5,
+				uuid = "12246900-d24e-6eec-8c0a-60b8e9b3758d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ead7ba76-c316-1d7a-8d5b-5016dbee3a62",
+									true,
+								},
+								
+								{
+									"e57a3f30-6a34-e78e-ae10-c0e52bd38bdb",
+									true,
+								},
+								
+								{
+									"e0d0f69c-e09a-4675-8788-4faf4140c846",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "b988764b-e761-7c47-a8f8-426ea8465584",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ead7ba76-c316-1d7a-8d5b-5016dbee3a62",
+									true,
+								},
+								
+								{
+									"e57a3f30-6a34-e78e-ae10-c0e52bd38bdb",
+									true,
+								},
+								
+								{
+									"9162a940-7cff-1aa5-88b0-d27b8a7149c6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "5bdc7cdf-31b3-e16b-8e24-b99b558fcc49",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ead7ba76-c316-1d7a-8d5b-5016dbee3a62",
+									true,
+								},
+								
+								{
+									"e57a3f30-6a34-e78e-ae10-c0e52bd38bdb",
+									true,
+								},
+								
+								{
+									"bd4800a1-7356-2401-a56a-fe96948aceed",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "d3804628-101c-8c0c-9b49-bdca8eeda521",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "ead7ba76-c316-1d7a-8d5b-5016dbee3a62",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "e57a3f30-6a34-e78e-ae10-c0e52bd38bdb",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "e0d0f69c-e09a-4675-8788-4faf4140c846",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "9162a940-7cff-1aa5-88b0-d27b8a7149c6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "bd4800a1-7356-2401-a56a-fe96948aceed",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 214.5,
+				name = "[Tank Mit] PLD with Gunbreaker P2 Solar Ray - Rampart + Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 34,
+				timerEndOffset = 0.5,
+				timerStartOffset = -4.5,
+				uuid = "33d62d71-c0f8-ca1e-a89f-129d6877580a",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e6dd47e3-14fb-3090-8ff1-9f40ba99523f",
+									true,
+								},
+								
+								{
+									"5d7fe2b1-3080-ad1f-97ef-95cd2ca8aa8f",
+									true,
+								},
+								
+								{
+									"453dc769-f9ac-cb2e-b285-c3fd36ca12eb",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "7eec88ad-2859-53c1-a25c-53f2779c63aa",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e6dd47e3-14fb-3090-8ff1-9f40ba99523f",
+									true,
+								},
+								
+								{
+									"5d7fe2b1-3080-ad1f-97ef-95cd2ca8aa8f",
+									true,
+								},
+								
+								{
+									"513a9d2d-7ea4-0abb-89da-626454a40e34",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "91757f38-3d8c-f9cb-9cd0-20c2a34c7df2",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e6dd47e3-14fb-3090-8ff1-9f40ba99523f",
+									true,
+								},
+								
+								{
+									"5d7fe2b1-3080-ad1f-97ef-95cd2ca8aa8f",
+									true,
+								},
+								
+								{
+									"5c41cd72-8178-d3a3-ae0e-464fd5d7c893",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "7db82f3d-6f38-9d4a-9a77-35d0159839f8",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "e6dd47e3-14fb-3090-8ff1-9f40ba99523f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "5d7fe2b1-3080-ad1f-97ef-95cd2ca8aa8f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "453dc769-f9ac-cb2e-b285-c3fd36ca12eb",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "513a9d2d-7ea4-0abb-89da-626454a40e34",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "5c41cd72-8178-d3a3-ae0e-464fd5d7c893",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 214.5,
+				name = "[Tank Mit] PLD with Dark Knight P2 Solar Ray - Rampart + Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 34,
+				timerEndOffset = 0.5,
+				timerStartOffset = -4.5,
+				uuid = "3fe93f4a-1f7a-c563-b97c-a7355ee809a3",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"35b5441b-4dd2-09d9-9846-80c27afe8348",
+									true,
+								},
+								
+								{
+									"a697aae4-4b4e-d17d-a4b2-0cc1caa9e851",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "4a79bb01-c850-02fd-b563-4f4e4a238136",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"35b5441b-4dd2-09d9-9846-80c27afe8348",
+									true,
+								},
+								
+								{
+									"052fdb9c-4816-9105-bd5a-eabf99dd4b09",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_DarkMind",
+							name = "Dark Mind",
+							uuid = "53100aab-1e28-afae-8ed2-d619aacf90da",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"35b5441b-4dd2-09d9-9846-80c27afe8348",
+									true,
+								},
+								
+								{
+									"c97072d4-ef5d-0b24-a9ee-b3819597c61f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_OblationSelf",
+							name = "Oblation",
+							uuid = "4445626f-5344-b84d-a8d0-94556993067f",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"35b5441b-4dd2-09d9-9846-80c27afe8348",
+									true,
+								},
+								
+								{
+									"e47031a6-1bbc-fe40-b24a-8fba6169807c",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDRK3_Tankbar_TheBlackestNightSelf",
+							name = "TBN",
+							uuid = "9f6664fd-f152-c9a7-a4b6-124a89568607",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Dark Knight reactions run only for a Dark Knight with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 32 and t ~= nil and t.on == true",
+							name = "Dark Knight + Tank mitigation on",
+							uuid = "35b5441b-4dd2-09d9-9846-80c27afe8348",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "a697aae4-4b4e-d17d-a4b2-0cc1caa9e851",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3634,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Dark Mind ready",
+							uuid = "052fdb9c-4816-9105-bd5a-eabf99dd4b09",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25754,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Oblation ready",
+							uuid = "c97072d4-ef5d-0b24-a9ee-b3819597c61f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7393,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "TBN ready",
+							uuid = "e47031a6-1bbc-fe40-b24a-8fba6169807c",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 214.5,
+				name = "[Tank Mit] DRK P2 Solar Ray - Rampart + Dark Mind + Oblation + TBN",
+				timeRange = true,
+				timelineIndex = 34,
+				timerEndOffset = 0.5,
+				timerStartOffset = -4.5,
+				uuid = "ca8f2b30-3c56-775c-9ff5-3a9f58715ccf",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"eee8da21-dfd8-1a2d-b4a6-2fb39b4fd5a5",
+									true,
+								},
+								
+								{
+									"3958579d-a843-ea69-8ed0-dd8cbcd6870e",
+									true,
+								},
+							},
+							gVar = "ACR_RikuGNB3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "e7c27719-a3e8-78d7-aff7-8a327f17283e",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"eee8da21-dfd8-1a2d-b4a6-2fb39b4fd5a5",
+									true,
+								},
+								
+								{
+									"8c79fef7-21ad-c2c9-8bec-b535f224b641",
+									true,
+								},
+							},
+							gVar = "ACR_RikuGNB3_Tankbar_HeartOfCorundumSelf",
+							name = "Heart of Corundum",
+							uuid = "f1f05a41-683d-4b0f-b5c5-1bcd6a487ae2",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"eee8da21-dfd8-1a2d-b4a6-2fb39b4fd5a5",
+									true,
+								},
+							},
+							gVar = "ACR_RikuGNB3_Tankbar_Camouflage",
+							uuid = "746b4505-5bd7-7cd0-8855-1dacb4e399a9",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Gunbreaker reactions run only for a Gunbreaker with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 37 and t ~= nil and t.on == true",
+							name = "Gunbreaker + Tank mitigation on",
+							uuid = "eee8da21-dfd8-1a2d-b4a6-2fb39b4fd5a5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "3958579d-a843-ea69-8ed0-dd8cbcd6870e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 36935,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Nebula ready",
+							uuid = "7fdb6e61-dd11-6ee2-af25-f23d3213f96c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25758,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Heart of Corundum ready",
+							uuid = "8c79fef7-21ad-c2c9-8bec-b535f224b641",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 214.5,
+				name = "[Tank Mit] GNB P2 Solar Ray - Rampart + Nebula + Heart of Corundum",
+				timeRange = true,
+				timelineIndex = 34,
+				timerEndOffset = 0.5,
+				timerStartOffset = -4.5,
+				uuid = "7e8327cc-6555-88a5-a914-d0bf0a78d0cb",
 				version = 2,
 			},
 		},
@@ -7126,6 +9325,107 @@ local tbl =
 				timerEndOffset = 0.6,
 				timerStartOffset = -4.9,
 				uuid = "a720eeb4-7f97-5df4-9dec-79ac871a9ed3",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1cf957c9-7d81-564f-b00f-f4440f23342e",
+									true,
+								},
+								
+								{
+									"fb054cd3-668b-99f2-8851-226cb183cd28",
+									true,
+								},
+								
+								{
+									"b4498ae3-8a9d-d3cd-a1d1-643a6a93005b",
+									true,
+								},
+								
+								{
+									"6ab1efc5-ae2e-e0df-b53f-c997ae2a4f90",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Onslaught",
+							name = "Onslaught",
+							uuid = "c1d3a69a-ca0a-dd22-8a2c-3b9ca16f0602",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "1cf957c9-7d81-564f-b00f-f4440f23342e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "fb054cd3-668b-99f2-8851-226cb183cd28",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] my target is an enemy I'm already next to (hitbox + 3 y), so Onslaught can't drag me anywhere\nlocal id = Player and Player.targetid\nlocal t = id and id ~= 0 and TensorCore.mGetEntity(id)\nif not t or not t.pos or not Player.pos or t.attackable == false then return false end\nlocal dx, dz = t.pos.x - Player.pos.x, t.pos.z - Player.pos.z\nreturn math.sqrt(dx * dx + dz * dz) <= (t.hitradius or 5) + 3",
+							name = "Target in melee range",
+							uuid = "b4498ae3-8a9d-d3cd-a1d1-643a6a93005b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local a = ActionList:Get(1, 7386)\nreturn a ~= nil and a:IsReady(Player.targetid) == true",
+							name = "Onslaught ready",
+							uuid = "6ab1efc5-ae2e-e0df-b53f-c997ae2a4f90",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 230.9,
+				name = "[WAR Opt] Onslaught before P2 Synergy",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 35,
+				timerEndOffset = 2.1,
+				timerStartOffset = 0.7,
+				uuid = "cf3da4f9-7ef1-02e0-bb87-0f791afb10fb",
 				version = 2,
 			},
 		},
@@ -8343,6 +10643,193 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a5a61489-c4d5-513f-9596-42c51fd3be5f",
+									true,
+								},
+								
+								{
+									"bd8ed7e0-379d-b2a4-9e82-f9a03c2029fb",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "f46aee48-e49a-e28f-877f-3b7818099ded",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a5a61489-c4d5-513f-9596-42c51fd3be5f",
+									true,
+								},
+								
+								{
+									"ab896b23-15a1-fdd5-bdf6-6e6eb89e9b8b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "ba633a87-0818-2a2f-940e-af378baf31a6",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a5a61489-c4d5-513f-9596-42c51fd3be5f",
+									true,
+								},
+								
+								{
+									"523a3336-11d3-5ea0-a736-7cdf0ef4d1ca",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "e6db2f1b-85ca-74b7-b2ea-48cc4c629f74",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a5a61489-c4d5-513f-9596-42c51fd3be5f",
+									true,
+								},
+								
+								{
+									"a3e59acc-8a79-7932-987a-df52961b125b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "24e8c52e-a535-226e-8526-d6fbcb741f73",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "a5a61489-c4d5-513f-9596-42c51fd3be5f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "bd8ed7e0-379d-b2a4-9e82-f9a03c2029fb",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "ab896b23-15a1-fdd5-bdf6-6e6eb89e9b8b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "523a3336-11d3-5ea0-a736-7cdf0ef4d1ca",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "a3e59acc-8a79-7932-987a-df52961b125b",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 295.6,
+				name = "[Tank Mit] PLD P2 Tank tethers - Kitchen Sink",
+				timeRange = true,
+				timelineIndex = 52,
+				timerEndOffset = 0.2,
+				timerStartOffset = -4.8,
+				uuid = "da410b64-a0a6-4a1b-8a81-d50e60d8c2e1",
+				version = 2,
+			},
+		},
 	},
 	[53] = 
 	{
@@ -8990,6 +11477,178 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"4f25dc18-00cb-2ea1-a5a4-da5e1738d93f",
+									true,
+								},
+								
+								{
+									"ede6e4d6-ba04-4daf-9a2d-8bf0dadb16b9",
+									true,
+								},
+								
+								{
+									"8760cf3f-7162-c4a1-ac59-c17b1fc49bfc",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "a6077af8-6432-ed84-82d4-8dd812a56651",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "4f25dc18-00cb-2ea1-a5a4-da5e1738d93f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "ede6e4d6-ba04-4daf-9a2d-8bf0dadb16b9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "8760cf3f-7162-c4a1-ac59-c17b1fc49bfc",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 309.7,
+				name = "[Tank Mit] PLD T1 P2 Meteor + Pile Pitch - Divine Veil",
+				timeRange = true,
+				timelineIndex = 55,
+				timerEndOffset = 0.3,
+				timerStartOffset = -4.7,
+				uuid = "9861bebc-68b2-8137-98c7-943953a306e4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f39bba52-1d19-bc3e-9dcd-8a1b58224ac1",
+									true,
+								},
+								
+								{
+									"93ba8cc3-14c1-b581-b534-a3198ee527a6",
+									true,
+								},
+								
+								{
+									"32b81cb1-a770-0408-8223-2434233aff14",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "059c50bf-78cf-4ced-9ad2-85b353b109b1",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "f39bba52-1d19-bc3e-9dcd-8a1b58224ac1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "93ba8cc3-14c1-b581-b534-a3198ee527a6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "32b81cb1-a770-0408-8223-2434233aff14",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 309.7,
+				name = "[Tank Mit] PLD T2 P2 Meteor + Pile Pitch - Divine Veil",
+				timeRange = true,
+				timelineIndex = 55,
+				timerEndOffset = 0.3,
+				timerStartOffset = -4.7,
+				uuid = "03dd8b94-5e96-50bb-8b3f-adc1248b0551",
+				version = 2,
+			},
+		},
 	},
 	[57] = 
 	{
@@ -9296,6 +11955,76 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"acc312f0-6e5f-3dc8-9b61-5636c2853b63",
+									true,
+								},
+								
+								{
+									"afa3d35c-8000-970d-9e42-2118ef001dd7",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_PassageOfArms",
+							name = "Passage of Arms",
+							uuid = "eb3dd678-308e-d88a-8665-1be369c8332b",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "acc312f0-6e5f-3dc8-9b61-5636c2853b63",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7385,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Passage of Arms ready",
+							uuid = "afa3d35c-8000-970d-9e42-2118ef001dd7",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 318.8,
+				name = "[Tank Mit] PLD P2 Cosmo Memory - Passage of Arms",
+				timeRange = true,
+				timelineIndex = 57,
+				timerEndOffset = 0.2,
+				timerStartOffset = -2.8,
+				uuid = "48cb3df8-400c-b6bc-92cb-dc257017bb23",
+				version = 2,
+			},
+		},
 	},
 	[62] = 
 	{
@@ -9310,7 +12039,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- [Looper] Options settings, saved to LuaMods\\TensorReactions\\TopLooperSettings.lua.\nlocal cfg = data.topLooperSettings\nif cfg == nil or cfg.version ~= 41 then\n    cfg = {\n        version = 41,\n        path = GetLuaModsPath() .. [[TensorReactions\\TopLooperSettings.lua]],\n        -- Distances and the angle are measured from the guide's slides.\n        defaults = {\n            -- All mechanics\n            rosterOpen = true, labelSize = 2, tts = true, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            -- P1\n            arrow = true, nextRing = true, callouts = true, topUp = true,\n            tetherRadius = 16, tetherAngle = 7, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true,\n            -- Mana: arrow to my Wave Cannon Kyrios spot after Pantokrator.\n            kyrArrow = true,\n            -- P2\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            -- Which Party Synergy stack flexes: the strat's rule, or always the one closest to / furthest from the eye.\n            synFlexRule = \"Strat default\",\n            -- P3\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = true, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            -- P5\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            -- P6\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            -- Boss attack draws, from the game's own AOE data\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            -- Line colour for the \"Tether\" style (the user, 2026-11-15; it used to come out white).\n            tetherColor = \"Red\",\n            -- Guide style per mechanic, like Frog Draws: \"Arrow\" or \"Tether\" (a line from me to the spot).\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n        values = {},\n    }\n    cfg.STYLE_KEYS = { \"stLoop\", \"stSyn\", \"stLim\", \"stInt\", \"stHel\", \"stMon\", \"stDel\", \"stSig\", \"stOme\", \"stExa\", \"stUwc\", \"stClk\" }\n    -- Tether line colours (ABGR). Every colour slot of the line drawer gets the same one: with a white outline slot the\n    -- line came out white.\n    cfg.TETHER_COLOR_NAMES = { \"Red\", \"Orange\", \"Yellow\", \"Green\", \"Cyan\", \"Blue\", \"Magenta\", \"White\" }\n    cfg.TETHER_COLORS = { Red = 0xFF0000FF, Orange = 0xFF0088FF, Yellow = 0xFF00FFFF, Green = 0xFF00FF00, Cyan = 0xFFFFFF00,\n                          Blue = 0xFFFF0000, Magenta = 0xFFFF00FF, White = 0xFFFFFFFF }\n    -- Stands in for a script's arrow drawer: the usual arrow, or with that mechanic set to \"Tether\", a red line from me to the\n    -- spot. The arrow's start, heading and length give the spot (game heading: 0 south, pi/2 east). Reads the live setting.\n    function cfg.styledArrow(key, real)\n        local proxy = {}\n        function proxy.addArrow(_, x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            local live = data.topLooperSettings\n            if live and live.values[key] == \"Tether\" then\n                local reach = length + tipLength\n                local colors = live.TETHER_COLORS or {}\n                local color = colors[live.values.tetherColor] or 0xFF0000FF\n                live.tetherDrawers = live.tetherDrawers or {}\n                local drawer = live.tetherDrawers[color]\n                if drawer == nil then\n                    local overlay = Argus2 and Argus2.RenderFlags and Argus2.RenderFlags.FLAG_RENDER_OVERLAY or 0\n                    drawer = TensorCore.getCachedDrawer(color, color, color, color, 2, 0, overlay)\n                    live.tetherDrawers[color] = drawer\n                end\n                drawer:addLine(x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3)\n            else\n                real:addArrow(x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            end\n        end\n        return proxy\n    end\n    local loaded = FileExists(cfg.path) and FileLoad(cfg.path)\n    if type(loaded) ~= \"table\" then loaded = {} end\n    for key, default in pairs(cfg.defaults) do\n        if type(loaded[key]) == type(default) then\n            cfg.values[key] = loaded[key]\n        else\n            cfg.values[key] = default\n        end\n    end\n    data.topLooperSettings = cfg\n    -- Who's who for the flex. Sometimes a pull starts with only me in the party list, so the Roster never gets ready:\n    -- then match its saved jobs to the players around me and do the same flex here.\n    cfg.rosterView = function(Roster, me)\n        if Roster.isReady() and not (Roster.state and Roster.state()) then\n            return { ready = true, groups = Roster.groups, idOf = Roster.idOf, slotOf = Roster.slotOf,\n                     resolveFlex = Roster.resolveFlex, mySlot = Roster.mySlot,\n                     publish = function(key, byId)\n                         Roster.pull.set(key, byId)\n                         return Roster.my(key)\n                     end }\n        end\n        local saved = Roster.current()\n        local naur = Roster.state and Roster.state()\n        if naur then\n            saved = { members = {}, jobs = {} }\n            for slot, row in pairs(naur.bySlot) do saved.members[row.key] = slot; saved.jobs[row.key] = row.job end\n        end\n        if saved == nil or saved.members == nil or saved.jobs == nil then return nil end\n        local slotOfJob = {}\n        for guid, slot in pairs(saved.members) do\n            if saved.jobs[guid] == nil then return nil end\n            slotOfJob[saved.jobs[guid]] = slot\n        end\n        local ids, slots, count = {}, {}, 0\n        local function add(id, job)\n            local slot = slotOfJob[job]\n            if slot and ids[slot] == nil then\n                ids[slot], slots[id] = id, slot\n                count = count + 1\n            end\n        end\n        add(me.id, me.job)\n        for id, e in pairs(TensorCore.entityList(\"type=1,chartype=4\")) do\n            add(id, e.job)\n        end\n        if count ~= 8 then return nil end\n        local view = { ready = false }\n        function view.idOf(slot) return ids[slot] end\n        function view.slotOf(id) return slots[id] end\n        function view.mySlot() return slots[me.id] end\n        function view.publish(_, byId) return byId[me.id] end\n        function view.groups(name)\n            if name == \"g1\" then return { ids.T1, ids.M1, ids.R1, ids.H1 } end\n            return { ids.T2, ids.M2, ids.R2, ids.H2 }\n        end\n        -- In a group holding the same line twice, the higher priority player swaps across.\n        function view.resolveFlex(args)\n            local rank, i = {}, 0\n            for slot in args.prio:gmatch(\"%S+\") do\n                i = i + 1\n                rank[ids[slot]] = i\n            end\n            local function movers(list)\n                local seen, moved = {}, {}\n                for _, id in ipairs(list) do\n                    local line = args.attrOf[id]\n                    if seen[line] then\n                        moved[#moved + 1] = rank[id] < rank[seen[line]] and id or seen[line]\n                    else\n                        seen[line] = id\n                    end\n                end\n                return moved\n            end\n            local one, two = movers(args.groups.g1), movers(args.groups.g2)\n            local function after(list, leave, join)\n                local result = {}\n                for _, id in ipairs(list) do\n                    local gone = false\n                    for _, other in ipairs(leave) do\n                        if other == id then gone = true end\n                    end\n                    if not gone then result[#result + 1] = id end\n                end\n                for _, id in ipairs(join) do result[#result + 1] = id end\n                return result\n            end\n            local swaps = {}\n            for n = 1, #one do swaps[n] = { a = one[n], b = two[n] } end\n            return { g1 = after(args.groups.g1, one, two), g2 = after(args.groups.g2, two, one) }, swaps\n        end\n        return view\n    end\nend\n\n-- TOP P3 Intermission, from the \"P3 - Final Omega\" guide: conga line, wall spot, step in for the last pulse, then diagonally\n-- into the 1st hand's explosion. The repeater, hand and debuff draws were removed at the user's request (2026-11-08).\nlocal values = cfg.values\nlocal t = TensorReactions_CurrentTimer\nlocal s = data.topInter\nif s == nil or (s.lastTime and (t < s.lastTime - 5 or Now() - (s.lastClock or Now()) > 5000)) then\n    s = { firstBase = s and s.lastTime and t >= s.lastTime and s.firstBase or nil }\n    data.topInter = s\nend\ns.lastTime = t\ns.lastClock = Now()\nif not values.intSpots and not values.intArrow then\n    s.spots = nil\n    self.used = true\n    return\nend\n\nif not s.initialized then\n    s.initialized = true\n    s.warned = {}\n    s.seen, s.order = {}, {}\n    s.LINE = { \"H1\", \"R1\", \"M1\", \"T1\", \"T2\", \"M2\", \"R2\", \"H2\" }\n    s.SPREAD, s.STACK = 3425, 3426\n    s.LINE_END, s.STEP_IN, s.STEP_OUT, s.DODGE, s.END = 409.3, 418.4, 420.4, 426.7, 428.9\n    s.WALL = { [1] = 270, [2] = 330, [3] = 30, [4] = 90, L = 210, R = 150 }\n    s.LABEL = { [1] = \"Spread 1\", [2] = \"Spread 2\", [3] = \"Spread 3\", [4] = \"Spread 4\", L = \"Left pair\", R = \"Right pair\" }\n    s.SLOTS = { 1, 2, 3, 4, \"L\", \"R\" }\n    -- LPDU (raidplan 46r495ZATq3kCqz1): conga R1 M1 MT H1 H2 OT M2 R2; \"spreads move back, stacks move forward\", so the picture\n    -- is NA's flipped north-south: spreads W, SW, SE, E and the pairs NW / NE. The same six bearings, so the hand logic holds.\n    s.LINE_LDPU = { \"R1\", \"M1\", \"T1\", \"H1\", \"H2\", \"T2\", \"M2\", \"R2\" }\n    s.WALL_LDPU = { [1] = 270, [2] = 210, [3] = 150, [4] = 90, L = 330, R = 30 }\n    -- Mana (lodestone blog 5536808): the same walls as LPDU, line H1 MT ST D1 D2 D3 D4 H2 west to east.\n    s.LINE_MANA = { \"H1\", \"T1\", \"T2\", \"M1\", \"M2\", \"R1\", \"R2\", \"H2\" }\n    function s.line() return values.ldpu and s.LINE_LDPU or values.mana and s.LINE_MANA or s.LINE end\n    function s.wallOf(slot) return ((values.ldpu or values.mana) and s.WALL_LDPU or s.WALL)[slot] end\n    s.WALL_R, s.IN_R, s.DODGE_R = 18.5, 16.5, 15\n    s.ANGLE, s.DODGE_ANGLE = 8, 14\n    s.HAND_R, s.HAND_AOE = 14, 11\n    s.drawArrow = cfg.styledArrow(\"stInt\", TensorCore.getCachedDrawer(0xFF00FFFF, 0xFF0088FF, 0xFF0000FF, 0xFFFFFFFF, 2))\n    s.drawRing = TensorCore.getCachedDrawer(nil, nil, 0x44FFFFFF, 0xFFFFFFFF, 2)\n    s.drawMine = TensorCore.getCachedDrawer(nil, nil, 0x6600FF00, 0xFF00FF00, 2)\n\n    function s.log(text)\n        d(\"[Intermission] \" .. text)\n        TensorCore.timelineLogToFile(\"[Intermission] \" .. text .. \"\\n\")\n    end\n\n    function s.warnOnce(key, text)\n        if not s.warned[key] then\n            s.warned[key] = true\n            s.log(text)\n        end\n    end\n\n    function s.view(me)\n        local Roster = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        return Roster and cfg.rosterView(Roster, me) or nil\n    end\n\n    -- Hands sit in the middle until they spawn at r=14. The first three to leave are the 1st set: N/SW/SE or NW/NE/S.\n    function s.scanHands(t)\n        if s.firstBase ~= nil then return end\n        for _, content in ipairs({ 7637, 7638 }) do\n            for id, e in pairs(TensorCore.entityList(\"contentid=\" .. content)) do\n                if not s.seen[id] and e.pos then\n                    local dx, dz = e.pos.x - 100, e.pos.z - 100\n                    if dx * dx + dz * dz > 100 and Argus.isEntityVisible(e) then\n                        s.seen[id] = true\n                        s.order[#s.order + 1] = { bearing = math.deg(math.atan2(dx, -dz)) % 360, t = t }\n                        s.log(string.format(\"%.1f hand at %.0f\", t, s.order[#s.order].bearing))\n                    end\n                end\n            end\n        end\n        -- Three alone, or six at once where the order says nothing. Then the cast settles it.\n        if #s.order == 3 then\n            local base = math.floor(s.order[1].bearing / 60 + 0.5) % 2 == 0 and 0 or 60\n            local same = true\n            for i = 2, 3 do\n                local odd = math.floor(s.order[i].bearing / 60 + 0.5) % 2 == 1\n                if odd ~= (base == 60) then same = false end\n            end\n            if same then\n                s.firstBase = base\n                s.log(string.format(\"%.1f 1st hands from the spawn order, base %d\", t, base))\n            end\n        end\n    end\n\n    -- A 1st-set hand and a 2nd-set hand either side of each wall spot.\n    function s.handsBeside(wall)\n        local low, high = (wall - 30) % 360, (wall + 30) % 360\n        if low % 120 == s.firstBase then return low, high end\n        return high, low\n    end\n\n    function s.signed(from, to)\n        return (to - from + 180) % 360 - 180\n    end\n\n    function s.wallBearing(slot)\n        local wall = s.wallOf(slot)\n        if s.firstBase == nil then return wall end\n        local _, second = s.handsBeside(wall)\n        return wall + (s.signed(wall, second) > 0 and s.ANGLE or -s.ANGLE)\n    end\n\n    function s.dodgeBearing(slot)\n        local wall = s.wallOf(slot)\n        if s.firstBase == nil then return wall end\n        local first = s.handsBeside(wall)\n        return first + (s.signed(first, wall) > 0 and s.DODGE_ANGLE or -s.DODGE_ANGLE)\n    end\n\n    -- A marker wins: Attack 1-4 are the spreads left to right, Bind 1 and Ignore 1 are the left pair, Bind 2 and Ignore 2 the right.\n    -- Otherwise my place in the line: spreads left to right, then leftmost stack and no debuff, then rightmost.\n    function s.readSlot(me)\n        local mark = me.marker or 0\n        if mark >= 1 and mark <= 4 then return mark end\n        if mark == 6 or mark == 9 then return \"L\" end\n        if mark == 7 or mark == 10 then return \"R\" end\n        local view = s.view(me)\n        if view == nil then\n            s.warnOnce(\"roster\", \"no marker and no Party Roster: can't tell my slot\")\n            return nil\n        end\n        local spreads, stacks, none = {}, {}, {}\n        for _, name in ipairs(s.line()) do\n            local id = view.idOf(name)\n            if id == nil then return nil end\n            if TensorCore.hasBuff(id, s.SPREAD) then\n                spreads[#spreads + 1] = id\n            elseif TensorCore.hasBuff(id, s.STACK) then\n                stacks[#stacks + 1] = id\n            else\n                none[#none + 1] = id\n            end\n        end\n        if #spreads ~= 4 or #stacks ~= 2 or #none ~= 2 then\n            s.warnOnce(\"counts\", string.format(\"expected 4 spreads, 2 stacks, 2 clear: %d %d %d\", #spreads, #stacks, #none))\n            return nil\n        end\n        for i, id in ipairs(spreads) do\n            if id == me.id then return i end\n        end\n        for _, list in ipairs({ stacks, none }) do\n            if list[1] == me.id then return \"L\" end\n            if list[2] == me.id then return \"R\" end\n        end\n    end\n\n    function s.update(me, t)\n        s.scanHands(t)\n        local spots, mySpot = {}, nil\n        local function add(label, x, z, mine)\n            local spot = { label = label, x = x, z = z, mine = mine and true or false }\n            spots[#spots + 1] = spot\n            if mine then mySpot = spot end\n        end\n        if t >= s.END then\n            s.spots, s.mySpot = nil, nil\n            return\n        end\n        if t < s.LINE_END then\n            local view = s.view(me)\n            local mine = view and view.mySlot()\n            for i, name in ipairs(s.line()) do\n                add(name, 90.9 + (i - 1) * 2.6, 108, name == mine)\n            end\n        else\n            if s.slot == nil and (TensorCore.hasBuff(me.id, s.SPREAD) or TensorCore.hasBuff(me.id, s.STACK) or t >= s.LINE_END + 0.5) then\n                s.slot = s.readSlot(me)\n                if s.slot then s.log(string.format(\"%.1f %s, marker %s\", t, s.LABEL[s.slot], tostring(me.marker))) end\n            end\n            for _, slot in ipairs(s.SLOTS) do\n                local bearing, radius = s.wallBearing(slot), s.WALL_R\n                if t >= s.STEP_IN and t < s.STEP_OUT then\n                    radius = s.IN_R\n                elseif t >= s.DODGE then\n                    bearing, radius = s.dodgeBearing(slot), s.DODGE_R\n                end\n                local a = math.rad(bearing)\n                add(s.LABEL[slot], 100 + radius * math.sin(a), 100 - radius * math.cos(a), slot == s.slot)\n            end\n        end\n        s.spots, s.mySpot = spots, mySpot\n    end\nend\n\nlocal me = TensorCore.mGetPlayer()\nif me == nil or me.pos == nil then\n    self.used = true\n    return\nend\nlocal clock = Now()\nif s.nextPass == nil or clock >= s.nextPass then\n    s.nextPass = clock + 100\n    s.update(me, t)\nend\n\nlocal y = me.pos.y\nif values.intSpots then\n    for _, spot in ipairs(s.spots or {}) do\n        if spot.mine then\n            if data.topLook then data.topLook.mine(spot.x, y, spot.z, nil, nil) else s.drawMine:addCircle(spot.x, y, spot.z, 0.8) end\n        else\n            if data.topLook then data.topLook.other(spot.x, y, spot.z) else s.drawRing:addCircle(spot.x, y, spot.z, 0.6) end\n        end\n    end\nend\nlocal spot = s.mySpot\nif spot and values.intArrow and me.hp.current > 0 then\n    local dx, dz = spot.x - me.pos.x, spot.z - me.pos.z\n    local dist = math.sqrt(dx * dx + dz * dz)\n    if dist > 0.5 then\n        -- Sized like the standard guide arrow, except it keeps pointing up close.\n        local scale = math.min(1, dist / 15)\n        local near = math.min(1, dist / 3)\n        local tipLength = math.min(math.max(2, 3 * scale), dist * 2 / 3)\n        s.drawArrow:addArrow(me.pos.x, y, me.pos.z, TensorCore.getHeadingToTarget2(me.pos.x, y, me.pos.z, spot.x, y, spot.z),\n            dist - tipLength, math.max(0.5, scale) * near, tipLength, math.max(1.5, 3 * scale) * near,\n            false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n    end\nend\nself.used = true\n",
+							actionLua = "-- [Looper] Options settings, saved to LuaMods\\TensorReactions\\TopLooperSettings.lua.\nlocal cfg = data.topLooperSettings\nif cfg == nil or cfg.version ~= 41 then\n    cfg = {\n        version = 41,\n        path = GetLuaModsPath() .. [[TensorReactions\\TopLooperSettings.lua]],\n        -- Distances and the angle are measured from the guide's slides.\n        defaults = {\n            -- All mechanics\n            rosterOpen = true, labelSize = 2, tts = true, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            -- P1\n            arrow = true, nextRing = true, callouts = true, topUp = true,\n            tetherRadius = 16, tetherAngle = 7, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true,\n            -- Mana: arrow to my Wave Cannon Kyrios spot after Pantokrator.\n            kyrArrow = true,\n            -- P2\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            -- Which Party Synergy stack flexes: the strat's rule, or always the one closest to / furthest from the eye.\n            synFlexRule = \"Strat default\",\n            -- P3\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = true, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            -- P5\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            -- P6\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            -- Boss attack draws, from the game's own AOE data\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            -- Line colour for the \"Tether\" style (the user, 2026-11-15; it used to come out white).\n            tetherColor = \"Red\",\n            -- Guide style per mechanic, like Frog Draws: \"Arrow\" or \"Tether\" (a line from me to the spot).\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n        values = {},\n    }\n    cfg.STYLE_KEYS = { \"stLoop\", \"stSyn\", \"stLim\", \"stInt\", \"stHel\", \"stMon\", \"stDel\", \"stSig\", \"stOme\", \"stExa\", \"stUwc\", \"stClk\" }\n    -- Tether line colours (ABGR). Every colour slot of the line drawer gets the same one: with a white outline slot the\n    -- line came out white.\n    cfg.TETHER_COLOR_NAMES = { \"Red\", \"Orange\", \"Yellow\", \"Green\", \"Cyan\", \"Blue\", \"Magenta\", \"White\" }\n    cfg.TETHER_COLORS = { Red = 0xFF0000FF, Orange = 0xFF0088FF, Yellow = 0xFF00FFFF, Green = 0xFF00FF00, Cyan = 0xFFFFFF00,\n                          Blue = 0xFFFF0000, Magenta = 0xFFFF00FF, White = 0xFFFFFFFF }\n    -- Stands in for a script's arrow drawer: the usual arrow, or with that mechanic set to \"Tether\", a red line from me to the\n    -- spot. The arrow's start, heading and length give the spot (game heading: 0 south, pi/2 east). Reads the live setting.\n    function cfg.styledArrow(key, real)\n        local proxy = {}\n        function proxy.addArrow(_, x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            local live = data.topLooperSettings\n            if live and live.values[key] == \"Tether\" then\n                local reach = length + tipLength\n                local colors = live.TETHER_COLORS or {}\n                local color = colors[live.values.tetherColor] or 0xFF0000FF\n                live.tetherDrawers = live.tetherDrawers or {}\n                local drawer = live.tetherDrawers[color]\n                if drawer == nil then\n                    local overlay = Argus2 and Argus2.RenderFlags and Argus2.RenderFlags.FLAG_RENDER_OVERLAY or 0\n                    drawer = TensorCore.getCachedDrawer(color, color, color, color, 2, 0, overlay)\n                    live.tetherDrawers[color] = drawer\n                end\n                drawer:addLine(x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3)\n            else\n                real:addArrow(x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            end\n        end\n        return proxy\n    end\n    local loaded = FileExists(cfg.path) and FileLoad(cfg.path)\n    if type(loaded) ~= \"table\" then loaded = {} end\n    for key, default in pairs(cfg.defaults) do\n        if type(loaded[key]) == type(default) then\n            cfg.values[key] = loaded[key]\n        else\n            cfg.values[key] = default\n        end\n    end\n    data.topLooperSettings = cfg\n    -- Who's who for the flex. Sometimes a pull starts with only me in the party list, so the Roster never gets ready:\n    -- then match its saved jobs to the players around me and do the same flex here.\n    cfg.rosterView = function(Roster, me)\n        if Roster.isReady() and not (Roster.state and Roster.state()) then\n            return { ready = true, groups = Roster.groups, idOf = Roster.idOf, slotOf = Roster.slotOf,\n                     resolveFlex = Roster.resolveFlex, mySlot = Roster.mySlot,\n                     publish = function(key, byId)\n                         Roster.pull.set(key, byId)\n                         return Roster.my(key)\n                     end }\n        end\n        local saved = Roster.current()\n        local naur = Roster.state and Roster.state()\n        if naur then\n            saved = { members = {}, jobs = {} }\n            for slot, row in pairs(naur.bySlot) do saved.members[row.key] = slot; saved.jobs[row.key] = row.job end\n        end\n        if saved == nil or saved.members == nil or saved.jobs == nil then return nil end\n        local slotOfJob = {}\n        for guid, slot in pairs(saved.members) do\n            if saved.jobs[guid] == nil then return nil end\n            slotOfJob[saved.jobs[guid]] = slot\n        end\n        local ids, slots, count = {}, {}, 0\n        local function add(id, job)\n            local slot = slotOfJob[job]\n            if slot and ids[slot] == nil then\n                ids[slot], slots[id] = id, slot\n                count = count + 1\n            end\n        end\n        add(me.id, me.job)\n        for id, e in pairs(TensorCore.entityList(\"type=1,chartype=4\")) do\n            add(id, e.job)\n        end\n        if count ~= 8 then return nil end\n        local view = { ready = false }\n        function view.idOf(slot) return ids[slot] end\n        function view.slotOf(id) return slots[id] end\n        function view.mySlot() return slots[me.id] end\n        function view.publish(_, byId) return byId[me.id] end\n        function view.groups(name)\n            if name == \"g1\" then return { ids.T1, ids.M1, ids.R1, ids.H1 } end\n            return { ids.T2, ids.M2, ids.R2, ids.H2 }\n        end\n        -- In a group holding the same line twice, the higher priority player swaps across.\n        function view.resolveFlex(args)\n            local rank, i = {}, 0\n            for slot in args.prio:gmatch(\"%S+\") do\n                i = i + 1\n                rank[ids[slot]] = i\n            end\n            local function movers(list)\n                local seen, moved = {}, {}\n                for _, id in ipairs(list) do\n                    local line = args.attrOf[id]\n                    if seen[line] then\n                        moved[#moved + 1] = rank[id] < rank[seen[line]] and id or seen[line]\n                    else\n                        seen[line] = id\n                    end\n                end\n                return moved\n            end\n            local one, two = movers(args.groups.g1), movers(args.groups.g2)\n            local function after(list, leave, join)\n                local result = {}\n                for _, id in ipairs(list) do\n                    local gone = false\n                    for _, other in ipairs(leave) do\n                        if other == id then gone = true end\n                    end\n                    if not gone then result[#result + 1] = id end\n                end\n                for _, id in ipairs(join) do result[#result + 1] = id end\n                return result\n            end\n            local swaps = {}\n            for n = 1, #one do swaps[n] = { a = one[n], b = two[n] } end\n            return { g1 = after(args.groups.g1, one, two), g2 = after(args.groups.g2, two, one) }, swaps\n        end\n        return view\n    end\nend\n\n-- TOP P3 Intermission, from the \"P3 - Final Omega\" guide: conga line, wall spot, step in for the last pulse, then diagonally\n-- into the 1st hand's explosion. The repeater, hand and debuff draws were removed at the user's request (2026-11-08).\nlocal values = cfg.values\nlocal t = TensorReactions_CurrentTimer\nlocal s = data.topInter\nif s == nil or (s.lastTime and (t < s.lastTime - 5 or Now() - (s.lastClock or Now()) > 5000)) then\n    s = { firstBase = s and s.lastTime and t >= s.lastTime and s.firstBase or nil }\n    data.topInter = s\nend\ns.lastTime = t\ns.lastClock = Now()\nif not values.intSpots and not values.intArrow then\n    s.spots = nil\n    self.used = true\n    return\nend\n\nif not s.initialized then\n    s.initialized = true\n    s.warned = {}\n    s.seen, s.order = {}, {}\n    s.LINE = { \"H1\", \"R1\", \"M1\", \"T1\", \"T2\", \"M2\", \"R2\", \"H2\" }\n    s.SPREAD, s.STACK = 3425, 3426\n    s.LINE_END, s.STEP_IN, s.STEP_OUT, s.DODGE, s.END = 409.3, 418.4, 420.4, 426.7, 428.9\n    s.WALL = { [1] = 270, [2] = 330, [3] = 30, [4] = 90, L = 210, R = 150 }\n    s.LABEL = { [1] = \"Spread 1\", [2] = \"Spread 2\", [3] = \"Spread 3\", [4] = \"Spread 4\", L = \"Left pair\", R = \"Right pair\" }\n    s.SLOTS = { 1, 2, 3, 4, \"L\", \"R\" }\n    -- LPDU (raidplan 46r495ZATq3kCqz1): conga R1 M1 MT H1 H2 OT M2 R2; \"spreads move back, stacks move forward\", so the picture\n    -- is NA's flipped north-south: spreads W, SW, SE, E and the pairs NW / NE. The same six bearings, so the hand logic holds.\n    s.LINE_LDPU = { \"R1\", \"M1\", \"T1\", \"H1\", \"H2\", \"T2\", \"M2\", \"R2\" }\n    s.WALL_LDPU = { [1] = 270, [2] = 210, [3] = 150, [4] = 90, L = 330, R = 30 }\n    -- Mana (lodestone blog 5536808): the same walls as LPDU, line H1 MT ST D1 D2 D3 D4 H2 west to east.\n    s.LINE_MANA = { \"H1\", \"T1\", \"T2\", \"M1\", \"M2\", \"R1\", \"R2\", \"H2\" }\n    function s.line() return values.ldpu and s.LINE_LDPU or values.mana and s.LINE_MANA or s.LINE end\n    function s.wallOf(slot) return ((values.ldpu or values.mana) and s.WALL_LDPU or s.WALL)[slot] end\n    s.WALL_R, s.IN_R, s.DODGE_R = 18.5, 16.5, 15\n    s.ANGLE, s.DODGE_ANGLE = 8, 14\n    s.HAND_R, s.HAND_AOE = 14, 11\n    s.drawArrow = cfg.styledArrow(\"stInt\", TensorCore.getCachedDrawer(0xFF00FFFF, 0xFF0088FF, 0xFF0000FF, 0xFFFFFFFF, 2))\n    s.drawRing = TensorCore.getCachedDrawer(nil, nil, 0x44FFFFFF, 0xFFFFFFFF, 2)\n    s.drawMine = TensorCore.getCachedDrawer(nil, nil, 0x6600FF00, 0xFF00FF00, 2)\n\n    function s.log(text)\n        d(\"[Intermission] \" .. text)\n        TensorCore.timelineLogToFile(\"[Intermission] \" .. text .. \"\\n\")\n    end\n\n    function s.warnOnce(key, text)\n        if not s.warned[key] then\n            s.warned[key] = true\n            s.log(text)\n        end\n    end\n\n    function s.view(me)\n        local Roster = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        return Roster and cfg.rosterView(Roster, me) or nil\n    end\n\n    -- Hands sit in the middle until they spawn at r=14. The first three to leave are the 1st set: N/SW/SE or NW/NE/S.\n    function s.scanHands(t)\n        if s.firstBase ~= nil then return end\n        for _, content in ipairs({ 7637, 7638 }) do\n            for id, e in pairs(TensorCore.entityList(\"contentid=\" .. content)) do\n                if not s.seen[id] and e.pos then\n                    local dx, dz = e.pos.x - 100, e.pos.z - 100\n                    if dx * dx + dz * dz > 100 and Argus.isEntityVisible(e) then\n                        s.seen[id] = true\n                        s.order[#s.order + 1] = { bearing = math.deg(math.atan2(dx, -dz)) % 360, t = t }\n                        s.log(string.format(\"%.1f hand at %.0f\", t, s.order[#s.order].bearing))\n                    end\n                end\n            end\n        end\n        -- Three alone, or six at once where the order says nothing. Then the cast settles it.\n        if #s.order == 3 then\n            local base = math.floor(s.order[1].bearing / 60 + 0.5) % 2 == 0 and 0 or 60\n            local same = true\n            for i = 2, 3 do\n                local odd = math.floor(s.order[i].bearing / 60 + 0.5) % 2 == 1\n                if odd ~= (base == 60) then same = false end\n            end\n            if same then\n                s.firstBase = base\n                s.log(string.format(\"%.1f 1st hands from the spawn order, base %d\", t, base))\n            end\n        end\n    end\n\n    -- A 1st-set hand and a 2nd-set hand either side of each wall spot.\n    function s.handsBeside(wall)\n        local low, high = (wall - 30) % 360, (wall + 30) % 360\n        if low % 120 == s.firstBase then return low, high end\n        return high, low\n    end\n\n    function s.signed(from, to)\n        return (to - from + 180) % 360 - 180\n    end\n\n    function s.wallBearing(slot)\n        local wall = s.wallOf(slot)\n        if s.firstBase == nil then return wall end\n        local _, second = s.handsBeside(wall)\n        return wall + (s.signed(wall, second) > 0 and s.ANGLE or -s.ANGLE)\n    end\n\n    function s.dodgeBearing(slot)\n        local wall = s.wallOf(slot)\n        if s.firstBase == nil then return wall end\n        local first = s.handsBeside(wall)\n        return first + (s.signed(first, wall) > 0 and s.DODGE_ANGLE or -s.DODGE_ANGLE)\n    end\n\n    -- A marker wins: Attack 1-4 are the spreads left to right, Bind 1 and Ignore 1 are the left pair, Bind 2 and Ignore 2 the right.\n    -- Otherwise my place in the line: spreads left to right, then leftmost stack and no debuff, then rightmost.\n    function s.readSlot(me)\n        local mark = me.marker or 0\n        if mark >= 1 and mark <= 4 then return mark end\n        if mark == 6 or mark == 9 then return \"L\" end\n        if mark == 7 or mark == 10 then return \"R\" end\n        local view = s.view(me)\n        if view == nil then\n            s.warnOnce(\"roster\", \"no marker and no Party Roster: can't tell my slot\")\n            return nil\n        end\n        local spreads, stacks, none = {}, {}, {}\n        for _, name in ipairs(s.line()) do\n            local id = view.idOf(name)\n            if id == nil then return nil end\n            if TensorCore.hasBuff(id, s.SPREAD) then\n                spreads[#spreads + 1] = id\n            elseif TensorCore.hasBuff(id, s.STACK) then\n                stacks[#stacks + 1] = id\n            else\n                none[#none + 1] = id\n            end\n        end\n        if #spreads ~= 4 or #stacks ~= 2 or #none ~= 2 then\n            s.warnOnce(\"counts\", string.format(\"expected 4 spreads, 2 stacks, 2 clear: %d %d %d\", #spreads, #stacks, #none))\n            return nil\n        end\n        for i, id in ipairs(spreads) do\n            if id == me.id then return i end\n        end\n        for _, list in ipairs({ stacks, none }) do\n            if list[1] == me.id then return \"L\" end\n            if list[2] == me.id then return \"R\" end\n        end\n    end\n\n    function s.update(me, t)\n        s.scanHands(t)\n        local spots, mySpot = {}, nil\n        local function add(label, x, z, mine)\n            local spot = { label = label, x = x, z = z, mine = mine and true or false }\n            spots[#spots + 1] = spot\n            if mine then mySpot = spot end\n        end\n        if t >= s.END then\n            s.spots, s.mySpot = nil, nil\n            return\n        end\n        if t < s.LINE_END then\n            local view = s.view(me)\n            local mine = view and view.mySlot()\n            for i, name in ipairs(s.line()) do\n                add(name, 86 + (i - 1) * 4.0, 108, name == mine)\n            end\n        else\n            if s.slot == nil and (TensorCore.hasBuff(me.id, s.SPREAD) or TensorCore.hasBuff(me.id, s.STACK) or t >= s.LINE_END + 0.5) then\n                s.slot = s.readSlot(me)\n                if s.slot then s.log(string.format(\"%.1f %s, marker %s\", t, s.LABEL[s.slot], tostring(me.marker))) end\n            end\n            for _, slot in ipairs(s.SLOTS) do\n                local bearing, radius = s.wallBearing(slot), s.WALL_R\n                if t >= s.STEP_IN and t < s.STEP_OUT then\n                    radius = s.IN_R\n                elseif t >= s.DODGE then\n                    bearing, radius = s.dodgeBearing(slot), s.DODGE_R\n                end\n                local a = math.rad(bearing)\n                add(s.LABEL[slot], 100 + radius * math.sin(a), 100 - radius * math.cos(a), slot == s.slot)\n            end\n        end\n        s.spots, s.mySpot = spots, mySpot\n    end\nend\n\nlocal me = TensorCore.mGetPlayer()\nif me == nil or me.pos == nil then\n    self.used = true\n    return\nend\nlocal clock = Now()\nif s.nextPass == nil or clock >= s.nextPass then\n    s.nextPass = clock + 100\n    s.update(me, t)\nend\n\nlocal y = me.pos.y\nif values.intSpots then\n    for _, spot in ipairs(s.spots or {}) do\n        if spot.mine then\n            if data.topLook then data.topLook.mine(spot.x, y, spot.z, nil, nil) else s.drawMine:addCircle(spot.x, y, spot.z, 0.8) end\n        else\n            if data.topLook then data.topLook.other(spot.x, y, spot.z) else s.drawRing:addCircle(spot.x, y, spot.z, 0.6) end\n        end\n    end\nend\nlocal spot = s.mySpot\nif spot and values.intArrow and me.hp.current > 0 then\n    local dx, dz = spot.x - me.pos.x, spot.z - me.pos.z\n    local dist = math.sqrt(dx * dx + dz * dz)\n    if dist > 0.5 then\n        -- Sized like the standard guide arrow, except it keeps pointing up close.\n        local scale = math.min(1, dist / 15)\n        local near = math.min(1, dist / 3)\n        local tipLength = math.min(math.max(2, 3 * scale), dist * 2 / 3)\n        s.drawArrow:addArrow(me.pos.x, y, me.pos.z, TensorCore.getHeadingToTarget2(me.pos.x, y, me.pos.z, spot.x, y, spot.z),\n            dist - tipLength, math.max(0.5, scale) * near, tipLength, math.max(1.5, 3 * scale) * near,\n            false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n    end\nend\nself.used = true\n",
 							name = "Solve Intermission",
 							uuid = "8a374cf9-c35d-d35d-988a-5881767e5528",
 							version = 2.1,
@@ -9453,6 +12182,94 @@ local tbl =
 				timerEndOffset = 20,
 				timerStartOffset = -6.3,
 				uuid = "69da93ed-bba9-94b9-9247-a89382d87fa0",
+				version = 2,
+			},
+		},
+	},
+	[73] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3df5c154-3bbf-e8bd-b107-ed5b3ad69c51",
+									true,
+								},
+								
+								{
+									"ac98b1f7-3fce-7461-b949-c0423718619d",
+									true,
+								},
+								
+								{
+									"166dfa3c-2fc7-921d-9539-ffb4ed098abf",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Potion",
+							name = "Potion",
+							uuid = "edb59a94-4692-385f-ba6d-5c56c53c66fb",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "3df5c154-3bbf-e8bd-b107-ed5b3ad69c51",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "ac98b1f7-3fce-7461-b949-c0423718619d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no potion of mine in the last 60 s\nreturn not (data.topWarPot ~= nil and Now() - data.topWarPot < 60000)",
+							name = "No potion in 60 s",
+							uuid = "166dfa3c-2fc7-921d-9539-ffb4ed098abf",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 428.9,
+				name = "[WAR Opt] Potion P3",
+				throttleTime = 1500,
+				timeRange = true,
+				timelineIndex = 73,
+				timerEndOffset = 7.1,
+				timerStartOffset = 2.6,
+				uuid = "871c64c9-6ff3-693e-b57c-ff7cee06b09a",
 				version = 2,
 			},
 		},
@@ -9946,6 +12763,91 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"d315852c-ed95-363b-8a50-da465414a3d4",
+									true,
+								},
+								
+								{
+									"882c87ab-b8d8-8995-add8-5841cfdd2176",
+									true,
+								},
+								
+								{
+									"3dbbd56d-694f-9cd3-a60d-5b52bd2da58f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "dcb99dd7-c316-225f-9d6e-a2308ae5163d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "d315852c-ed95-363b-8a50-da465414a3d4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "882c87ab-b8d8-8995-add8-5841cfdd2176",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "3dbbd56d-694f-9cd3-a60d-5b52bd2da58f",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 441.3,
+				name = "[Tank Mit] PLD T1 P3 Hello World - Reprisal",
+				timeRange = true,
+				timelineIndex = 76,
+				timerStartOffset = -5,
+				uuid = "1357376b-48d2-5265-b873-83f05e986474",
+				version = 2,
+			},
+		},
 	},
 	[78] = 
 	{
@@ -10176,8 +13078,8 @@ local tbl =
 				name = "[Tank Mit] [Mit] WAR T1 P3 1st patch - Shake It Off",
 				timeRange = true,
 				timelineIndex = 79,
-				timerEndOffset = 3.1,
-				timerStartOffset = -1.9,
+				timerEndOffset = -2.1,
+				timerStartOffset = -5.4,
 				uuid = "c095f95c-746b-2f73-b092-5936bed9c9e9",
 				version = 2,
 			},
@@ -10512,6 +13414,268 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"b0599d89-8981-6fdb-a031-6da22b918efc",
+									true,
+								},
+								
+								{
+									"39321e3e-2f53-4f7b-82fd-04d05af0b073",
+									true,
+								},
+								
+								{
+									"300882c2-a4d8-8404-a88e-be5c567b3470",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "4333ef5f-92b2-dd62-8d5f-abebee07a428",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "b0599d89-8981-6fdb-a031-6da22b918efc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "39321e3e-2f53-4f7b-82fd-04d05af0b073",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "300882c2-a4d8-8404-a88e-be5c567b3470",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 466.9,
+				name = "[Tank Mit] PLD T1 P3 1st patch - Divine Veil",
+				timeRange = true,
+				timelineIndex = 79,
+				timerEndOffset = -2.1,
+				timerStartOffset = -5.4,
+				uuid = "54899015-2646-ae6a-bda8-aec56b701a48",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"7b6a63d4-4656-6955-b734-d0d17205685c",
+									true,
+								},
+								
+								{
+									"aa0b8961-47a5-0123-9706-d536d0ad6131",
+									true,
+								},
+								
+								{
+									"6be6a2a9-3d15-fcbb-b719-d9ea69514b57",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "0c6848ba-358e-1267-9fe7-f45ec966c20c",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "7b6a63d4-4656-6955-b734-d0d17205685c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "aa0b8961-47a5-0123-9706-d536d0ad6131",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "6be6a2a9-3d15-fcbb-b719-d9ea69514b57",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 466.9,
+				name = "[Tank Mit] PLD with Warrior P3 Patch 1 - Rampart",
+				timeRange = true,
+				timelineIndex = 79,
+				timerEndOffset = 3.1,
+				timerStartOffset = -1.9,
+				uuid = "2683c649-8659-889f-99b8-c7bd85341b56",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a6a7bcaf-7316-accd-a3cb-ba2e39f4cfdd",
+									true,
+								},
+								
+								{
+									"16ac4c9f-b3b3-116b-9fbf-ba3418f4a727",
+									true,
+								},
+								
+								{
+									"dc79dcce-b152-14f0-a445-ce74c09a76cc",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "17b1752c-103c-993b-afce-5fae119b2889",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "a6a7bcaf-7316-accd-a3cb-ba2e39f4cfdd",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "16ac4c9f-b3b3-116b-9fbf-ba3418f4a727",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "dc79dcce-b152-14f0-a445-ce74c09a76cc",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 466.9,
+				name = "[Tank Mit] PLD with Gunbreaker P3 Patch 1 - Rampart",
+				timeRange = true,
+				timelineIndex = 79,
+				timerEndOffset = 3.1,
+				timerStartOffset = -1.9,
+				uuid = "a4f0c496-80c0-e5d5-a7df-8670278d9adb",
+				version = 2,
+			},
+		},
 	},
 	[82] = 
 	{
@@ -10712,8 +13876,8 @@ local tbl =
 				name = "[Tank Mit] [Mit] WAR T2 P3 2nd patch - Reprisal",
 				timeRange = true,
 				timelineIndex = 82,
-				timerEndOffset = 3.1,
-				timerStartOffset = -1.9,
+				timerEndOffset = -2.1,
+				timerStartOffset = -5.9,
 				uuid = "b33fb85f-2fef-9bcc-aefc-cffe985206c4",
 				version = 2,
 			},
@@ -11045,6 +14209,356 @@ local tbl =
 				timerEndOffset = 3.1,
 				timerStartOffset = -1.9,
 				uuid = "c89aa77b-83fc-6e61-a2cd-3aa963c15056",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ecc5a66e-8e80-fb92-97e8-531541de77b2",
+									true,
+								},
+								
+								{
+									"0ca8d43e-7316-a2fa-9019-ede1229e5cce",
+									true,
+								},
+								
+								{
+									"a522dfac-6d56-ca75-a291-651c39635eda",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "a000f5e8-b7da-7443-88d0-cdbea55930da",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "ecc5a66e-8e80-fb92-97e8-531541de77b2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "0ca8d43e-7316-a2fa-9019-ede1229e5cce",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "a522dfac-6d56-ca75-a291-651c39635eda",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 487.9,
+				name = "[Tank Mit] PLD T2 P3 2nd patch - Reprisal",
+				timeRange = true,
+				timelineIndex = 82,
+				timerEndOffset = 3.1,
+				timerStartOffset = -1.9,
+				uuid = "5c1968fe-735a-bc05-a156-fc6eb9340bfb",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"731f783f-d204-40d1-96f3-01c34463fd1c",
+									true,
+								},
+								
+								{
+									"b727ad07-80ee-a711-98f0-c927f60ca59b",
+									true,
+								},
+								
+								{
+									"1dc0c861-ad5e-fca9-af5b-32827e50dd75",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "3b9f7b8a-cc9d-29ae-9d73-ebffd8e35fb6",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"731f783f-d204-40d1-96f3-01c34463fd1c",
+									true,
+								},
+								
+								{
+									"b727ad07-80ee-a711-98f0-c927f60ca59b",
+									true,
+								},
+								
+								{
+									"612f4c2b-c305-d29e-9306-1a5d16b83c0f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "26b79c2d-824b-63ee-a98b-7e8ccac92f43",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "731f783f-d204-40d1-96f3-01c34463fd1c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "b727ad07-80ee-a711-98f0-c927f60ca59b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "1dc0c861-ad5e-fca9-af5b-32827e50dd75",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "612f4c2b-c305-d29e-9306-1a5d16b83c0f",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 487.9,
+				name = "[Tank Mit] PLD with Warrior P3 Patch 2 - Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 82,
+				timerEndOffset = 3.1,
+				timerStartOffset = -1.9,
+				uuid = "32772e31-bc44-0685-a690-401cc521ae22",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f5e58aae-98d4-700d-b55f-05db99b4a332",
+									true,
+								},
+								
+								{
+									"1bc540ff-41fe-1e50-8317-377c76610357",
+									true,
+								},
+								
+								{
+									"f1f09080-6b5d-cb1d-a53b-3547fbf51841",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "11800083-5c0c-5da8-9f03-d9d72cd75754",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f5e58aae-98d4-700d-b55f-05db99b4a332",
+									true,
+								},
+								
+								{
+									"1bc540ff-41fe-1e50-8317-377c76610357",
+									true,
+								},
+								
+								{
+									"d0ab91e3-86e6-9678-9f1c-0618ce806ce8",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "0ae8108c-5267-bcc8-a2e7-e1a13587e386",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "f5e58aae-98d4-700d-b55f-05db99b4a332",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "1bc540ff-41fe-1e50-8317-377c76610357",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "f1f09080-6b5d-cb1d-a53b-3547fbf51841",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "d0ab91e3-86e6-9678-9f1c-0618ce806ce8",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 487.9,
+				name = "[Tank Mit] PLD with Gunbreaker P3 Patch 2 - Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 82,
+				timerEndOffset = 3.1,
+				timerStartOffset = -1.9,
+				uuid = "872e9460-508f-79ba-8f84-f2544d9fe0c7",
 				version = 2,
 			},
 		},
@@ -11573,8 +15087,8 @@ local tbl =
 				name = "[Tank Mit] P3 Patch 3 - Rampart Thrill",
 				timeRange = true,
 				timelineIndex = 85,
-				timerEndOffset = 10,
-				timerStartOffset = -2,
+				timerEndOffset = -2.2,
+				timerStartOffset = -6,
 				uuid = "54574871-4088-4140-8f16-08b7f933bb62",
 				version = 2,
 			},
@@ -11843,6 +15357,138 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f15129a2-032e-4f8c-8159-7ebc471d476d",
+									true,
+								},
+								
+								{
+									"5aab32a8-ac10-7060-998c-1211144dfc0f",
+									true,
+								},
+								
+								{
+									"e992e645-f9a1-2d78-a678-1007e0fd5d53",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "c7f5ed55-d302-0529-91a7-0c4d65111bf0",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f15129a2-032e-4f8c-8159-7ebc471d476d",
+									true,
+								},
+								
+								{
+									"5aab32a8-ac10-7060-998c-1211144dfc0f",
+									true,
+								},
+								
+								{
+									"fb77a14b-b4f3-a876-af6a-26dfe2b505ec",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "899e15c3-9b41-2cf8-bb3c-d21b95b811db",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "f15129a2-032e-4f8c-8159-7ebc471d476d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "5aab32a8-ac10-7060-998c-1211144dfc0f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "e992e645-f9a1-2d78-a678-1007e0fd5d53",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "fb77a14b-b4f3-a876-af6a-26dfe2b505ec",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 509,
+				name = "[Tank Mit] PLD with Dark Knight P3 Patch 3 - Rampart + Bulwark",
+				timeRange = true,
+				timelineIndex = 85,
+				timerEndOffset = 2,
+				timerStartOffset = -3,
+				uuid = "d5bbc8e2-dd10-d173-97b8-7f5927a14cd9",
+				version = 2,
+			},
+		},
 	},
 	[87] = 
 	{
@@ -12067,8 +15713,8 @@ local tbl =
 				name = "[Tank Mit] [Mit] WAR T2 P3 4th patch - Shake It Off",
 				timeRange = true,
 				timelineIndex = 87,
-				timerEndOffset = 4.5,
-				timerStartOffset = -0.5,
+				timerEndOffset = -0.5,
+				timerStartOffset = -4.5,
 				uuid = "196e081f-8dc2-e2de-aceb-57b85de11a1f",
 				version = 2,
 			},
@@ -12767,6 +16413,310 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3df12fd5-26f1-a168-892a-badc5287b25b",
+									true,
+								},
+								
+								{
+									"3aa5cb58-c658-a74b-b835-cc291c1b0530",
+									true,
+								},
+								
+								{
+									"1dc7fad2-47db-4aa1-aeae-94c9ae738a0f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "f6120269-42c6-60e2-bc18-f2c76293c5ce",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "3df12fd5-26f1-a168-892a-badc5287b25b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "3aa5cb58-c658-a74b-b835-cc291c1b0530",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "1dc7fad2-47db-4aa1-aeae-94c9ae738a0f",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 527.5,
+				name = "[Tank Mit] PLD T1 P3 4th patch - Reprisal",
+				timeRange = true,
+				timelineIndex = 87,
+				timerEndOffset = 4.5,
+				timerStartOffset = -0.5,
+				uuid = "66fe87ce-89af-28a3-822b-83b134dc7229",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"fb98ad5b-2998-85b7-badc-4d8ce707173a",
+									true,
+								},
+								
+								{
+									"5e127cb3-e377-3107-a9b8-899e62e42e99",
+									true,
+								},
+								
+								{
+									"f5dde4b2-9a00-9ad6-ab65-b64d5834d699",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "33acd6be-6acc-d580-ac5b-6c6f154131e0",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "fb98ad5b-2998-85b7-badc-4d8ce707173a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "5e127cb3-e377-3107-a9b8-899e62e42e99",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "f5dde4b2-9a00-9ad6-ab65-b64d5834d699",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 527.5,
+				name = "[Tank Mit] PLD T2 P3 4th patch - Divine Veil",
+				timeRange = true,
+				timelineIndex = 87,
+				timerEndOffset = 4.5,
+				timerStartOffset = -0.5,
+				uuid = "3b981ce1-f56a-432b-bf32-610b26a12135",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"80b07b3c-bb9d-ea93-b7d5-631a42115a6b",
+									true,
+								},
+								
+								{
+									"27ca6d05-2ff1-13d5-8824-eb9ddaf4bea3",
+									true,
+								},
+								
+								{
+									"c5093635-d236-95c3-8deb-af31a2b1584c",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "2294e806-d4db-9e0b-8fab-4e16fd92a9f0",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"80b07b3c-bb9d-ea93-b7d5-631a42115a6b",
+									true,
+								},
+								
+								{
+									"27ca6d05-2ff1-13d5-8824-eb9ddaf4bea3",
+									true,
+								},
+								
+								{
+									"f466d073-4be7-f358-a187-02df965ea13d",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "7c4bbabd-ffc2-d08b-9a5c-c68aeb987a4d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "80b07b3c-bb9d-ea93-b7d5-631a42115a6b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "27ca6d05-2ff1-13d5-8824-eb9ddaf4bea3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "c5093635-d236-95c3-8deb-af31a2b1584c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "f466d073-4be7-f358-a187-02df965ea13d",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 527.5,
+				name = "[Tank Mit] PLD with Dark Knight P3 Patch 4 - Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 87,
+				timerEndOffset = 4.5,
+				timerStartOffset = -0.5,
+				uuid = "c5eb9e7d-20d2-e471-a951-3ee81df97918",
+				version = 2,
+			},
+		},
 	},
 	[91] = 
 	{
@@ -12781,7 +16731,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- [Looper] Options settings, saved to LuaMods\\TensorReactions\\TopLooperSettings.lua.\nlocal cfg = data.topLooperSettings\nif cfg == nil or cfg.version ~= 41 then\n    cfg = {\n        version = 41,\n        path = GetLuaModsPath() .. [[TensorReactions\\TopLooperSettings.lua]],\n        -- Distances and the angle are measured from the guide's slides.\n        defaults = {\n            -- All mechanics\n            rosterOpen = true, labelSize = 2, tts = true, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            -- P1\n            arrow = true, nextRing = true, callouts = true, topUp = true,\n            tetherRadius = 16, tetherAngle = 7, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true,\n            -- Mana: arrow to my Wave Cannon Kyrios spot after Pantokrator.\n            kyrArrow = true,\n            -- P2\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            -- Which Party Synergy stack flexes: the strat's rule, or always the one closest to / furthest from the eye.\n            synFlexRule = \"Strat default\",\n            -- P3\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = true, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            -- P5\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            -- P6\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            -- Boss attack draws, from the game's own AOE data\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            -- Line colour for the \"Tether\" style (the user, 2026-11-15; it used to come out white).\n            tetherColor = \"Red\",\n            -- Guide style per mechanic, like Frog Draws: \"Arrow\" or \"Tether\" (a line from me to the spot).\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n        values = {},\n    }\n    cfg.STYLE_KEYS = { \"stLoop\", \"stSyn\", \"stLim\", \"stInt\", \"stHel\", \"stMon\", \"stDel\", \"stSig\", \"stOme\", \"stExa\", \"stUwc\", \"stClk\" }\n    -- Tether line colours (ABGR). Every colour slot of the line drawer gets the same one: with a white outline slot the\n    -- line came out white.\n    cfg.TETHER_COLOR_NAMES = { \"Red\", \"Orange\", \"Yellow\", \"Green\", \"Cyan\", \"Blue\", \"Magenta\", \"White\" }\n    cfg.TETHER_COLORS = { Red = 0xFF0000FF, Orange = 0xFF0088FF, Yellow = 0xFF00FFFF, Green = 0xFF00FF00, Cyan = 0xFFFFFF00,\n                          Blue = 0xFFFF0000, Magenta = 0xFFFF00FF, White = 0xFFFFFFFF }\n    -- Stands in for a script's arrow drawer: the usual arrow, or with that mechanic set to \"Tether\", a red line from me to the\n    -- spot. The arrow's start, heading and length give the spot (game heading: 0 south, pi/2 east). Reads the live setting.\n    function cfg.styledArrow(key, real)\n        local proxy = {}\n        function proxy.addArrow(_, x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            local live = data.topLooperSettings\n            if live and live.values[key] == \"Tether\" then\n                local reach = length + tipLength\n                local colors = live.TETHER_COLORS or {}\n                local color = colors[live.values.tetherColor] or 0xFF0000FF\n                live.tetherDrawers = live.tetherDrawers or {}\n                local drawer = live.tetherDrawers[color]\n                if drawer == nil then\n                    local overlay = Argus2 and Argus2.RenderFlags and Argus2.RenderFlags.FLAG_RENDER_OVERLAY or 0\n                    drawer = TensorCore.getCachedDrawer(color, color, color, color, 2, 0, overlay)\n                    live.tetherDrawers[color] = drawer\n                end\n                drawer:addLine(x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3)\n            else\n                real:addArrow(x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            end\n        end\n        return proxy\n    end\n    local loaded = FileExists(cfg.path) and FileLoad(cfg.path)\n    if type(loaded) ~= \"table\" then loaded = {} end\n    for key, default in pairs(cfg.defaults) do\n        if type(loaded[key]) == type(default) then\n            cfg.values[key] = loaded[key]\n        else\n            cfg.values[key] = default\n        end\n    end\n    data.topLooperSettings = cfg\n    -- Who's who for the flex. Sometimes a pull starts with only me in the party list, so the Roster never gets ready:\n    -- then match its saved jobs to the players around me and do the same flex here.\n    cfg.rosterView = function(Roster, me)\n        if Roster.isReady() and not (Roster.state and Roster.state()) then\n            return { ready = true, groups = Roster.groups, idOf = Roster.idOf, slotOf = Roster.slotOf,\n                     resolveFlex = Roster.resolveFlex, mySlot = Roster.mySlot,\n                     publish = function(key, byId)\n                         Roster.pull.set(key, byId)\n                         return Roster.my(key)\n                     end }\n        end\n        local saved = Roster.current()\n        local naur = Roster.state and Roster.state()\n        if naur then\n            saved = { members = {}, jobs = {} }\n            for slot, row in pairs(naur.bySlot) do saved.members[row.key] = slot; saved.jobs[row.key] = row.job end\n        end\n        if saved == nil or saved.members == nil or saved.jobs == nil then return nil end\n        local slotOfJob = {}\n        for guid, slot in pairs(saved.members) do\n            if saved.jobs[guid] == nil then return nil end\n            slotOfJob[saved.jobs[guid]] = slot\n        end\n        local ids, slots, count = {}, {}, 0\n        local function add(id, job)\n            local slot = slotOfJob[job]\n            if slot and ids[slot] == nil then\n                ids[slot], slots[id] = id, slot\n                count = count + 1\n            end\n        end\n        add(me.id, me.job)\n        for id, e in pairs(TensorCore.entityList(\"type=1,chartype=4\")) do\n            add(id, e.job)\n        end\n        if count ~= 8 then return nil end\n        local view = { ready = false }\n        function view.idOf(slot) return ids[slot] end\n        function view.slotOf(id) return slots[id] end\n        function view.mySlot() return slots[me.id] end\n        function view.publish(_, byId) return byId[me.id] end\n        function view.groups(name)\n            if name == \"g1\" then return { ids.T1, ids.M1, ids.R1, ids.H1 } end\n            return { ids.T2, ids.M2, ids.R2, ids.H2 }\n        end\n        -- In a group holding the same line twice, the higher priority player swaps across.\n        function view.resolveFlex(args)\n            local rank, i = {}, 0\n            for slot in args.prio:gmatch(\"%S+\") do\n                i = i + 1\n                rank[ids[slot]] = i\n            end\n            local function movers(list)\n                local seen, moved = {}, {}\n                for _, id in ipairs(list) do\n                    local line = args.attrOf[id]\n                    if seen[line] then\n                        moved[#moved + 1] = rank[id] < rank[seen[line]] and id or seen[line]\n                    else\n                        seen[line] = id\n                    end\n                end\n                return moved\n            end\n            local one, two = movers(args.groups.g1), movers(args.groups.g2)\n            local function after(list, leave, join)\n                local result = {}\n                for _, id in ipairs(list) do\n                    local gone = false\n                    for _, other in ipairs(leave) do\n                        if other == id then gone = true end\n                    end\n                    if not gone then result[#result + 1] = id end\n                end\n                for _, id in ipairs(join) do result[#result + 1] = id end\n                return result\n            end\n            local swaps = {}\n            for n = 1, #one do swaps[n] = { a = one[n], b = two[n] } end\n            return { g1 = after(args.groups.g1, one, two), g2 = after(args.groups.g2, two, one) }, swaps\n        end\n        return view\n    end\nend\n\n-- TOP P3 after Critical Error: the conga line, north to south on the west side, ready for Oversampled Wave Cannon.\n-- NA: HRMTTMRH. Elemental (EU; the user, 2026-11-10): H1 H2 T1 T2 M1 M2 R1 R2. LPDU: R1 M1 T1 H1 H2 T2 M2 R2. Mana: MT ST D1 D2 D3 D4 H1 H2.\n-- The same lines as the [Monitor] solver uses for each preset.\nlocal values = cfg.values\nlocal me = TensorCore.mGetPlayer()\nif not values.helConga or me == nil or me.pos == nil then\n    self.used = true\n    return\nend\nlocal s = data.topConga\nif s == nil or s.LINE_LPDU == nil then\n    s = { LINE = { \"H1\", \"R1\", \"M1\", \"T1\", \"T2\", \"M2\", \"R2\", \"H2\" },\n          LINE_EU = { \"H1\", \"H2\", \"T1\", \"T2\", \"M1\", \"M2\", \"R1\", \"R2\" },\n          LINE_LPDU = { \"R1\", \"M1\", \"T1\", \"H1\", \"H2\", \"T2\", \"M2\", \"R2\" },\n          LINE_MANA = { \"T1\", \"T2\", \"M1\", \"M2\", \"R1\", \"R2\", \"H1\", \"H2\" } }\n    s.drawArrow = cfg.styledArrow(\"stHel\", TensorCore.getCachedDrawer(0xFF00FFFF, 0xFF0088FF, 0xFF0000FF, 0xFFFFFFFF, 2))\n    s.drawRing = TensorCore.getCachedDrawer(nil, nil, 0x44FFFFFF, 0xFFFFFFFF, 2)\n    s.drawMine = TensorCore.getCachedDrawer(nil, nil, 0x6600FF00, 0xFF00FF00, 2)\n    data.topConga = s\nend\nlocal Roster = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nlocal view = Roster and cfg.rosterView(Roster, me)\nlocal mine = view and view.mySlot()\nlocal y = me.pos.y\nlocal line = values.elemental and s.LINE_EU or values.ldpu and s.LINE_LPDU or values.mana and s.LINE_MANA or s.LINE\nfor i, name in ipairs(line) do\n    local x, z = 88.4, 89.8 + (i - 1) * 2.6\n    if name == mine then\n        if data.topLook then data.topLook.mine(x, y, z, nil, nil) else s.drawMine:addCircle(x, y, z, 0.8) end\n        local dx, dz = x - me.pos.x, z - me.pos.z\n        local dist = math.sqrt(dx * dx + dz * dz)\n        if dist > 0.5 and me.hp.current > 0 then\n            -- Sized like the standard guide arrow, except it keeps pointing up close.\n            local scale = math.min(1, dist / 15)\n            local near = math.min(1, dist / 3)\n            local tipLength = math.min(math.max(2, 3 * scale), dist * 2 / 3)\n            s.drawArrow:addArrow(me.pos.x, y, me.pos.z, TensorCore.getHeadingToTarget2(me.pos.x, y, me.pos.z, x, y, z),\n                dist - tipLength, math.max(0.5, scale) * near, tipLength, math.max(1.5, 3 * scale) * near,\n                false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n        end\n    else\n        if data.topLook then data.topLook.other(x, y, z) else s.drawRing:addCircle(x, y, z, 0.6) end\n    end\nend\nself.used = true\n",
+							actionLua = "-- [Looper] Options settings, saved to LuaMods\\TensorReactions\\TopLooperSettings.lua.\nlocal cfg = data.topLooperSettings\nif cfg == nil or cfg.version ~= 41 then\n    cfg = {\n        version = 41,\n        path = GetLuaModsPath() .. [[TensorReactions\\TopLooperSettings.lua]],\n        -- Distances and the angle are measured from the guide's slides.\n        defaults = {\n            -- All mechanics\n            rosterOpen = true, labelSize = 2, tts = true, calloutOn = true, mitOn = true, elemental = false, oce = false, ldpu = false, mana = false,\n            -- P1\n            arrow = true, nextRing = true, callouts = true, topUp = true,\n            tetherRadius = 16, tetherAngle = 7, grabDistance = 5, towerOffset = 1.5,\n            panCallouts = true,\n            -- Mana: arrow to my Wave Cannon Kyrios spot after Pantokrator.\n            kyrArrow = true,\n            -- P2\n            synArrow = true, synSpots = true, synLabels = true, synOthers = false, synFlex = true, synKnock = true, limTank = true,\n            -- Which Party Synergy stack flexes: the strat's rule, or always the one closest to / furthest from the eye.\n            synFlexRule = \"Strat default\",\n            -- P3\n            intArrow = true, intSpots = true, intLabels = true,\n            helArrow = true, helSpots = true, helLabels = true, helConga = true,\n            monArrow = true, monRing = true, monFace = true, monFacing = false, monSouth = 0,\n            -- P5\n            delArrow = true, delSpots = true, delLabels = true, delOthers = false, delBreak = true, delSwap = true,\n            delMonitor = true, delFace = true, delOtherBeams = false, delBossHalf = false,\n            sigArrow = true, sigSpots = true, sigLabels = true, sigOthers = false,\n            omeArrow = true, omeSpots = true, omeLabels = true, omeClones = false, omeSafe = true, omePreview = false,\n            worldDraw = true,\n            -- P6\n            exaArrow = true, exaZone = false, exaSafe = true, exaDpsSupport = false,\n            uwcArrow = true,\n            clkWave = true, clkMeteor = true, clkFlare = true,\n            -- Boss attack draws, from the game's own AOE data\n            synAoe = true, limAoe = true, wcAoe = true, delAoe = true, sigAoe = true,\n            -- Line colour for the \"Tether\" style (the user, 2026-11-15; it used to come out white).\n            tetherColor = \"Red\",\n            -- Guide style per mechanic, like Frog Draws: \"Arrow\" or \"Tether\" (a line from me to the spot).\n            stLoop = \"Arrow\", stSyn = \"Arrow\", stLim = \"Arrow\", stInt = \"Arrow\", stHel = \"Arrow\", stMon = \"Arrow\",\n            stDel = \"Arrow\", stSig = \"Arrow\", stOme = \"Arrow\", stExa = \"Arrow\", stUwc = \"Arrow\", stClk = \"Arrow\",\n        },\n        values = {},\n    }\n    cfg.STYLE_KEYS = { \"stLoop\", \"stSyn\", \"stLim\", \"stInt\", \"stHel\", \"stMon\", \"stDel\", \"stSig\", \"stOme\", \"stExa\", \"stUwc\", \"stClk\" }\n    -- Tether line colours (ABGR). Every colour slot of the line drawer gets the same one: with a white outline slot the\n    -- line came out white.\n    cfg.TETHER_COLOR_NAMES = { \"Red\", \"Orange\", \"Yellow\", \"Green\", \"Cyan\", \"Blue\", \"Magenta\", \"White\" }\n    cfg.TETHER_COLORS = { Red = 0xFF0000FF, Orange = 0xFF0088FF, Yellow = 0xFF00FFFF, Green = 0xFF00FF00, Cyan = 0xFFFFFF00,\n                          Blue = 0xFFFF0000, Magenta = 0xFFFF00FF, White = 0xFFFFFFFF }\n    -- Stands in for a script's arrow drawer: the usual arrow, or with that mechanic set to \"Tether\", a red line from me to the\n    -- spot. The arrow's start, heading and length give the spot (game heading: 0 south, pi/2 east). Reads the live setting.\n    function cfg.styledArrow(key, real)\n        local proxy = {}\n        function proxy.addArrow(_, x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            local live = data.topLooperSettings\n            if live and live.values[key] == \"Tether\" then\n                local reach = length + tipLength\n                local colors = live.TETHER_COLORS or {}\n                local color = colors[live.values.tetherColor] or 0xFF0000FF\n                live.tetherDrawers = live.tetherDrawers or {}\n                local drawer = live.tetherDrawers[color]\n                if drawer == nil then\n                    local overlay = Argus2 and Argus2.RenderFlags and Argus2.RenderFlags.FLAG_RENDER_OVERLAY or 0\n                    drawer = TensorCore.getCachedDrawer(color, color, color, color, 2, 0, overlay)\n                    live.tetherDrawers[color] = drawer\n                end\n                drawer:addLine(x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3)\n            else\n                real:addArrow(x, y, z, heading, length, width, tipLength, tipWidth, ...)\n            end\n        end\n        return proxy\n    end\n    local loaded = FileExists(cfg.path) and FileLoad(cfg.path)\n    if type(loaded) ~= \"table\" then loaded = {} end\n    for key, default in pairs(cfg.defaults) do\n        if type(loaded[key]) == type(default) then\n            cfg.values[key] = loaded[key]\n        else\n            cfg.values[key] = default\n        end\n    end\n    data.topLooperSettings = cfg\n    -- Who's who for the flex. Sometimes a pull starts with only me in the party list, so the Roster never gets ready:\n    -- then match its saved jobs to the players around me and do the same flex here.\n    cfg.rosterView = function(Roster, me)\n        if Roster.isReady() and not (Roster.state and Roster.state()) then\n            return { ready = true, groups = Roster.groups, idOf = Roster.idOf, slotOf = Roster.slotOf,\n                     resolveFlex = Roster.resolveFlex, mySlot = Roster.mySlot,\n                     publish = function(key, byId)\n                         Roster.pull.set(key, byId)\n                         return Roster.my(key)\n                     end }\n        end\n        local saved = Roster.current()\n        local naur = Roster.state and Roster.state()\n        if naur then\n            saved = { members = {}, jobs = {} }\n            for slot, row in pairs(naur.bySlot) do saved.members[row.key] = slot; saved.jobs[row.key] = row.job end\n        end\n        if saved == nil or saved.members == nil or saved.jobs == nil then return nil end\n        local slotOfJob = {}\n        for guid, slot in pairs(saved.members) do\n            if saved.jobs[guid] == nil then return nil end\n            slotOfJob[saved.jobs[guid]] = slot\n        end\n        local ids, slots, count = {}, {}, 0\n        local function add(id, job)\n            local slot = slotOfJob[job]\n            if slot and ids[slot] == nil then\n                ids[slot], slots[id] = id, slot\n                count = count + 1\n            end\n        end\n        add(me.id, me.job)\n        for id, e in pairs(TensorCore.entityList(\"type=1,chartype=4\")) do\n            add(id, e.job)\n        end\n        if count ~= 8 then return nil end\n        local view = { ready = false }\n        function view.idOf(slot) return ids[slot] end\n        function view.slotOf(id) return slots[id] end\n        function view.mySlot() return slots[me.id] end\n        function view.publish(_, byId) return byId[me.id] end\n        function view.groups(name)\n            if name == \"g1\" then return { ids.T1, ids.M1, ids.R1, ids.H1 } end\n            return { ids.T2, ids.M2, ids.R2, ids.H2 }\n        end\n        -- In a group holding the same line twice, the higher priority player swaps across.\n        function view.resolveFlex(args)\n            local rank, i = {}, 0\n            for slot in args.prio:gmatch(\"%S+\") do\n                i = i + 1\n                rank[ids[slot]] = i\n            end\n            local function movers(list)\n                local seen, moved = {}, {}\n                for _, id in ipairs(list) do\n                    local line = args.attrOf[id]\n                    if seen[line] then\n                        moved[#moved + 1] = rank[id] < rank[seen[line]] and id or seen[line]\n                    else\n                        seen[line] = id\n                    end\n                end\n                return moved\n            end\n            local one, two = movers(args.groups.g1), movers(args.groups.g2)\n            local function after(list, leave, join)\n                local result = {}\n                for _, id in ipairs(list) do\n                    local gone = false\n                    for _, other in ipairs(leave) do\n                        if other == id then gone = true end\n                    end\n                    if not gone then result[#result + 1] = id end\n                end\n                for _, id in ipairs(join) do result[#result + 1] = id end\n                return result\n            end\n            local swaps = {}\n            for n = 1, #one do swaps[n] = { a = one[n], b = two[n] } end\n            return { g1 = after(args.groups.g1, one, two), g2 = after(args.groups.g2, two, one) }, swaps\n        end\n        return view\n    end\nend\n\n-- TOP P3 after Critical Error: the conga line, north to south on the west side, ready for Oversampled Wave Cannon.\n-- NA: HRMTTMRH. Elemental (EU; the user, 2026-11-10): H1 H2 T1 T2 M1 M2 R1 R2. LPDU: R1 M1 T1 H1 H2 T2 M2 R2. Mana: MT ST D1 D2 D3 D4 H1 H2.\n-- The same lines as the [Monitor] solver uses for each preset.\nlocal values = cfg.values\nlocal me = TensorCore.mGetPlayer()\nif not values.helConga or me == nil or me.pos == nil then\n    self.used = true\n    return\nend\nlocal s = data.topConga\nif s == nil or s.LINE_LPDU == nil then\n    s = { LINE = { \"H1\", \"R1\", \"M1\", \"T1\", \"T2\", \"M2\", \"R2\", \"H2\" },\n          LINE_EU = { \"H1\", \"H2\", \"T1\", \"T2\", \"M1\", \"M2\", \"R1\", \"R2\" },\n          LINE_LPDU = { \"R1\", \"M1\", \"T1\", \"H1\", \"H2\", \"T2\", \"M2\", \"R2\" },\n          LINE_MANA = { \"T1\", \"T2\", \"M1\", \"M2\", \"R1\", \"R2\", \"H1\", \"H2\" } }\n    s.drawArrow = cfg.styledArrow(\"stHel\", TensorCore.getCachedDrawer(0xFF00FFFF, 0xFF0088FF, 0xFF0000FF, 0xFFFFFFFF, 2))\n    s.drawRing = TensorCore.getCachedDrawer(nil, nil, 0x44FFFFFF, 0xFFFFFFFF, 2)\n    s.drawMine = TensorCore.getCachedDrawer(nil, nil, 0x6600FF00, 0xFF00FF00, 2)\n    data.topConga = s\nend\nlocal Roster = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nlocal view = Roster and cfg.rosterView(Roster, me)\nlocal mine = view and view.mySlot()\nlocal y = me.pos.y\nlocal line = values.elemental and s.LINE_EU or values.ldpu and s.LINE_LPDU or values.mana and s.LINE_MANA or s.LINE\nfor i, name in ipairs(line) do\n    local x, z = 88.4, 84.9 + (i - 1) * 4.0\n    if name == mine then\n        if data.topLook then data.topLook.mine(x, y, z, nil, nil) else s.drawMine:addCircle(x, y, z, 0.8) end\n        local dx, dz = x - me.pos.x, z - me.pos.z\n        local dist = math.sqrt(dx * dx + dz * dz)\n        if dist > 0.5 and me.hp.current > 0 then\n            -- Sized like the standard guide arrow, except it keeps pointing up close.\n            local scale = math.min(1, dist / 15)\n            local near = math.min(1, dist / 3)\n            local tipLength = math.min(math.max(2, 3 * scale), dist * 2 / 3)\n            s.drawArrow:addArrow(me.pos.x, y, me.pos.z, TensorCore.getHeadingToTarget2(me.pos.x, y, me.pos.z, x, y, z),\n                dist - tipLength, math.max(0.5, scale) * near, tipLength, math.max(1.5, 3 * scale) * near,\n                false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n        end\n    else\n        if data.topLook then data.topLook.other(x, y, z) else s.drawRing:addCircle(x, y, z, 0.6) end\n    end\nend\nself.used = true\n",
 							name = "Draw Conga Spots",
 							uuid = "668e5138-077a-09c7-8488-b870ab595abe",
 							version = 2.1,
@@ -13632,6 +17582,353 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"78229287-678f-43ec-8849-a174e376d9e9",
+									true,
+								},
+								
+								{
+									"a53b20fc-3966-12f7-aec5-b8eab57b37b1",
+									true,
+								},
+								
+								{
+									"cdec1723-288e-62f8-8974-bc444221074d",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "6d4bee21-ad21-3a03-945a-2a098c282f1a",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "78229287-678f-43ec-8849-a174e376d9e9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "a53b20fc-3966-12f7-aec5-b8eab57b37b1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "cdec1723-288e-62f8-8974-bc444221074d",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 550.1,
+				name = "[Tank Mit] PLD T2 P3 Critical Error - Reprisal",
+				timeRange = true,
+				timelineIndex = 91,
+				timerStartOffset = -5,
+				uuid = "75c462ff-7cfe-2c10-aa8b-884cdb81c34a",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"424de3a7-7266-a2b5-9ed6-856e706602e5",
+									true,
+								},
+								
+								{
+									"0bbb53ab-9769-398a-9a1f-4f58016abaac",
+									true,
+								},
+								
+								{
+									"abd14bb0-f56f-4bc5-bc72-b80b3710a622",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "ac46f80d-e5a4-21d9-bd69-afb4b9a51e70",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"424de3a7-7266-a2b5-9ed6-856e706602e5",
+									true,
+								},
+								
+								{
+									"0bbb53ab-9769-398a-9a1f-4f58016abaac",
+									true,
+								},
+								
+								{
+									"c465bcbe-84b0-b2ae-a7ad-bdb855e9bdea",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "d095398f-a9a3-d587-a604-ab5ac4c92de6",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "424de3a7-7266-a2b5-9ed6-856e706602e5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "0bbb53ab-9769-398a-9a1f-4f58016abaac",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "abd14bb0-f56f-4bc5-bc72-b80b3710a622",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "c465bcbe-84b0-b2ae-a7ad-bdb855e9bdea",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 550.1,
+				name = "[Tank Mit] PLD with Warrior P3 Critical Error - Holy Sheltron + Bulwark",
+				timeRange = true,
+				timelineIndex = 91,
+				timerStartOffset = -5,
+				uuid = "88488e06-7d1c-7c0f-ba00-45404ab8753b",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"96ddd8d0-3481-41d2-9fe8-fe39ff41e7fc",
+									true,
+								},
+								
+								{
+									"eba93a93-be9d-fb8d-93d3-e579e97d47cc",
+									true,
+								},
+								
+								{
+									"aecbc590-fdad-3831-ab67-5f993f43a53b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "5e1cd09c-12ed-d8ee-8a1e-19a390f0255d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"96ddd8d0-3481-41d2-9fe8-fe39ff41e7fc",
+									true,
+								},
+								
+								{
+									"eba93a93-be9d-fb8d-93d3-e579e97d47cc",
+									true,
+								},
+								
+								{
+									"0d6ff985-38e9-3e77-a269-a9eced585416",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "2310b918-9dd9-275f-9960-8e768b70f31d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "96ddd8d0-3481-41d2-9fe8-fe39ff41e7fc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "eba93a93-be9d-fb8d-93d3-e579e97d47cc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "aecbc590-fdad-3831-ab67-5f993f43a53b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "0d6ff985-38e9-3e77-a269-a9eced585416",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 550.1,
+				name = "[Tank Mit] PLD with Gunbreaker P3 Critical Error - Holy Sheltron + Bulwark",
+				timeRange = true,
+				timelineIndex = 91,
+				timerStartOffset = -5,
+				uuid = "8bb5a924-142a-7ed3-a366-4eacd7f61146",
+				version = 2,
+			},
+		},
 	},
 	[93] = 
 	{
@@ -14039,6 +18336,180 @@ local tbl =
 				timelineIndex = 93,
 				timerStartOffset = -5,
 				uuid = "d2609b2e-bd4e-f1d5-bff6-577738e40fa5",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1971f1b6-e433-1e73-a56b-8f4c7a52e55f",
+									true,
+								},
+								
+								{
+									"8a598eaa-5350-cf6e-b94e-dcc032523723",
+									true,
+								},
+								
+								{
+									"bbee68f8-07ea-714f-b65c-4884478920a3",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "b015c0a8-17b3-11f1-afe7-5d171e6a84cf",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "1971f1b6-e433-1e73-a56b-8f4c7a52e55f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "8a598eaa-5350-cf6e-b94e-dcc032523723",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "bbee68f8-07ea-714f-b65c-4884478920a3",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 571.4,
+				name = "[Tank Mit] PLD with Warrior P3 Monitors - Rampart",
+				timeRange = true,
+				timelineIndex = 93,
+				timerStartOffset = -5,
+				uuid = "823611ff-6270-57d5-9948-8ee84599a6b0",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"003d8e95-118c-b601-9c74-774db5b96042",
+									true,
+								},
+								
+								{
+									"320948f7-3c04-bacb-a387-d541553ee64a",
+									true,
+								},
+								
+								{
+									"a19ef0fa-41f8-a9d3-87b9-aa83e9b6ca03",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "37c14d80-92be-f36f-8e67-c511b3ae890a",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "003d8e95-118c-b601-9c74-774db5b96042",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "320948f7-3c04-bacb-a387-d541553ee64a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "a19ef0fa-41f8-a9d3-87b9-aa83e9b6ca03",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 571.4,
+				name = "[Tank Mit] PLD with Gunbreaker P3 Monitors - Rampart",
+				timeRange = true,
+				timelineIndex = 93,
+				timerStartOffset = -5,
+				uuid = "47aa2064-888a-ff34-b548-8bdd14b6ecab",
 				version = 2,
 			},
 		},
@@ -14652,6 +19123,162 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"11f6533b-8980-5a97-bad3-35d3ea11bf70",
+									true,
+								},
+								
+								{
+									"60b1e360-1a1c-b81a-8188-7c58cc85c9dc",
+									true,
+								},
+								
+								{
+									"6f39763f-6ab9-9abe-8362-ccbd3b167e5b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "890977bd-4f60-846c-991a-6e1ac03cbe90",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "11f6533b-8980-5a97-bad3-35d3ea11bf70",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "60b1e360-1a1c-b81a-8188-7c58cc85c9dc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "6f39763f-6ab9-9abe-8362-ccbd3b167e5b",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 621.4,
+				name = "[Tank Mit] PLD T1 P4 Protean 1 - Reprisal",
+				timeRange = true,
+				timelineIndex = 102,
+				timerEndOffset = 0.6,
+				timerStartOffset = -4.4,
+				uuid = "83fb282d-b0d1-a868-a5d7-085c898f8d84",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2402da25-1c66-bb19-a657-1e04b06c4752",
+									true,
+								},
+								
+								{
+									"28e58d52-6b12-a0a3-8b75-c968c68624fc",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionLowest",
+							name = "Intervention lowest",
+							uuid = "6520cb48-118b-bd94-865b-3265d236cf56",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "2402da25-1c66-bb19-a657-1e04b06c4752",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention lowest ready",
+							uuid = "28e58d52-6b12-a0a3-8b75-c968c68624fc",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 621.4,
+				name = "[Tank Mit] PLD P4 squishies - Intervention lowest",
+				timeRange = true,
+				timelineIndex = 102,
+				timerEndOffset = 3,
+				timerStartOffset = -2,
+				uuid = "a12a51f7-546c-d285-90c5-7c67e5021229",
+				version = 2,
+			},
+		},
 	},
 	[104] = 
 	{
@@ -15033,6 +19660,92 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ca50971e-55ca-8301-a9b9-42acf5575fdb",
+									true,
+								},
+								
+								{
+									"3223f39c-bfc7-470a-b94a-f72be32761b3",
+									true,
+								},
+								
+								{
+									"a7b892ad-3d03-8349-9e25-07a9199e3f33",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "d41b5c27-3a2b-3bd8-83ad-a4e1579c89fb",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "ca50971e-55ca-8301-a9b9-42acf5575fdb",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "3223f39c-bfc7-470a-b94a-f72be32761b3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "a7b892ad-3d03-8349-9e25-07a9199e3f33",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 631.5,
+				name = "[Tank Mit] PLD T1 P4 Protean 2 - Divine Veil",
+				timeRange = true,
+				timelineIndex = 108,
+				timerEndOffset = 0.5,
+				timerStartOffset = -4.5,
+				uuid = "a638fa47-06f6-3a98-b865-12295c96eef6",
+				version = 2,
+			},
+		},
 	},
 	[112] = 
 	{
@@ -15294,6 +20007,92 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"c803f37d-8e39-749c-87af-d37da33fbf7f",
+									true,
+								},
+								
+								{
+									"fd94ba61-9b1e-bdb5-96c9-45cead8ef4ed",
+									true,
+								},
+								
+								{
+									"07588b17-683a-e9ce-8f40-329a063af57d",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "a72fba87-6cd5-f66d-b16d-056e8aed2bcc",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "c803f37d-8e39-749c-87af-d37da33fbf7f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "fd94ba61-9b1e-bdb5-96c9-45cead8ef4ed",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "07588b17-683a-e9ce-8f40-329a063af57d",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 636.8,
+				name = "[Tank Mit] PLD T2 P4 Stack 2 - Divine Veil",
+				timeRange = true,
+				timelineIndex = 112,
+				timerEndOffset = 0.2,
+				timerStartOffset = -4.8,
+				uuid = "1bc09e8f-cdd0-ac1b-9e4b-05b015574843",
+				version = 2,
+			},
+		},
 	},
 	[114] = 
 	{
@@ -15552,6 +20351,92 @@ local tbl =
 				timerEndOffset = 0.4,
 				timerStartOffset = -4.6,
 				uuid = "b72bafa1-aa54-1ca0-b828-135d2b03dca9",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3c8b9cdd-9455-18a7-bf39-f5ce60f32077",
+									true,
+								},
+								
+								{
+									"e94a79bd-5a42-f83e-8a3c-91e72432f09c",
+									true,
+								},
+								
+								{
+									"fd5b3add-fa9a-c969-99b2-da17794e7e7b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "a3df1ef3-5560-f7e8-b09c-a884efaf9075",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "3c8b9cdd-9455-18a7-bf39-f5ce60f32077",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "e94a79bd-5a42-f83e-8a3c-91e72432f09c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "fd5b3add-fa9a-c969-99b2-da17794e7e7b",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 641.6,
+				name = "[Tank Mit] PLD T2 P4 Protean 3 - Reprisal",
+				timeRange = true,
+				timelineIndex = 114,
+				timerEndOffset = 0.4,
+				timerStartOffset = -4.6,
+				uuid = "118fb2ed-66cc-0086-8b1e-e70d6a180ffa",
 				version = 2,
 			},
 		},
@@ -15858,6 +20743,110 @@ local tbl =
 				timerEndOffset = -9.4,
 				timerStartOffset = -10.4,
 				uuid = "0c7cd649-79f4-3ba1-8f83-f18bf01ea4f5",
+				version = 2,
+			},
+		},
+	},
+	[120] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"0be563d5-41a0-9c6e-b706-5158c39bd2e3",
+									true,
+								},
+								
+								{
+									"3c8edb5b-8b71-630d-a4b8-4608e8e6dd1e",
+									true,
+								},
+								
+								{
+									"8a5de121-b3b7-aa7e-a378-219b9ea49553",
+									true,
+								},
+								
+								{
+									"8c458050-66dd-a6be-a54d-1e0b0f5144a8",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Onslaught",
+							name = "Onslaught",
+							uuid = "3281c799-ffc5-f4a5-9e0a-2ff3e5695d54",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "0be563d5-41a0-9c6e-b706-5158c39bd2e3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "3c8edb5b-8b71-630d-a4b8-4608e8e6dd1e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] my target is an enemy I'm already next to (hitbox + 3 y), so Onslaught can't drag me anywhere\nlocal id = Player and Player.targetid\nlocal t = id and id ~= 0 and TensorCore.mGetEntity(id)\nif not t or not t.pos or not Player.pos or t.attackable == false then return false end\nlocal dx, dz = t.pos.x - Player.pos.x, t.pos.z - Player.pos.z\nreturn math.sqrt(dx * dx + dz * dz) <= (t.hitradius or 5) + 3",
+							name = "Target in melee range",
+							uuid = "8a5de121-b3b7-aa7e-a378-219b9ea49553",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local a = ActionList:Get(1, 7386)\nreturn a ~= nil and a:IsReady(Player.targetid) == true",
+							name = "Onslaught ready",
+							uuid = "8c458050-66dd-a6be-a54d-1e0b0f5144a8",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 652.6,
+				name = "[WAR Opt] Onslaught before P4 end",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 120,
+				timerEndOffset = 8,
+				timerStartOffset = 2,
+				uuid = "32f23aa8-4068-3f34-a9cf-ba2bd6476e25",
 				version = 2,
 			},
 		},
@@ -17251,8 +22240,8 @@ local tbl =
 				name = "[Tank Mit] GNB with Warrior P5 Delta - Superbolide",
 				timeRange = true,
 				timelineIndex = 127,
-				timerEndOffset = 0.6,
-				timerStartOffset = -1.4,
+				timerEndOffset = -1,
+				timerStartOffset = -4.1,
 				uuid = "b2bc333b-9c9a-2f41-b15c-3852c388801a",
 				version = 2,
 			},
@@ -17339,8 +22328,8 @@ local tbl =
 				name = "[Tank Mit] GNB with Dark Knight P5 Delta - Superbolide",
 				timeRange = true,
 				timelineIndex = 127,
-				timerEndOffset = 0.6,
-				timerStartOffset = -1.4,
+				timerEndOffset = -1,
+				timerStartOffset = -4.1,
 				uuid = "4856345c-89b0-96d9-b1cf-a5ec129e7a4a",
 				version = 2,
 			},
@@ -17646,6 +22635,593 @@ local tbl =
 				timerEndOffset = -3,
 				timerStartOffset = -5,
 				uuid = "ae30e39d-282e-6300-8b90-f089230140a4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"ee136ae4-75ba-824b-893f-3d9ed5628ea2",
+									true,
+								},
+								
+								{
+									"2880fcab-a10b-02cd-9d71-97bd6eddeae0",
+									true,
+								},
+								
+								{
+									"2a859438-ea0d-698a-9094-08432ad88daa",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "9c2839ca-707f-7e9c-8daa-b3f1b1bc3470",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "ee136ae4-75ba-824b-893f-3d9ed5628ea2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "2880fcab-a10b-02cd-9d71-97bd6eddeae0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "2a859438-ea0d-698a-9094-08432ad88daa",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 723.6,
+				name = "[Tank Mit] PLD with Warrior P5 Delta Provoke (first hit)",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = -6,
+				timerStartOffset = -7.6,
+				uuid = "d8900408-57c8-b784-a43b-8c8021f1dd81",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"7be85e57-0e34-c777-b321-9762ef77b989",
+									true,
+								},
+								
+								{
+									"6acbf13a-470a-58c2-bb21-6b5aacd2ba11",
+									true,
+								},
+								
+								{
+									"eb1e7cbc-556e-b9ae-a8ee-fcf6a9ed5e91",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "b2e67897-a5e3-6c84-afe7-42d47208f57b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "7be85e57-0e34-c777-b321-9762ef77b989",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "6acbf13a-470a-58c2-bb21-6b5aacd2ba11",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "eb1e7cbc-556e-b9ae-a8ee-fcf6a9ed5e91",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 723.6,
+				name = "[Tank Mit] PLD with Gunbreaker P5 Delta Provoke (first hit)",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = -6,
+				timerStartOffset = -7.6,
+				uuid = "e4741530-9c59-0fcc-9033-b140b1ac7f1e",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"2834c74a-cd42-3393-94ba-52fe178a27f7",
+									true,
+								},
+								
+								{
+									"4cf22f57-f343-e7a5-a92f-c959fa1fada7",
+									true,
+								},
+								
+								{
+									"7101707c-f9f6-7bf0-9e10-b2bee9f8a499",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "0ec055c0-bff9-31b5-af40-648676b8ae2e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "2834c74a-cd42-3393-94ba-52fe178a27f7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "4cf22f57-f343-e7a5-a92f-c959fa1fada7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "7101707c-f9f6-7bf0-9e10-b2bee9f8a499",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 723.6,
+				name = "[Tank Mit] PLD with Dark Knight P5 Delta Provoke (first hit)",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = -6,
+				timerStartOffset = -7.6,
+				uuid = "37315672-9fc4-42ca-a215-e540989323c6",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"a172fe0e-4754-97b4-891d-fdbd744fd922",
+									true,
+								},
+								
+								{
+									"85d99e97-6724-e5df-a989-e461cfc4e398",
+									true,
+								},
+								
+								{
+									"972602d8-33f2-1e99-8b65-62b63fae78ac",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "5d8763c1-4ef9-b1cc-a9a2-9b0ec5636245",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Dark Knight reactions run only for a Dark Knight with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 32 and t ~= nil and t.on == true",
+							name = "Dark Knight + Tank mitigation on",
+							uuid = "a172fe0e-4754-97b4-891d-fdbd744fd922",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "PALADIN",
+							name = "Co-tank is Paladin",
+							partyTargetType = "Other Tank",
+							uuid = "85d99e97-6724-e5df-a989-e461cfc4e398",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "972602d8-33f2-1e99-8b65-62b63fae78ac",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 723.6,
+				name = "[Tank Mit] DRK with Paladin P5 Delta Provoke (second hit)",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = -2.8,
+				timerStartOffset = -4.6,
+				uuid = "a7393617-b04b-9a32-b4f2-5163148db422",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"5dfdbb0d-af44-2877-ac65-33f0eefd1594",
+									true,
+								},
+								
+								{
+									"d9d2f86c-9ddc-3ac3-830d-e465db89b29b",
+									true,
+								},
+								
+								{
+									"244b9dbd-789d-758c-bcdb-6a1a81dff21e",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "e1a8c3ff-7430-361e-ae99-0ffd78267aa8",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"5dfdbb0d-af44-2877-ac65-33f0eefd1594",
+									true,
+								},
+								
+								{
+									"338fa6de-f4a7-8813-ba39-b64e167cab9c",
+									true,
+								},
+								
+								{
+									"fe3a6cbd-3605-4efe-a608-61505582146b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "e8294f38-69d6-b1d0-ba43-79a6c2983b52",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"5dfdbb0d-af44-2877-ac65-33f0eefd1594",
+									true,
+								},
+								
+								{
+									"d6298a9e-5d5d-5f61-8abf-cffb80051b5b",
+									true,
+								},
+								
+								{
+									"eb0eabec-a49f-7879-9ff8-667a5f38f48b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "4a1e3d58-6b4b-2723-a801-0d7e22b233b0",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"5dfdbb0d-af44-2877-ac65-33f0eefd1594",
+									true,
+								},
+								
+								{
+									"baf4587e-3fae-4116-bcb7-fcc8d85730f3",
+									true,
+								},
+								
+								{
+									"96db3e1f-8aed-14b4-97d1-c5b57a12fe8c",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "695f50ae-ec11-981c-bde9-99642e969dac",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "5dfdbb0d-af44-2877-ac65-33f0eefd1594",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "d9d2f86c-9ddc-3ac3-830d-e465db89b29b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "338fa6de-f4a7-8813-ba39-b64e167cab9c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "d6298a9e-5d5d-5f61-8abf-cffb80051b5b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "baf4587e-3fae-4116-bcb7-fcc8d85730f3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return (TensorReactions_CurrentTimer or 0) >= 715.0",
+							name = "Not before 715.0",
+							uuid = "244b9dbd-789d-758c-bcdb-6a1a81dff21e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return (TensorReactions_CurrentTimer or 0) >= 717.0",
+							name = "Not before 717.0",
+							uuid = "fe3a6cbd-3605-4efe-a608-61505582146b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return (TensorReactions_CurrentTimer or 0) >= 719.5",
+							name = "Not before 719.5",
+							uuid = "eb0eabec-a49f-7879-9ff8-667a5f38f48b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return (TensorReactions_CurrentTimer or 0) >= 721.0",
+							name = "Not before 721.0",
+							uuid = "96db3e1f-8aed-14b4-97d1-c5b57a12fe8c",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 723.6,
+				name = "[Tank Mit] PLD P5 Delta - Kitchen Sink",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = 0.6,
+				timerStartOffset = -8.6,
+				uuid = "e12ec218-3f19-9a4d-b00a-866284d6d171",
 				version = 2,
 			},
 		},
@@ -18610,7 +24186,8 @@ local tbl =
 				name = "[Tank Mit] [Mit] WAR T1 P5 Delta cast - Reprisal",
 				timeRange = true,
 				timelineIndex = 130,
-				timerStartOffset = -3,
+				timerEndOffset = -0.4,
+				timerStartOffset = -5,
 				uuid = "c07d44cd-c069-a37e-aef6-e1c39dfb26eb",
 				version = 2,
 			},
@@ -18938,6 +24515,262 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"b6be4d97-183b-5ccf-b200-11bb3b71330a",
+									true,
+								},
+								
+								{
+									"0e807155-8d56-d71d-8784-96cc20eff4b2",
+									true,
+								},
+								
+								{
+									"9221aa2d-cf51-a773-9b91-ad74149176a5",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "7d84689c-b97d-1a1f-bee2-e7efaffda0ac",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "b6be4d97-183b-5ccf-b200-11bb3b71330a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "0e807155-8d56-d71d-8784-96cc20eff4b2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "9221aa2d-cf51-a773-9b91-ad74149176a5",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 740,
+				name = "[Tank Mit] PLD T1 P5 Delta cast - Reprisal",
+				timeRange = true,
+				timelineIndex = 130,
+				timerStartOffset = -3,
+				uuid = "86242247-077c-f0a5-8ad7-f4c91e97018f",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"96239ec9-6df4-158d-9284-e807b81dc9a2",
+									true,
+								},
+								
+								{
+									"3f890649-54ed-4c61-adcf-74d1583a8441",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_PassageOfArms",
+							name = "Passage of Arms",
+							uuid = "9b780fab-30bc-1ef1-921d-0b37328cafd9",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "96239ec9-6df4-158d-9284-e807b81dc9a2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7385,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Passage of Arms ready",
+							uuid = "3f890649-54ed-4c61-adcf-74d1583a8441",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 740,
+				name = "[Tank Mit] PLD P5 Delta cast - Passage of Arms",
+				timeRange = true,
+				timelineIndex = 130,
+				timerEndOffset = -0.5,
+				timerStartOffset = -3,
+				uuid = "29a99e87-b5f5-c8e7-8b4d-a87350ebbe33",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"378a2b46-744b-6c9e-a02f-cef81e9b5c4e",
+									true,
+								},
+								
+								{
+									"f148ef01-99e0-8c08-88bb-0318622cc117",
+									true,
+								},
+								
+								{
+									"00ca7e6a-c07b-e48e-b34e-bc8d345fbb18",
+									true,
+								},
+								
+								{
+									"bbf4b227-78bd-27f9-ba4c-50289a257386",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Onslaught",
+							name = "Onslaught",
+							uuid = "7588b71a-5cc8-fdd3-8be5-ac5ea2946bb4",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "378a2b46-744b-6c9e-a02f-cef81e9b5c4e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "f148ef01-99e0-8c08-88bb-0318622cc117",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] my target is an enemy I'm already next to (hitbox + 3 y), so Onslaught can't drag me anywhere\nlocal id = Player and Player.targetid\nlocal t = id and id ~= 0 and TensorCore.mGetEntity(id)\nif not t or not t.pos or not Player.pos or t.attackable == false then return false end\nlocal dx, dz = t.pos.x - Player.pos.x, t.pos.z - Player.pos.z\nreturn math.sqrt(dx * dx + dz * dz) <= (t.hitradius or 5) + 3",
+							name = "Target in melee range",
+							uuid = "00ca7e6a-c07b-e48e-b34e-bc8d345fbb18",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local a = ActionList:Get(1, 7386)\nreturn a ~= nil and a:IsReady(Player.targetid) == true",
+							name = "Onslaught ready",
+							uuid = "bbf4b227-78bd-27f9-ba4c-50289a257386",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 740,
+				name = "[WAR Opt] Onslaught before Delta",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 130,
+				timerEndOffset = 2.1,
+				timerStartOffset = 0.4,
+				uuid = "7def91b6-9a4c-ab2b-b99f-be9ad330d53b",
+				version = 2,
+			},
+		},
 	},
 	[136] = 
 	{
@@ -19085,6 +24918,94 @@ local tbl =
 				timerEndOffset = 3,
 				timerStartOffset = -12,
 				uuid = "37a13858-db42-3005-ab60-bcc7980e8c6a",
+				version = 2,
+			},
+		},
+	},
+	[155] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"d1756034-319b-341a-8fc7-91ad15fc3d08",
+									true,
+								},
+								
+								{
+									"24769cca-11e8-a9ca-8ec2-19b2fc676cd4",
+									true,
+								},
+								
+								{
+									"a08a4fb8-3a2e-f406-86eb-9e1a8a476ead",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Potion",
+							name = "Potion",
+							uuid = "c20a85f1-61f4-a87b-a21d-a3cd938eab8e",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "d1756034-319b-341a-8fc7-91ad15fc3d08",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "24769cca-11e8-a9ca-8ec2-19b2fc676cd4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no potion of mine in the last 60 s\nreturn not (data.topWarPot ~= nil and Now() - data.topWarPot < 60000)",
+							name = "No potion in 60 s",
+							uuid = "a08a4fb8-3a2e-f406-86eb-9e1a8a476ead",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 789,
+				name = "[WAR Opt] Potion P5",
+				throttleTime = 1500,
+				timeRange = true,
+				timelineIndex = 155,
+				timerEndOffset = 6,
+				timerStartOffset = 2,
+				uuid = "4c345d2f-fbaf-2695-9f3b-aac42f871089",
 				version = 2,
 			},
 		},
@@ -19522,7 +25443,7 @@ local tbl =
 				name = "[Tank Mit] P5 Sigma Solar Ray - WAR PLD",
 				timeRange = true,
 				timelineIndex = 157,
-				timerEndOffset = 8,
+				timerEndOffset = -0.9,
 				timerStartOffset = -3.7,
 				uuid = "294fbfff-9b76-ba09-b4dc-369fc676d68f",
 				version = 2,
@@ -19592,8 +25513,8 @@ local tbl =
 				name = "[Tank Mit] DRK P5 Sigma - Living Dead",
 				timeRange = true,
 				timelineIndex = 157,
-				timerEndOffset = 0.2,
-				timerStartOffset = -1.8,
+				timerEndOffset = -0.9,
+				timerStartOffset = -6.7,
 				uuid = "c1aa8fd4-c96a-2f57-85df-2a9f5f08ef51",
 				version = 2,
 			},
@@ -20068,8 +25989,8 @@ local tbl =
 				name = "[Tank Mit] GNB with Paladin P5 Sigma - Superbolide",
 				timeRange = true,
 				timelineIndex = 157,
-				timerEndOffset = 0.2,
-				timerStartOffset = -1.8,
+				timerEndOffset = -0.9,
+				timerStartOffset = -6.2,
 				uuid = "c2fb2686-6bc5-449f-a2f9-90ea9c395af1",
 				version = 2,
 			},
@@ -20238,6 +26159,90 @@ local tbl =
 				timerEndOffset = -8,
 				timerStartOffset = -11,
 				uuid = "aa286d6a-a830-af09-b289-5cc83601b91c",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"bb67757f-f59b-aa90-88d1-d4535357b5e8",
+									true,
+								},
+								
+								{
+									"0fd5f699-9849-4f3f-9a45-6b4529749254",
+									true,
+								},
+								
+								{
+									"3c4540ba-b5f7-978a-a5b7-2ca8f76fe917",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "adfe2150-772f-bf5b-8ae5-19d6c571b2d0",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Dark Knight reactions run only for a Dark Knight with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 32 and t ~= nil and t.on == true",
+							name = "Dark Knight + Tank mitigation on",
+							uuid = "bb67757f-f59b-aa90-88d1-d4535357b5e8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "PALADIN",
+							name = "Co-tank is Paladin",
+							partyTargetType = "Other Tank",
+							uuid = "0fd5f699-9849-4f3f-9a45-6b4529749254",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "3c4540ba-b5f7-978a-a5b7-2ca8f76fe917",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 805.2,
+				name = "[Tank Mit] DRK with Paladin P5 Sigma Provoke (Living Dead)",
+				timeRange = true,
+				timelineIndex = 157,
+				timerEndOffset = -8,
+				timerStartOffset = -11,
+				uuid = "398230f7-0816-0174-b7ba-0c47b839eb5b",
 				version = 2,
 			},
 		},
@@ -21533,6 +27538,321 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1059f741-5c49-61ca-86a8-d9db3cdcc80b",
+									true,
+								},
+								
+								{
+									"8cfadad7-32b5-6e5c-8b3a-816374ef8699",
+									true,
+								},
+								
+								{
+									"e1c0b67a-064e-d188-a063-92c94ec45014",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "7918ffbd-5f86-abe0-a9f0-cc37f3c2e3b4",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1059f741-5c49-61ca-86a8-d9db3cdcc80b",
+									true,
+								},
+								
+								{
+									"8cfadad7-32b5-6e5c-8b3a-816374ef8699",
+									true,
+								},
+								
+								{
+									"a10f7014-3777-226a-a43d-3138ce453f69",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "f89df3b1-879c-c948-9006-efd9dcbbda85",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "1059f741-5c49-61ca-86a8-d9db3cdcc80b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "8cfadad7-32b5-6e5c-8b3a-816374ef8699",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "e1c0b67a-064e-d188-a063-92c94ec45014",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "a10f7014-3777-226a-a43d-3138ce453f69",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 821.7,
+				name = "[Tank Mit] PLD T1 P5 Sigma cast - Reprisal + Divine Veil",
+				timeRange = true,
+				timelineIndex = 160,
+				timerStartOffset = -7.7,
+				uuid = "e3de5a2d-a46f-50a8-8022-eabfcf940a47",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"9fd7674b-5ed9-2562-b9d0-87a9833cd469",
+									true,
+								},
+								
+								{
+									"0215bb09-bbac-ff4e-b099-6d55a4d50ae5",
+									true,
+								},
+								
+								{
+									"427fe378-dc2e-2ac9-b02a-583660c344e6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "9fb66409-4f31-68fb-96f9-008c93bf9f74",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "9fd7674b-5ed9-2562-b9d0-87a9833cd469",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "0215bb09-bbac-ff4e-b099-6d55a4d50ae5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "427fe378-dc2e-2ac9-b02a-583660c344e6",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 821.7,
+				name = "[Tank Mit] PLD T2 P5 Sigma cast - Divine Veil",
+				timeRange = true,
+				timelineIndex = 160,
+				timerStartOffset = -7.7,
+				uuid = "c29e6832-52cd-58bc-b954-9036bc27a036",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f2d3e114-f7fe-1d93-ad58-5b1fd21d3f29",
+									true,
+								},
+								
+								{
+									"80502d12-df68-ace7-b759-9c6a64c46f5e",
+									true,
+								},
+								
+								{
+									"ee9a09e1-3afe-04bd-a89f-277b84bca0f8",
+									true,
+								},
+								
+								{
+									"db93994e-0bfd-89b6-b2ac-38a5ccce5c49",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Onslaught",
+							name = "Onslaught",
+							uuid = "0a3c4b50-7136-a94c-aa7d-b66c739f2979",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "f2d3e114-f7fe-1d93-ad58-5b1fd21d3f29",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "80502d12-df68-ace7-b759-9c6a64c46f5e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] my target is an enemy I'm already next to (hitbox + 3 y), so Onslaught can't drag me anywhere\nlocal id = Player and Player.targetid\nlocal t = id and id ~= 0 and TensorCore.mGetEntity(id)\nif not t or not t.pos or not Player.pos or t.attackable == false then return false end\nlocal dx, dz = t.pos.x - Player.pos.x, t.pos.z - Player.pos.z\nreturn math.sqrt(dx * dx + dz * dz) <= (t.hitradius or 5) + 3",
+							name = "Target in melee range",
+							uuid = "ee9a09e1-3afe-04bd-a89f-277b84bca0f8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local a = ActionList:Get(1, 7386)\nreturn a ~= nil and a:IsReady(Player.targetid) == true",
+							name = "Onslaught ready",
+							uuid = "db93994e-0bfd-89b6-b2ac-38a5ccce5c49",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 821.7,
+				name = "[WAR Opt] Onslaught before Sigma",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 160,
+				timerEndOffset = 2.1,
+				timerStartOffset = 0.5,
+				uuid = "42cb9024-68e9-ed8f-8175-689526be838d",
+				version = 2,
+			},
+		},
 	},
 	[174] = 
 	{
@@ -21674,8 +27994,8 @@ local tbl =
 				name = "[Tank Mit] P5 Omega Solar Ray - WAR GNB",
 				timeRange = true,
 				timelineIndex = 185,
-				timerEndOffset = 8,
-				timerStartOffset = -2,
+				timerEndOffset = -0.9,
+				timerStartOffset = -3.3,
 				uuid = "1098c03b-2252-b53a-997a-28b4b849d151",
 				version = 2,
 			},
@@ -21762,8 +28082,8 @@ local tbl =
 				name = "[Tank Mit] P5 Omega Solar Ray - WAR DRK",
 				timeRange = true,
 				timelineIndex = 185,
-				timerEndOffset = 8,
-				timerStartOffset = -2,
+				timerEndOffset = -0.9,
+				timerStartOffset = -3.3,
 				uuid = "e8951d33-5387-ba3b-a9cd-e3b999a8e49f",
 				version = 2,
 			},
@@ -22304,6 +28624,11 @@ local tbl =
 									"27d10f60-678f-f69a-9d93-0c8e9ff3b0c9",
 									true,
 								},
+								
+								{
+									"5e064d85-ff40-220a-b319-0c119a49e0c4",
+									true,
+								},
 							},
 							gVar = "ACR_RikuDRK3_Tankbar_Reprisal",
 							name = "Reprisal",
@@ -22499,6 +28824,17 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-29: as T1 the Omega-cast Reprisal (907.7) is kept; this buster Reprisal (10s) can't cover it anyway.\nlocal R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return true end\nreturn R.mySlot() ~= 'T1'",
+							name = "I am not T1",
+							uuid = "5e064d85-ff40-220a-b319-0c119a49e0c4",
+							version = 3,
+						},
+					},
 				},
 				mechanicTime = 894.3,
 				name = "[Tank Mit] DRK with Gunbreaker P5 Omega - Kitchen Sink + Reprisal",
@@ -22645,6 +28981,11 @@ local tbl =
 								
 								{
 									"5fd49ca1-1e41-cd36-bcff-01fac1e32288",
+									true,
+								},
+								
+								{
+									"3c79e77a-550e-b2b6-ab91-b83ac0a43d4d",
 									true,
 								},
 							},
@@ -22839,6 +29180,17 @@ local tbl =
 							conditionLua = "return (TensorReactions_CurrentTimer or 0) >= 887.0",
 							name = "Not before 887.0",
 							uuid = "5365ad2b-e4dc-4284-970c-6b129b9e8fbc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-29: as T1 the Omega-cast Reprisal (907.7) is kept; this buster Reprisal (10s) can't cover it anyway.\nlocal R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return true end\nreturn R.mySlot() ~= 'T1'",
+							name = "I am not T1",
+							uuid = "3c79e77a-550e-b2b6-ab91-b83ac0a43d4d",
 							version = 3,
 						},
 					},
@@ -23285,6 +29637,963 @@ local tbl =
 				timelineIndex = 185,
 				timerStartOffset = -2,
 				uuid = "46e23be7-001f-1993-b2d3-37eb8d378bc2",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"59ec7b6a-94a7-089b-8a58-c6171cf14f5f",
+									true,
+								},
+								
+								{
+									"6aef520a-f69b-5aba-8cb4-8c82bb1e2e91",
+									true,
+								},
+								
+								{
+									"1c37f9c2-eba0-8969-88d4-b2858becace3",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "f1bf32f8-4ece-1e56-9edf-5a2e8f74fed1",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "59ec7b6a-94a7-089b-8a58-c6171cf14f5f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "6aef520a-f69b-5aba-8cb4-8c82bb1e2e91",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "1c37f9c2-eba0-8969-88d4-b2858becace3",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD with Warrior P5 Omega Provoke (second hit)",
+				timeRange = true,
+				timelineIndex = 185,
+				timerEndOffset = -0.8,
+				timerStartOffset = -3.8,
+				uuid = "dbc5477e-90d4-4caa-a6e7-5c57f2872ad4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"0b849e94-fa29-2cbe-a75f-39879c2394d3",
+									true,
+								},
+								
+								{
+									"105fdd50-45e7-8e5a-b4da-ca077d33dc13",
+									true,
+								},
+								
+								{
+									"cf067e71-e139-169a-a8dd-77e46feda875",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "32bbffe0-1b21-1d9b-95cb-bf63c5c42274",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "0b849e94-fa29-2cbe-a75f-39879c2394d3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "105fdd50-45e7-8e5a-b4da-ca077d33dc13",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "cf067e71-e139-169a-a8dd-77e46feda875",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD with Gunbreaker P5 Omega Provoke (second hit)",
+				timeRange = true,
+				timelineIndex = 185,
+				timerEndOffset = -0.8,
+				timerStartOffset = -3.8,
+				uuid = "c99cc262-c19e-6c6f-b40e-118be12319e4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"756faac9-b341-1c50-be3a-d7c2a2f5f7b1",
+									true,
+								},
+								
+								{
+									"7df40520-5fb3-7d7f-97eb-85328c242b94",
+									true,
+								},
+								
+								{
+									"b6f5e73a-20ea-bf32-96c7-072101b4fddf",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "db1b27aa-5227-0160-bbc7-2449e0b594a2",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "756faac9-b341-1c50-be3a-d7c2a2f5f7b1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "7df40520-5fb3-7d7f-97eb-85328c242b94",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "b6f5e73a-20ea-bf32-96c7-072101b4fddf",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD with Dark Knight P5 Omega Provoke (second hit)",
+				timeRange = true,
+				timelineIndex = 185,
+				timerEndOffset = -0.8,
+				timerStartOffset = -3.8,
+				uuid = "e24f12b0-869f-b1cd-b0c7-cd10cf42570d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7537,
+							conditions = 
+							{
+								
+								{
+									"efb09d61-636b-b5c7-b584-ec544265ac34",
+									true,
+								},
+								
+								{
+									"e8c9e8ae-a020-76fa-8857-f3f6e36d4aa1",
+									true,
+								},
+								
+								{
+									"c16c38d7-6dbe-3cee-ab26-3c47a9b5b0be",
+									true,
+								},
+							},
+							name = "Shirk",
+							targetType = "Other Tank",
+							uuid = "e3e2d9d9-ef4f-a604-9ccd-0b7e173c3099",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "efb09d61-636b-b5c7-b584-ec544265ac34",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "e8c9e8ae-a020-76fa-8857-f3f6e36d4aa1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "c16c38d7-6dbe-3cee-ab26-3c47a9b5b0be",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD with Warrior P5 Omega Shirk (Warrior takes the Final first)",
+				timeRange = true,
+				timelineIndex = 185,
+				timerEndOffset = 5.7,
+				timerStartOffset = 3.7,
+				uuid = "a2a2f9d3-d867-6440-a6cc-bc840be2f9e6",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"33280ecd-02d4-006c-8f6d-516ccf1b53c2",
+									true,
+								},
+								
+								{
+									"95704a86-a54a-d643-a7cf-a234f84c1916",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "25835de2-d5fe-6e88-96a1-c8e356d4cf51",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"33280ecd-02d4-006c-8f6d-516ccf1b53c2",
+									true,
+								},
+								
+								{
+									"f7a9277d-9238-12e7-a2c5-a293a8f1775c",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "6e099510-8c62-8a86-a01d-e1bea73c0fb6",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "33280ecd-02d4-006c-8f6d-516ccf1b53c2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "95704a86-a54a-d643-a7cf-a234f84c1916",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "f7a9277d-9238-12e7-a2c5-a293a8f1775c",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD P5 Omega Rampart + Bulwark (prepop after Sigma) - Rampart + Bulwark",
+				timeRange = true,
+				timelineIndex = 185,
+				timerStartOffset = -9.3,
+				uuid = "703a43c7-59cf-fe4d-a24e-26fd6363c434",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ee9f3bee-4d38-13b0-bdb2-5b3390f02174",
+									true,
+								},
+								
+								{
+									"ac2e304d-130a-b7e7-8bbe-7a973e1f9538",
+									true,
+								},
+								
+								{
+									"e6b4436d-de95-2c7a-ad7f-2ed4e7b8f9ca",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "edfbfc3a-4ddb-3018-b192-d2d38f548e21",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ee9f3bee-4d38-13b0-bdb2-5b3390f02174",
+									true,
+								},
+								
+								{
+									"ac2e304d-130a-b7e7-8bbe-7a973e1f9538",
+									true,
+								},
+								
+								{
+									"1050710d-38a5-a0c0-a976-1a421355b448",
+									true,
+								},
+								
+								{
+									"3cb5b409-c097-46fb-818d-c1b3afd19c19",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "2a0c6ed2-42d0-a31f-8f5b-ae7b07e092d6",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"ee9f3bee-4d38-13b0-bdb2-5b3390f02174",
+									true,
+								},
+								
+								{
+									"ac2e304d-130a-b7e7-8bbe-7a973e1f9538",
+									true,
+								},
+								
+								{
+									"f814db0f-6ef9-91de-81c3-8dd1d8ddd37f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "5f06741c-8d61-8a08-96d0-82231e3b372e",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "ee9f3bee-4d38-13b0-bdb2-5b3390f02174",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "ac2e304d-130a-b7e7-8bbe-7a973e1f9538",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "e6b4436d-de95-2c7a-ad7f-2ed4e7b8f9ca",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "1050710d-38a5-a0c0-a976-1a421355b448",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "f814db0f-6ef9-91de-81c3-8dd1d8ddd37f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-29: as T1 the Omega-cast Reprisal (907.7) is kept; this buster Reprisal (10s) can't cover it anyway.\nlocal R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return true end\nreturn R.mySlot() ~= 'T1'",
+							name = "I am not T1",
+							uuid = "3cb5b409-c097-46fb-818d-c1b3afd19c19",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD with Warrior P5 Omega - Holy Sheltron + Reprisal + Intervention OT",
+				timeRange = true,
+				timelineIndex = 185,
+				timerStartOffset = -5,
+				uuid = "00d8f727-61b3-bbb1-9f32-daaa42c746e4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1c13d543-90fc-7f56-845c-f82e86c37fcd",
+									true,
+								},
+								
+								{
+									"db03be17-34ef-cc54-8ffb-dd7f0d60934d",
+									true,
+								},
+								
+								{
+									"3c5cc168-5fde-6ff1-ae78-dfc0d5cd61ed",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "0422778d-b23e-bc09-b426-d0834c6bbc06",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1c13d543-90fc-7f56-845c-f82e86c37fcd",
+									true,
+								},
+								
+								{
+									"db03be17-34ef-cc54-8ffb-dd7f0d60934d",
+									true,
+								},
+								
+								{
+									"22719e3e-a042-524c-863e-dcc6a0f864c1",
+									true,
+								},
+								
+								{
+									"aea0ab28-dcfd-360c-a3bc-abfc4a72bfa7",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "567e7465-9b74-57ca-bcc2-9b013d4d883f",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1c13d543-90fc-7f56-845c-f82e86c37fcd",
+									true,
+								},
+								
+								{
+									"db03be17-34ef-cc54-8ffb-dd7f0d60934d",
+									true,
+								},
+								
+								{
+									"305779b8-4cfd-59e7-93f8-2a65a2b7f026",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "b344f18f-b35e-d384-b70f-dfb51fdb0bef",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "1c13d543-90fc-7f56-845c-f82e86c37fcd",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "db03be17-34ef-cc54-8ffb-dd7f0d60934d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "3c5cc168-5fde-6ff1-ae78-dfc0d5cd61ed",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "22719e3e-a042-524c-863e-dcc6a0f864c1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "305779b8-4cfd-59e7-93f8-2a65a2b7f026",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-29: as T1 the Omega-cast Reprisal (907.7) is kept; this buster Reprisal (10s) can't cover it anyway.\nlocal R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return true end\nreturn R.mySlot() ~= 'T1'",
+							name = "I am not T1",
+							uuid = "aea0ab28-dcfd-360c-a3bc-abfc4a72bfa7",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD with Gunbreaker P5 Omega - Sentinel + Reprisal + Intervention OT",
+				timeRange = true,
+				timelineIndex = 185,
+				timerStartOffset = -5,
+				uuid = "a32c3863-abf4-e833-b575-f3136a3aecdc",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"cfa038ff-d89a-8dc5-a00f-4dda101ac064",
+									true,
+								},
+								
+								{
+									"2702a000-2696-43d1-9298-9fa812f94b9b",
+									true,
+								},
+								
+								{
+									"3cfc93fc-9815-2c2c-a730-adaaa329b527",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "c1d711b1-9b4b-5076-884c-11436c01f900",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"cfa038ff-d89a-8dc5-a00f-4dda101ac064",
+									true,
+								},
+								
+								{
+									"2702a000-2696-43d1-9298-9fa812f94b9b",
+									true,
+								},
+								
+								{
+									"f2c7e047-9ccf-89d3-af55-3251155f5995",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "2f2949a6-4a83-f83c-a956-9804cdee3aad",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "cfa038ff-d89a-8dc5-a00f-4dda101ac064",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "2702a000-2696-43d1-9298-9fa812f94b9b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "3cfc93fc-9815-2c2c-a730-adaaa329b527",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "f2c7e047-9ccf-89d3-af55-3251155f5995",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 894.3,
+				name = "[Tank Mit] PLD with Dark Knight P5 Omega - Holy Sheltron + Intervention OT",
+				timeRange = true,
+				timelineIndex = 185,
+				timerStartOffset = -5,
+				uuid = "1a6654e4-8c4b-4d3d-a771-84a3efc5b5de",
 				version = 2,
 			},
 		},
@@ -24717,6 +32026,220 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"c945e957-23f8-e369-97d3-fd55ea69affa",
+									true,
+								},
+								
+								{
+									"d40373da-05a6-3302-a011-93ae150c2295",
+									true,
+								},
+								
+								{
+									"89f8db5c-eaed-5d20-9854-0ee081d8f12a",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "6fba5f9b-6447-bef7-9f32-616af5aefe21",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"c945e957-23f8-e369-97d3-fd55ea69affa",
+									true,
+								},
+								
+								{
+									"d40373da-05a6-3302-a011-93ae150c2295",
+									true,
+								},
+								
+								{
+									"80aab02d-298b-1c5b-9e14-a6f7d719c1cc",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "8d43aa90-8830-2438-bdea-716abc263c0c",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "c945e957-23f8-e369-97d3-fd55ea69affa",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "d40373da-05a6-3302-a011-93ae150c2295",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "89f8db5c-eaed-5d20-9854-0ee081d8f12a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "80aab02d-298b-1c5b-9e14-a6f7d719c1cc",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 910.7,
+				name = "[Tank Mit] PLD T1 P5 Omega cast - Reprisal + Divine Veil",
+				timeRange = true,
+				timelineIndex = 188,
+				timerStartOffset = -3,
+				uuid = "a611166d-bc84-0be6-a1d4-9abbd86e47e5",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"980469c2-daeb-02a5-baef-1c52f33f7d4e",
+									true,
+								},
+								
+								{
+									"802b44f4-c581-e7d0-9125-3eb234497ed6",
+									true,
+								},
+								
+								{
+									"7eba6a80-d6b2-9826-a918-6c87bef33282",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "fa975771-fb06-c851-86d5-468f92f409d8",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "980469c2-daeb-02a5-baef-1c52f33f7d4e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "802b44f4-c581-e7d0-9125-3eb234497ed6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "7eba6a80-d6b2-9826-a918-6c87bef33282",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 910.7,
+				name = "[Tank Mit] PLD T2 P5 Omega cast - Divine Veil",
+				timeRange = true,
+				timelineIndex = 188,
+				timerStartOffset = -3,
+				uuid = "fa2c0270-ed6d-5089-a33e-eb5d14c41267",
+				version = 2,
+			},
+		},
 	},
 	[189] = 
 	{
@@ -24857,6 +32380,107 @@ local tbl =
 				version = 2,
 			},
 			inheritedIndex = 2,
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"553cb998-3850-72e4-a858-3d8a7274973d",
+									true,
+								},
+								
+								{
+									"5acf7c5c-b2a4-7a7e-9f12-8168eb14a255",
+									true,
+								},
+								
+								{
+									"f6202601-ff03-da93-9bd5-6d28be7d6d48",
+									true,
+								},
+								
+								{
+									"fd063c30-6ed5-a6f7-98fb-2af9f735b1c9",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Onslaught",
+							name = "Onslaught",
+							uuid = "cfcb79cd-6aff-88f1-90aa-9c687f4f14e8",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "553cb998-3850-72e4-a858-3d8a7274973d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "5acf7c5c-b2a4-7a7e-9f12-8168eb14a255",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] my target is an enemy I'm already next to (hitbox + 3 y), so Onslaught can't drag me anywhere\nlocal id = Player and Player.targetid\nlocal t = id and id ~= 0 and TensorCore.mGetEntity(id)\nif not t or not t.pos or not Player.pos or t.attackable == false then return false end\nlocal dx, dz = t.pos.x - Player.pos.x, t.pos.z - Player.pos.z\nreturn math.sqrt(dx * dx + dz * dz) <= (t.hitradius or 5) + 3",
+							name = "Target in melee range",
+							uuid = "f6202601-ff03-da93-9bd5-6d28be7d6d48",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local a = ActionList:Get(1, 7386)\nreturn a ~= nil and a:IsReady(Player.targetid) == true",
+							name = "Onslaught ready",
+							uuid = "fd063c30-6ed5-a6f7-98fb-2af9f735b1c9",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 927.8,
+				name = "[WAR Opt] Onslaught before Omega",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 189,
+				timerEndOffset = 7.1,
+				timerStartOffset = 1.1,
+				uuid = "81f558c9-5603-2720-a4f9-38dc743dfce9",
+				version = 2,
+			},
 		},
 	},
 	[207] = 
@@ -27217,6 +34841,1151 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"413837f3-15b8-a7aa-a124-dd815cb34eaf",
+									true,
+								},
+								
+								{
+									"6a600c4d-ff34-ec09-9baa-6d69db094a06",
+									true,
+								},
+								
+								{
+									"7ff24b5d-6e3e-1562-b87b-3a742442c624",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "51504a2a-b0dc-610a-bf9c-ff34dd2d3c7d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "413837f3-15b8-a7aa-a124-dd815cb34eaf",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "6a600c4d-ff34-ec09-9baa-6d69db094a06",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "7ff24b5d-6e3e-1562-b87b-3a742442c624",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 976.8,
+				name = "[Tank Mit] PLD with Gunbreaker P5 Final Provoke (first hit)",
+				timeRange = true,
+				timelineIndex = 207,
+				timerEndOffset = -6.3,
+				timerStartOffset = -8.8,
+				uuid = "dc0d519b-76d9-2069-8b8d-50c16f6ad761",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"3070d48e-9b4f-7279-b90c-b8d2c8560841",
+									true,
+								},
+								
+								{
+									"97d92d6b-32d2-d1ed-9833-2b3673adf87b",
+									true,
+								},
+								
+								{
+									"dc3899e4-2390-7cdf-afbd-3cadac5de441",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "697da4b7-b2e2-ea7a-b5fc-2cba83ba69b1",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "3070d48e-9b4f-7279-b90c-b8d2c8560841",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "97d92d6b-32d2-d1ed-9833-2b3673adf87b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "dc3899e4-2390-7cdf-afbd-3cadac5de441",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 976.8,
+				name = "[Tank Mit] PLD with Dark Knight P5 Final Provoke (first hit)",
+				timeRange = true,
+				timelineIndex = 207,
+				timerEndOffset = -6.3,
+				timerStartOffset = -8.8,
+				uuid = "d3725459-971a-d143-9dfa-a4ce4c37d560",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7533,
+							conditions = 
+							{
+								
+								{
+									"829da0b0-b458-2147-99e0-b9c7daa67ed7",
+									true,
+								},
+								
+								{
+									"b67744f1-9fde-aba4-8298-068f8507a44a",
+									true,
+								},
+								
+								{
+									"15dbb651-baac-3b87-ae93-80268f68de3a",
+									true,
+								},
+							},
+							name = "Provoke",
+							targetType = "Current Target",
+							uuid = "5d4cee8e-f3cf-7ba9-987e-0e6623dad461",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-22): the Dark Knight reactions run only for a Dark Knight with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 32 and t ~= nil and t.on == true",
+							name = "Dark Knight + Tank mitigation on",
+							uuid = "829da0b0-b458-2147-99e0-b9c7daa67ed7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "PALADIN",
+							name = "Co-tank is Paladin",
+							partyTargetType = "Other Tank",
+							uuid = "b67744f1-9fde-aba4-8298-068f8507a44a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- 2026-11-26: direct casts only while the ACR is running.\nreturn ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "15dbb651-baac-3b87-ae93-80268f68de3a",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 976.8,
+				name = "[Tank Mit] DRK with Paladin P5 Final Provoke (second hit)",
+				timeRange = true,
+				timelineIndex = 207,
+				timerEndOffset = -2,
+				timerStartOffset = -3.8,
+				uuid = "61d00c7d-eeb4-8c33-acb3-d9bff038accb",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"430004ba-6911-a1d5-b99e-1d8b76a6bef5",
+									true,
+								},
+								
+								{
+									"461363c5-9a90-19e1-848b-3bf3e168ff82",
+									true,
+								},
+								
+								{
+									"a5bba223-310e-13a9-9a43-681a2eb3f579",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "c17c288a-884b-a426-9588-6567af9c2c5d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"430004ba-6911-a1d5-b99e-1d8b76a6bef5",
+									true,
+								},
+								
+								{
+									"461363c5-9a90-19e1-848b-3bf3e168ff82",
+									true,
+								},
+								
+								{
+									"df02bda9-414a-06ff-aa95-5872107971dc",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "767bf6b0-0b35-a4a7-88ec-d21084b4f90c",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"430004ba-6911-a1d5-b99e-1d8b76a6bef5",
+									true,
+								},
+								
+								{
+									"461363c5-9a90-19e1-848b-3bf3e168ff82",
+									true,
+								},
+								
+								{
+									"6f933165-0123-841d-96e3-00d8eca3a021",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "f5728d66-0886-2053-a904-937e29fd5dbc",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"430004ba-6911-a1d5-b99e-1d8b76a6bef5",
+									true,
+								},
+								
+								{
+									"461363c5-9a90-19e1-848b-3bf3e168ff82",
+									true,
+								},
+								
+								{
+									"63ee3817-5c5c-3bee-bcd0-827020865f28",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "bf855982-6b87-43cf-9248-3b4d7ee9b6bb",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"430004ba-6911-a1d5-b99e-1d8b76a6bef5",
+									true,
+								},
+								
+								{
+									"461363c5-9a90-19e1-848b-3bf3e168ff82",
+									true,
+								},
+								
+								{
+									"39dddaff-0b3a-1948-b4f6-db0584375ba2",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "189b6287-56ec-843c-aca2-c139f48c591a",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"430004ba-6911-a1d5-b99e-1d8b76a6bef5",
+									true,
+								},
+								
+								{
+									"461363c5-9a90-19e1-848b-3bf3e168ff82",
+									true,
+								},
+								
+								{
+									"2bb9efc4-d985-d4d6-928f-7eb9ae95ccf6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "f6943f75-2466-55a8-80ff-0554db8ec3f4",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "430004ba-6911-a1d5-b99e-1d8b76a6bef5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "461363c5-9a90-19e1-848b-3bf3e168ff82",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "a5bba223-310e-13a9-9a43-681a2eb3f579",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "df02bda9-414a-06ff-aa95-5872107971dc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "6f933165-0123-841d-96e3-00d8eca3a021",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "63ee3817-5c5c-3bee-bcd0-827020865f28",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "39dddaff-0b3a-1948-b4f6-db0584375ba2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "2bb9efc4-d985-d4d6-928f-7eb9ae95ccf6",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 976.8,
+				name = "[Tank Mit] PLD with Warrior P5 Final - Rampart + Sentinel + Bulwark + Holy Sheltron + Reprisal + Intervention OT",
+				timeRange = true,
+				timelineIndex = 207,
+				timerStartOffset = -5,
+				uuid = "3b3916b5-0ac7-7100-8a7c-c40df4c52517",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3ccbbbbc-9fd1-56d7-a262-209fcbd7d475",
+									true,
+								},
+								
+								{
+									"9fbbd295-cb64-be1e-90e8-b5fccb44d925",
+									true,
+								},
+								
+								{
+									"48645bae-be46-f4a8-ab71-cca328ef58c5",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "485a2fab-22d4-4c07-a730-e82ca3a4e180",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3ccbbbbc-9fd1-56d7-a262-209fcbd7d475",
+									true,
+								},
+								
+								{
+									"9fbbd295-cb64-be1e-90e8-b5fccb44d925",
+									true,
+								},
+								
+								{
+									"36aa4688-98cd-c278-b957-d5b2c3eaf945",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "5479c9cc-e9dc-a057-bc4a-25d748abee45",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3ccbbbbc-9fd1-56d7-a262-209fcbd7d475",
+									true,
+								},
+								
+								{
+									"9fbbd295-cb64-be1e-90e8-b5fccb44d925",
+									true,
+								},
+								
+								{
+									"dcdc1c4d-eacc-876e-a89f-6a8fde80643f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "d930766f-3279-9452-bbc3-01e8a96f6e78",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3ccbbbbc-9fd1-56d7-a262-209fcbd7d475",
+									true,
+								},
+								
+								{
+									"9fbbd295-cb64-be1e-90e8-b5fccb44d925",
+									true,
+								},
+								
+								{
+									"d6581fbb-b71d-054a-b391-f2cfd3960c0d",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "cfb0d090-66aa-6a72-b361-98de0dff8580",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3ccbbbbc-9fd1-56d7-a262-209fcbd7d475",
+									true,
+								},
+								
+								{
+									"9fbbd295-cb64-be1e-90e8-b5fccb44d925",
+									true,
+								},
+								
+								{
+									"4767bb95-3a5d-ba4f-b41c-cd70418390d4",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "1ed44ee6-915b-f2b8-9e10-d42f72dc5e43",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "3ccbbbbc-9fd1-56d7-a262-209fcbd7d475",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "9fbbd295-cb64-be1e-90e8-b5fccb44d925",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "48645bae-be46-f4a8-ab71-cca328ef58c5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "36aa4688-98cd-c278-b957-d5b2c3eaf945",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "dcdc1c4d-eacc-876e-a89f-6a8fde80643f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "d6581fbb-b71d-054a-b391-f2cfd3960c0d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "4767bb95-3a5d-ba4f-b41c-cd70418390d4",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 976.8,
+				name = "[Tank Mit] PLD with Gunbreaker P5 Final - Rampart + Bulwark + Holy Sheltron + Reprisal + Intervention OT",
+				timeRange = true,
+				timelineIndex = 207,
+				timerStartOffset = -5,
+				uuid = "e5fb74c5-e42a-dec0-a5a8-c5ceb257c055",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6b2adfab-f81a-6c2c-b9d3-aaa4596c5a02",
+									true,
+								},
+								
+								{
+									"9c398a0c-5c5d-1664-8bcc-59a5071d6e2f",
+									true,
+								},
+								
+								{
+									"c142f1fe-ffe0-cffd-9f3b-4ccd878c6052",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "3f8b987d-71cd-c975-9966-876373f4249f",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6b2adfab-f81a-6c2c-b9d3-aaa4596c5a02",
+									true,
+								},
+								
+								{
+									"9c398a0c-5c5d-1664-8bcc-59a5071d6e2f",
+									true,
+								},
+								
+								{
+									"28aa371f-614a-e5a4-989d-8ea4fce636b6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "d9539129-ccf3-a756-a2d1-296df8b66b48",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6b2adfab-f81a-6c2c-b9d3-aaa4596c5a02",
+									true,
+								},
+								
+								{
+									"9c398a0c-5c5d-1664-8bcc-59a5071d6e2f",
+									true,
+								},
+								
+								{
+									"9bec974f-fcba-1673-b005-cf1766a2149b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "fe3a4ed8-34a2-39df-82fa-52914402c10d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6b2adfab-f81a-6c2c-b9d3-aaa4596c5a02",
+									true,
+								},
+								
+								{
+									"9c398a0c-5c5d-1664-8bcc-59a5071d6e2f",
+									true,
+								},
+								
+								{
+									"95a22b27-3a5f-05b6-8393-adff523e7849",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "fb9b0d7e-6cf1-81c5-aa5e-bf5a563a20d9",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "6b2adfab-f81a-6c2c-b9d3-aaa4596c5a02",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "9c398a0c-5c5d-1664-8bcc-59a5071d6e2f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "c142f1fe-ffe0-cffd-9f3b-4ccd878c6052",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "28aa371f-614a-e5a4-989d-8ea4fce636b6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "9bec974f-fcba-1673-b005-cf1766a2149b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "95a22b27-3a5f-05b6-8393-adff523e7849",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 976.8,
+				name = "[Tank Mit] PLD with Dark Knight P5 Final - Rampart + Sentinel + Bulwark + Intervention OT",
+				timeRange = true,
+				timelineIndex = 207,
+				timerStartOffset = -5,
+				uuid = "5427d339-710d-88d7-a66c-ec467a23945b",
+				version = 2,
+			},
+		},
+	},
+	[208] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"eca3ec61-ec08-6798-af18-7f0fa6141b44",
+									true,
+								},
+								
+								{
+									"3c9baaa6-74f3-183d-aace-6ccfa09ed8b4",
+									true,
+								},
+								
+								{
+									"35ef88a8-fe94-5abf-a473-5a720fd3da7e",
+									true,
+								},
+								
+								{
+									"acd19127-dc6b-e359-b225-219e687ea91b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Onslaught",
+							name = "Onslaught",
+							uuid = "30d6b16b-5bb3-c40a-b6b4-2ece1e10f336",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "eca3ec61-ec08-6798-af18-7f0fa6141b44",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "3c9baaa6-74f3-183d-aace-6ccfa09ed8b4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] my target is an enemy I'm already next to (hitbox + 3 y), so Onslaught can't drag me anywhere\nlocal id = Player and Player.targetid\nlocal t = id and id ~= 0 and TensorCore.mGetEntity(id)\nif not t or not t.pos or not Player.pos or t.attackable == false then return false end\nlocal dx, dz = t.pos.x - Player.pos.x, t.pos.z - Player.pos.z\nreturn math.sqrt(dx * dx + dz * dz) <= (t.hitradius or 5) + 3",
+							name = "Target in melee range",
+							uuid = "35ef88a8-fe94-5abf-a473-5a720fd3da7e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local a = ActionList:Get(1, 7386)\nreturn a ~= nil and a:IsReady(Player.targetid) == true",
+							name = "Onslaught ready",
+							uuid = "acd19127-dc6b-e359-b225-219e687ea91b",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 979.9,
+				name = "[WAR Opt] Onslaught before P5 end",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 208,
+				timerEndOffset = 17.6,
+				timerStartOffset = 11.6,
+				uuid = "bc887bee-9de9-58c4-b0c3-d3c44b497024",
+				version = 2,
+			},
+		},
 	},
 	[210] = 
 	{
@@ -27517,6 +36286,94 @@ local tbl =
 				timelineIndex = 210,
 				timerEndOffset = 1,
 				uuid = "9aad982b-eafd-47af-a6de-acea617bf331",
+				version = 2,
+			},
+		},
+	},
+	[213] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"0ed3a23d-9609-b2e3-8c49-08b7263a38ce",
+									true,
+								},
+								
+								{
+									"df297497-5472-0f43-99d1-e9844c2718fe",
+									true,
+								},
+								
+								{
+									"1151a822-f57e-af92-b033-aec39bc8c900",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_Potion",
+							name = "Potion",
+							uuid = "fdf05d28-af48-3894-87a6-2400ee264164",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [WAR Opt] (2026-11-29): Warrior only\nreturn Player ~= nil and Player.job == 21",
+							name = "Warrior",
+							uuid = "0ed3a23d-9609-b2e3-8c49-08b7263a38ce",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "df297497-5472-0f43-99d1-e9844c2718fe",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no potion of mine in the last 60 s\nreturn not (data.topWarPot ~= nil and Now() - data.topWarPot < 60000)",
+							name = "No potion in 60 s",
+							uuid = "1151a822-f57e-af92-b033-aec39bc8c900",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 1154.7,
+				name = "[WAR Opt] Potion P6",
+				throttleTime = 1500,
+				timeRange = true,
+				timelineIndex = 213,
+				timerEndOffset = 23.3,
+				timerStartOffset = 10.3,
+				uuid = "4843dcee-e953-4b4e-a36b-99845750589c",
 				version = 2,
 			},
 		},
@@ -28036,6 +36893,387 @@ local tbl =
 				timerEndOffset = 0.2,
 				timerStartOffset = -4.8,
 				uuid = "a03a2cab-c841-800e-8d72-ffc90ef53a50",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"df779f63-8e9b-2930-b096-f22e09a18efd",
+									true,
+								},
+								
+								{
+									"7c19786f-0439-658f-a8fc-79fd39d7c08b",
+									true,
+								},
+								
+								{
+									"95ebc6a6-b051-1479-97e7-7e644c76f0a0",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "06efdeac-0358-a56f-8f9c-dd3d38d3adaa",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "df779f63-8e9b-2930-b096-f22e09a18efd",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "7c19786f-0439-658f-a8fc-79fd39d7c08b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "95ebc6a6-b051-1479-97e7-7e644c76f0a0",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1167.8,
+				name = "[Tank Mit] PLD T1 P6 Cosmo Memory - Divine Veil",
+				timeRange = true,
+				timelineIndex = 214,
+				timerEndOffset = 0.2,
+				timerStartOffset = -4.8,
+				uuid = "87c6b6c1-1f08-a56f-9cd6-6001c607f7af",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"9b4f4127-958c-e468-8720-4f590b493906",
+									true,
+								},
+								
+								{
+									"114da8c5-9adc-0a2b-97a6-00fb6ea6ec63",
+									true,
+								},
+								
+								{
+									"91967673-6e24-74ef-84e8-fa2338e25517",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "0577faee-9cfd-ab54-a5ce-38c35d659c39",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "9b4f4127-958c-e468-8720-4f590b493906",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "114da8c5-9adc-0a2b-97a6-00fb6ea6ec63",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "91967673-6e24-74ef-84e8-fa2338e25517",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1167.8,
+				name = "[Tank Mit] PLD T2 P6 Cosmo Memory - Reprisal",
+				timeRange = true,
+				timelineIndex = 214,
+				timerEndOffset = 0.2,
+				timerStartOffset = -4.8,
+				uuid = "9229d870-f575-ef7b-8bb3-f964b048f880",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"77dfb4ce-8476-8553-b0ce-c3b60d2cc36c",
+									true,
+								},
+								
+								{
+									"81508344-40dd-cfd4-8b5d-ca4d0ee153d1",
+									true,
+								},
+								
+								{
+									"67ad289c-2e8b-273c-9179-a52a839ea7e8",
+									true,
+								},
+								
+								{
+									"03999243-1d67-7899-b329-e3d820223f2e",
+									true,
+								},
+								
+								{
+									"05299ac8-f641-5b75-ac56-1f78668b2a48",
+									true,
+								},
+								
+								{
+									"b688f3e8-0698-ed1d-8d06-1a328e9a6055",
+									true,
+								},
+								
+								{
+									"57b24169-7432-3564-9ee4-a3ee88a643de",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_LimitBreak",
+							name = "Land Waker",
+							uuid = "f895a546-1685-ea41-88c0-c76bf431a749",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [LB3] safety net (2026-11-29): the hotbar LB hasn't gone out, cast my job's LB3 directly\nlocal id = ({ [19] = 199, [21] = 4240, [32] = 4241, [37] = 17105 })[Player.job]\nlocal a = id and ActionList:Get(1, id)\nif a and a:IsReady(Player.id) then\n    a:Cast(Player.id)\n    d(\"[LB3] direct cast \" .. id .. \" at \" .. string.format(\"%.2f\", TensorReactions_CurrentTimer or 0))\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"77dfb4ce-8476-8553-b0ce-c3b60d2cc36c",
+									true,
+								},
+								
+								{
+									"81508344-40dd-cfd4-8b5d-ca4d0ee153d1",
+									true,
+								},
+								
+								{
+									"67ad289c-2e8b-273c-9179-a52a839ea7e8",
+									true,
+								},
+								
+								{
+									"03999243-1d67-7899-b329-e3d820223f2e",
+									true,
+								},
+								
+								{
+									"05299ac8-f641-5b75-ac56-1f78668b2a48",
+									true,
+								},
+								
+								{
+									"b688f3e8-0698-ed1d-8d06-1a328e9a6055",
+									true,
+								},
+								
+								{
+									"0a8bc416-ceef-965d-8bab-e8b7bd9a212a",
+									true,
+								},
+							},
+							name = "Direct cast my LB3 (safety net)",
+							uuid = "5bec47e2-9000-072b-8c9a-1f4876781fc0",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [LB3] Tank (2026-11-29): any tank job (Paladin, Warrior, Dark Knight, Gunbreaker)\nlocal j = Player and Player.job\nreturn j == 19 or j == 21 or j == 32 or j == 37",
+							name = "I am a tank",
+							uuid = "77dfb4ce-8476-8553-b0ce-c3b60d2cc36c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Tank LB3 tick boxes in [Looper] Options (2026-11-29)\nlocal L = data.topTankLB\nif L == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-TankLB.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    if type(saved) ~= \"table\" then saved = {} end\n    L = { path = path, cm = saved.cm ~= false, mn1 = saved.mn1 == true, mn2 = saved.mn2 ~= false }\n    data.topTankLB = L\nend\nreturn L.cm == true",
+							name = "Tank LB3: Cosmo Memory ticked",
+							uuid = "81508344-40dd-cfd4-8b5d-ca4d0ee153d1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return TensorCore.getLBGauge() == 30000",
+							name = "LB3 Gauge",
+							uuid = "67ad289c-2e8b-273c-9179-a52a839ea7e8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "03999243-1d67-7899-b329-e3d820223f2e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Auto LB switch in Masado's draws (2026-11-23), saved in Settings\\TOP-AutoLB.lua, default on\nlocal a = data.topAutoLB\nif a == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-AutoLB.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    a = { path = path, on = not (type(saved) == \"table\" and saved.on == false) }\n    data.topAutoLB = a\nend\nreturn a.on == true",
+							name = "Auto LB on",
+							uuid = "05299ac8-f641-5b75-ac56-1f78668b2a48",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no tank LB3 in the last 12 s (mine or the co-tank's)\nlocal s = data.topTankLB3Seen\nreturn not (s ~= nil and Now() - s.at < 12000)",
+							name = "No tank LB3 in 12 s",
+							uuid = "b688f3e8-0698-ed1d-8d06-1a328e9a6055",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- hotbar phase\nreturn (TensorReactions_CurrentTimer or 0) <= 1163.3",
+							name = "Hotbar phase (<= 1163.3)",
+							uuid = "57b24169-7432-3564-9ee4-a3ee88a643de",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- safety-net phase (last 1.2 s)\nreturn (TensorReactions_CurrentTimer or 0) > 1163.3",
+							name = "Safety net (> 1163.3)",
+							uuid = "0a8bc416-ceef-965d-8bab-e8b7bd9a212a",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 1167.8,
+				name = "[LB3] Tank - Cosmo Memory",
+				throttleTime = 200,
+				timeRange = true,
+				timelineIndex = 214,
+				timerEndOffset = -3.3,
+				timerStartOffset = -6.8,
+				uuid = "8a33ee36-d0a3-21f1-a6c5-da1c55b43ad2",
 				version = 2,
 			},
 		},
@@ -29360,6 +38598,277 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3ce2900d-7ecd-c7cf-bad3-04d6be2e135f",
+									true,
+								},
+								
+								{
+									"dc0f6b11-1f3f-7432-b7d3-8f706740c17b",
+									true,
+								},
+								
+								{
+									"b89266da-4386-edb5-af87-5383ea6031a0",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "c06cb7b9-b0bb-27ff-ac8b-374b785bb169",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "3ce2900d-7ecd-c7cf-bad3-04d6be2e135f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "dc0f6b11-1f3f-7432-b7d3-8f706740c17b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "b89266da-4386-edb5-af87-5383ea6031a0",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1199.3,
+				name = "[Tank Mit] PLD T1 P6 Cosmo Dive 1 - Reprisal",
+				timeRange = true,
+				timelineIndex = 221,
+				timerStartOffset = -5,
+				uuid = "84182f2f-b971-1ad1-b5f1-8fa56cea3871",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e9af0836-1f21-b59c-9830-2adebb8a136f",
+									true,
+								},
+								
+								{
+									"dfc0973c-8f44-9ac3-b618-536b8c2dbefa",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "d75860f1-0b13-d262-a89d-82fbe46e6eb5",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e9af0836-1f21-b59c-9830-2adebb8a136f",
+									true,
+								},
+								
+								{
+									"27380294-b6f0-7224-88a6-f5f3b97e0957",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "c3a11ab1-1814-3ea0-b8d0-1415adc5da08",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e9af0836-1f21-b59c-9830-2adebb8a136f",
+									true,
+								},
+								
+								{
+									"f30fb544-a3b0-045d-bfbe-a32c821963f5",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "e768b01f-a28e-b39d-b457-eeb20f9453fc",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e9af0836-1f21-b59c-9830-2adebb8a136f",
+									true,
+								},
+								
+								{
+									"93d9ff95-231e-56ea-9efd-392e92298983",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "8074d44e-df73-01df-bc1b-c07464da6c2d",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "e9af0836-1f21-b59c-9830-2adebb8a136f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "dfc0973c-8f44-9ac3-b618-536b8c2dbefa",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "27380294-b6f0-7224-88a6-f5f3b97e0957",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "f30fb544-a3b0-045d-bfbe-a32c821963f5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "93d9ff95-231e-56ea-9efd-392e92298983",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1199.3,
+				name = "[Tank Mit] PLD P6 Cosmo Dive 1 - Rampart + Bulwark + Holy Sheltron + Intervention OT",
+				timeRange = true,
+				timelineIndex = 221,
+				timerStartOffset = -5,
+				uuid = "28104700-c2c4-6731-9db1-a60503a61509",
+				version = 2,
+			},
+		},
 	},
 	[227] = 
 	{
@@ -29842,6 +39351,11 @@ local tbl =
 									"c5c22da7-4afc-bea7-8b3c-58445467ce9f",
 									true,
 								},
+								
+								{
+									"0555eaae-a558-0d97-a549-c5407e5acf3d",
+									true,
+								},
 							},
 							gVar = "ACR_RikuWAR3_Tankbar_Bloodwhetting",
 							name = "Bloodwhetting",
@@ -29892,13 +39406,24 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return (TensorReactions_CurrentTimer or 0) >= 1241.0",
+							name = "Not before 1241.0",
+							uuid = "0555eaae-a558-0d97-a549-c5407e5acf3d",
+							version = 3,
+						},
+					},
 				},
 				mechanicTime = 1244.3,
 				name = "[Tank Mit] P6 Wave Cannon 1 - Damnation Bloodwhetting",
 				timeRange = true,
 				timelineIndex = 237,
-				timerEndOffset = 4,
-				timerStartOffset = -3,
+				timerEndOffset = -0.7,
+				timerStartOffset = -4.8,
 				uuid = "718fdcbb-5410-d472-83c6-ccc696fed6f9",
 				version = 2,
 			},
@@ -30264,7 +39789,8 @@ local tbl =
 				name = "[Tank Mit] DRK P6 Wave Cannon 1 - Living Dead + TBN OT",
 				timeRange = true,
 				timelineIndex = 237,
-				timerStartOffset = -2,
+				timerEndOffset = -0.9,
+				timerStartOffset = -6.3,
 				uuid = "96e54c29-89e9-7d8d-a8f8-68047160736e",
 				version = 2,
 			},
@@ -30524,7 +40050,8 @@ local tbl =
 				name = "[Tank Mit] GNB with Warrior P6 Wave Cannon 1 - Superbolide + HoC OT",
 				timeRange = true,
 				timelineIndex = 237,
-				timerStartOffset = -2,
+				timerEndOffset = -0.9,
+				timerStartOffset = -4,
 				uuid = "5e5bf002-c76d-b18c-95be-71c8e9e09cf6",
 				version = 2,
 			},
@@ -30788,6 +40315,530 @@ local tbl =
 				timelineIndex = 237,
 				timerStartOffset = -2,
 				uuid = "851c41ac-c1ea-2ebe-b35b-ae42485ba465",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2994769e-37f3-b86f-8f7c-e826d032813d",
+									true,
+								},
+								
+								{
+									"5416542a-3f39-c083-872b-a7e72df7aa2c",
+									true,
+								},
+								
+								{
+									"0ba52087-4e66-2cd3-a5c2-6859f2ee09c1",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "02ea2065-35f8-3b12-ba5b-d1c0c79c7d15",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2994769e-37f3-b86f-8f7c-e826d032813d",
+									true,
+								},
+								
+								{
+									"5416542a-3f39-c083-872b-a7e72df7aa2c",
+									true,
+								},
+								
+								{
+									"4111b971-546f-a414-97dd-adb3a08f6cec",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "3c7a1415-4967-9686-997e-fc5662d95e30",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "2994769e-37f3-b86f-8f7c-e826d032813d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "5416542a-3f39-c083-872b-a7e72df7aa2c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "0ba52087-4e66-2cd3-a5c2-6859f2ee09c1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "4111b971-546f-a414-97dd-adb3a08f6cec",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1244.3,
+				name = "[Tank Mit] PLD T2 P6 Wave Cannon 1 - Reprisal + Divine Veil",
+				timeRange = true,
+				timelineIndex = 237,
+				timerStartOffset = -5,
+				uuid = "8dd5dd47-81f1-6aeb-8198-90051e3d2295",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"16cd3068-1a2e-1b7c-98c3-e6b9431e5286",
+									true,
+								},
+								
+								{
+									"e855ace7-8c46-7440-a58f-b58497f3b06e",
+									true,
+								},
+								
+								{
+									"97a06204-a152-7206-b0af-bb21a3d3ff9a",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HallowedGround",
+							name = "Hallowed Ground",
+							uuid = "8c4b5a6e-59a3-5d26-bb79-4c5002d56e69",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"16cd3068-1a2e-1b7c-98c3-e6b9431e5286",
+									true,
+								},
+								
+								{
+									"e855ace7-8c46-7440-a58f-b58497f3b06e",
+									true,
+								},
+								
+								{
+									"b1dc978d-a7d6-34be-8762-c3c9e799fc13",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "ab019be5-a5e9-bdbd-830d-1a5b080cffd2",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "16cd3068-1a2e-1b7c-98c3-e6b9431e5286",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "e855ace7-8c46-7440-a58f-b58497f3b06e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 30,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Hallowed Ground ready",
+							uuid = "97a06204-a152-7206-b0af-bb21a3d3ff9a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "b1dc978d-a7d6-34be-8762-c3c9e799fc13",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1244.3,
+				name = "[Tank Mit] PLD with Warrior P6 Wave Cannon 1 - Hallowed Ground + Intervention OT",
+				timeRange = true,
+				timelineIndex = 237,
+				timerEndOffset = -0.9,
+				timerStartOffset = -4,
+				uuid = "9cd69293-a1f2-5311-b871-8d90f838b57c",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"0046f8ce-d0be-d2db-a2f4-da9eb9fc6347",
+									true,
+								},
+								
+								{
+									"813f540c-f677-6274-9a9d-3f8fb477dd2f",
+									true,
+								},
+								
+								{
+									"7d8b5f51-bb16-deb1-95f3-ec8e8b1b9ef8",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HallowedGround",
+							name = "Hallowed Ground",
+							uuid = "596238b4-62f8-ff92-8808-145d055fe196",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"0046f8ce-d0be-d2db-a2f4-da9eb9fc6347",
+									true,
+								},
+								
+								{
+									"813f540c-f677-6274-9a9d-3f8fb477dd2f",
+									true,
+								},
+								
+								{
+									"2bffaf80-df35-f728-a1dd-5269b86275fc",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "75272eeb-a562-70c8-a96f-74d5c8c98c28",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "0046f8ce-d0be-d2db-a2f4-da9eb9fc6347",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "813f540c-f677-6274-9a9d-3f8fb477dd2f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 30,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Hallowed Ground ready",
+							uuid = "7d8b5f51-bb16-deb1-95f3-ec8e8b1b9ef8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "2bffaf80-df35-f728-a1dd-5269b86275fc",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1244.3,
+				name = "[Tank Mit] PLD with Gunbreaker P6 Wave Cannon 1 - Hallowed Ground + Intervention OT",
+				timeRange = true,
+				timelineIndex = 237,
+				timerEndOffset = -0.9,
+				timerStartOffset = -4,
+				uuid = "53dd8703-6645-99dc-9a7d-0f862dbc316e",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"4f9a073b-026f-51d1-8431-28eb51fdae83",
+									true,
+								},
+								
+								{
+									"bb41ecb1-ddae-e648-bf95-0976104af670",
+									true,
+								},
+								
+								{
+									"0faeee73-3829-cfa7-ba16-203ab1a5e188",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "ecdc1a52-28d0-5a84-b956-bc788bece8ac",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"4f9a073b-026f-51d1-8431-28eb51fdae83",
+									true,
+								},
+								
+								{
+									"bb41ecb1-ddae-e648-bf95-0976104af670",
+									true,
+								},
+								
+								{
+									"8da88db8-ef01-c929-8550-6c9b88a809bb",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "daf1754f-6cd9-01c9-8d55-d76d3403b3e2",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "4f9a073b-026f-51d1-8431-28eb51fdae83",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "bb41ecb1-ddae-e648-bf95-0976104af670",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "0faeee73-3829-cfa7-ba16-203ab1a5e188",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "8da88db8-ef01-c929-8550-6c9b88a809bb",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1244.3,
+				name = "[Tank Mit] PLD with Dark Knight P6 Wave Cannon 1 - Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 237,
+				timerStartOffset = -2,
+				uuid = "e381cb66-a53f-4337-b79f-b11048f61aac",
 				version = 2,
 			},
 		},
@@ -31347,7 +41398,7 @@ local tbl =
 				name = "[Tank Mit] P6 Wave Cannon 2 - Holmgang",
 				timeRange = true,
 				timelineIndex = 246,
-				timerEndOffset = 4,
+				timerEndOffset = -0.9,
 				timerStartOffset = -3,
 				uuid = "3d793641-95ea-f508-b54b-a38bd937c008",
 				version = 2,
@@ -32133,7 +42184,8 @@ local tbl =
 				name = "[Tank Mit] GNB with Dark Knight P6 Wave Cannon 2 - Superbolide + HoC OT",
 				timeRange = true,
 				timelineIndex = 246,
-				timerStartOffset = -2,
+				timerEndOffset = -0.9,
+				timerStartOffset = -4,
 				uuid = "96e7f77d-94ae-7c47-ab81-8cb5ac618ce1",
 				version = 2,
 			},
@@ -32264,8 +42316,532 @@ local tbl =
 				name = "[Tank Mit] GNB with Paladin P6 Wave Cannon 2 - Superbolide + HoC OT",
 				timeRange = true,
 				timelineIndex = 246,
-				timerStartOffset = -2,
+				timerEndOffset = -0.9,
+				timerStartOffset = -4,
 				uuid = "99bbfb00-01d9-a8ba-9a7d-f52411bab9fb",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"426964b3-7981-b079-9609-a6020e02342e",
+									true,
+								},
+								
+								{
+									"41497f57-8cea-4c6b-a7ec-c61e2c6dc6f9",
+									true,
+								},
+								
+								{
+									"1bcded40-75cb-e91f-86a4-5aee4b9788e2",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "b14d5b27-e119-357e-b22b-f39d53584dab",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"426964b3-7981-b079-9609-a6020e02342e",
+									true,
+								},
+								
+								{
+									"41497f57-8cea-4c6b-a7ec-c61e2c6dc6f9",
+									true,
+								},
+								
+								{
+									"13734508-9aff-98d3-a676-e95909e54e56",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "fd18eb69-7dc2-5e71-9391-647a1d3b1312",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "426964b3-7981-b079-9609-a6020e02342e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "41497f57-8cea-4c6b-a7ec-c61e2c6dc6f9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "1bcded40-75cb-e91f-86a4-5aee4b9788e2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "13734508-9aff-98d3-a676-e95909e54e56",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1278.2,
+				name = "[Tank Mit] PLD T1 P6 Wave Cannon 2 - Reprisal + Divine Veil",
+				timeRange = true,
+				timelineIndex = 246,
+				timerStartOffset = -5,
+				uuid = "d35f9e21-22ad-2ddb-bbcf-b6e2f99fe2f7",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"71bba8c4-0b39-d85c-8c7a-70c0401ab5e2",
+									true,
+								},
+								
+								{
+									"55c12647-9009-3e54-a5c2-c8a6a18afe9d",
+									true,
+								},
+								
+								{
+									"0f6d6f0b-f2f7-9cb7-9618-07691b420503",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "3cab9b94-8ddb-cf61-a0a7-2dc2303c1451",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"71bba8c4-0b39-d85c-8c7a-70c0401ab5e2",
+									true,
+								},
+								
+								{
+									"55c12647-9009-3e54-a5c2-c8a6a18afe9d",
+									true,
+								},
+								
+								{
+									"cb762370-d0e5-0d8d-b19c-8b8513959e7a",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "8f621b24-0003-26cf-b2d0-aea93723a6d9",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "71bba8c4-0b39-d85c-8c7a-70c0401ab5e2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "WARRIOR",
+							name = "Co-tank is Warrior",
+							partyTargetType = "Other Tank",
+							uuid = "55c12647-9009-3e54-a5c2-c8a6a18afe9d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "0f6d6f0b-f2f7-9cb7-9618-07691b420503",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "cb762370-d0e5-0d8d-b19c-8b8513959e7a",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1278.2,
+				name = "[Tank Mit] PLD with Warrior P6 Wave Cannon 2 - Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 246,
+				timerStartOffset = -2,
+				uuid = "5edd6249-85ee-854f-bd99-1b1b42aa59e2",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"109e1aa7-4994-e9a6-a328-c3ebfd6846cf",
+									true,
+								},
+								
+								{
+									"d638dcfa-fcbd-5fe4-9b75-e1f37a21bc12",
+									true,
+								},
+								
+								{
+									"08b01daa-8b39-ca44-9f06-081c1c327281",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Guardian",
+							name = "Sentinel",
+							uuid = "04a85e1d-dc04-223d-8e63-ca32943deb51",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"109e1aa7-4994-e9a6-a328-c3ebfd6846cf",
+									true,
+								},
+								
+								{
+									"d638dcfa-fcbd-5fe4-9b75-e1f37a21bc12",
+									true,
+								},
+								
+								{
+									"c8a10cd4-c4a6-8b4b-8fd1-ec3057484e05",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "d1a27282-2f10-0be6-bce5-e906041298f9",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "109e1aa7-4994-e9a6-a328-c3ebfd6846cf",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "GUNBREAKER",
+							name = "Co-tank is Gunbreaker",
+							partyTargetType = "Other Tank",
+							uuid = "d638dcfa-fcbd-5fe4-9b75-e1f37a21bc12",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 17,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Sentinel ready",
+							uuid = "08b01daa-8b39-ca44-9f06-081c1c327281",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "c8a10cd4-c4a6-8b4b-8fd1-ec3057484e05",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1278.2,
+				name = "[Tank Mit] PLD with Gunbreaker P6 Wave Cannon 2 - Sentinel + Holy Sheltron",
+				timeRange = true,
+				timelineIndex = 246,
+				timerStartOffset = -2,
+				uuid = "ca59a4a9-e71c-426f-a813-13000cdc6d0d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"cdffca55-50a8-9690-9d0e-8d0e2afef4d2",
+									true,
+								},
+								
+								{
+									"54ba84d8-f6e2-77b6-a59c-e4598ce2ef42",
+									true,
+								},
+								
+								{
+									"735ad839-3603-0210-9791-daa4ae248cc6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HallowedGround",
+							name = "Hallowed Ground",
+							uuid = "b5c417d9-c1f8-41f8-8905-44519e47eaa3",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"cdffca55-50a8-9690-9d0e-8d0e2afef4d2",
+									true,
+								},
+								
+								{
+									"54ba84d8-f6e2-77b6-a59c-e4598ce2ef42",
+									true,
+								},
+								
+								{
+									"dfb69ac8-65ad-c93e-8dc8-a2c8395257a8",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "38fcd9a9-1225-85fc-baa1-33aa7a281b60",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "cdffca55-50a8-9690-9d0e-8d0e2afef4d2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Party",
+							conditionType = 7,
+							jobValue = "DARKKNIGHT",
+							name = "Co-tank is Darkknight",
+							partyTargetType = "Other Tank",
+							uuid = "54ba84d8-f6e2-77b6-a59c-e4598ce2ef42",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 30,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Hallowed Ground ready",
+							uuid = "735ad839-3603-0210-9791-daa4ae248cc6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "dfb69ac8-65ad-c93e-8dc8-a2c8395257a8",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1278.2,
+				name = "[Tank Mit] PLD with Dark Knight P6 Wave Cannon 2 - Hallowed Ground + Intervention OT",
+				timeRange = true,
+				timelineIndex = 246,
+				timerEndOffset = -0.9,
+				timerStartOffset = -4,
+				uuid = "b7ab1019-be16-4d48-ae81-6ce7923ebc67",
 				version = 2,
 			},
 		},
@@ -33338,6 +43914,277 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"fcedc52c-3c52-9acc-b240-c58fc06b3167",
+									true,
+								},
+								
+								{
+									"1d1ee141-ee1e-0b33-b180-7cfafed05913",
+									true,
+								},
+								
+								{
+									"5d88566f-c732-0c01-abe1-616fa3a59180",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "1dd298fb-f12d-e742-90e9-c4b9f92a4d1c",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "fcedc52c-3c52-9acc-b240-c58fc06b3167",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "1d1ee141-ee1e-0b33-b180-7cfafed05913",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "5d88566f-c732-0c01-abe1-616fa3a59180",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1312.4,
+				name = "[Tank Mit] PLD T2 P6 Cosmo Dive 2 - Reprisal",
+				timeRange = true,
+				timelineIndex = 259,
+				timerStartOffset = -5,
+				uuid = "6a4cd71b-deb9-0049-9c24-0d293bc8bf57",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2a5cbd90-60a6-efaa-964a-2991165e6a40",
+									true,
+								},
+								
+								{
+									"fe74a344-5821-bb32-9534-bb8a39395587",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Rampart",
+							name = "Rampart",
+							uuid = "1296775b-30c3-fdb2-aa51-a0bfc6e5a1e6",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2a5cbd90-60a6-efaa-964a-2991165e6a40",
+									true,
+								},
+								
+								{
+									"c3232b8f-075a-433f-9b34-024b90bf2683",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Bulwark",
+							name = "Bulwark",
+							uuid = "29daa2a7-6274-9896-bfdd-285e97b5f8b7",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2a5cbd90-60a6-efaa-964a-2991165e6a40",
+									true,
+								},
+								
+								{
+									"37e0d76f-805c-2e61-aada-23b7b3773825",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_HolySheltron",
+							name = "Holy Sheltron",
+							uuid = "298b14fc-bcbe-4e2d-af33-31f892876f79",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2a5cbd90-60a6-efaa-964a-2991165e6a40",
+									true,
+								},
+								
+								{
+									"7738eed7-e1a5-7fb0-8fb7-807c3470a91f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_InterventionOT",
+							name = "Intervention OT",
+							uuid = "e45ddff8-5231-b4d9-8880-4994d0f75cad",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "2a5cbd90-60a6-efaa-964a-2991165e6a40",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7531,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Rampart ready",
+							uuid = "fe74a344-5821-bb32-9534-bb8a39395587",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 22,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Bulwark ready",
+							uuid = "c3232b8f-075a-433f-9b34-024b90bf2683",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 25746,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Holy Sheltron ready",
+							uuid = "37e0d76f-805c-2e61-aada-23b7b3773825",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7382,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Intervention OT ready",
+							uuid = "7738eed7-e1a5-7fb0-8fb7-807c3470a91f",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1312.4,
+				name = "[Tank Mit] PLD P6 Cosmo Dive 2 - Rampart + Bulwark + Holy Sheltron + Intervention OT",
+				timeRange = true,
+				timelineIndex = 259,
+				timerStartOffset = -5,
+				uuid = "8081cc1d-b4f3-20ab-99c8-921eaeb8c7fc",
+				version = 2,
+			},
+		},
 	},
 	[265] = 
 	{
@@ -34142,10 +44989,64 @@ local tbl =
 									"dfa5021f-8530-5267-a613-f8f8342eb0c2",
 									true,
 								},
+								
+								{
+									"406706d4-3403-d68f-8795-a3945115ed4b",
+									true,
+								},
 							},
 							gVar = "ACR_TensorMagnum3_Hotbar_LimitBreak",
 							uuid = "74a25669-3062-d06e-a2e2-1867edcf7aec",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [LB3] phys safety net (2026-11-29): the hotbar LB hasn't started, cast my job's LB3 on my target (a Cosmo Meteor)\nlocal id = ({ [23] = 4244, [31] = 4245, [38] = 24858 })[Player.job]\nlocal a = id and ActionList:Get(1, id)\nif a and a:IsReady(Player.targetid) then\n    a:Cast(Player.targetid)\n    d(\"[LB3] phys direct cast \" .. id .. \" at \" .. string.format(\"%.2f\", TensorReactions_CurrentTimer or 0))\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"87775d1f-f2d2-43a3-bbf0-9f36f5ffc8da",
+									true,
+								},
+								
+								{
+									"48507464-3093-3c39-94ba-e1c94e0f01ce",
+									true,
+								},
+								
+								{
+									"a83eb9bf-a0a2-3e35-b9b8-78337aac435f",
+									true,
+								},
+								
+								{
+									"dfa5021f-8530-5267-a613-f8f8342eb0c2",
+									true,
+								},
+								
+								{
+									"406706d4-3403-d68f-8795-a3945115ed4b",
+									true,
+								},
+								
+								{
+									"6fa9f76f-919d-1e92-b99a-f3c1d21e8a35",
+									true,
+								},
+								
+								{
+									"01ed39d0-559e-a93f-8eb7-dcf264e7b0cf",
+									true,
+								},
+							},
+							name = "Direct cast my LB3 (safety net)",
+							uuid = "5a087626-83f9-69ef-9792-a08ef3d8b251",
 							version = 2.1,
 						},
 					},
@@ -34215,10 +45116,44 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no phys ranged LB3 started in the last 15 s\nlocal s = data.topPhysLB3Seen\nreturn not (s ~= nil and Now() - s.at < 15000)",
+							name = "No phys LB3 started in 15 s",
+							uuid = "406706d4-3403-d68f-8795-a3945115ed4b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- LB gauge full for at least 0.8 s (the ACR normally presses at once; this is only for the safety net)\nif TensorCore.getLBGauge() == 30000 then\n    data.topPhysGaugeAt = data.topPhysGaugeAt or Now()\n    return Now() - data.topPhysGaugeAt >= 800\nend\ndata.topPhysGaugeAt = nil\nreturn false",
+							name = "Gauge full for 0.8 s",
+							uuid = "6fa9f76f-919d-1e92-b99a-f3c1d21e8a35",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local id = Player and Player.targetid\nlocal t = id and id ~= 0 and TensorCore.mGetEntity(id)\nreturn t ~= nil and t.name == \"Cosmo Meteor\"",
+							name = "My target is a Cosmo Meteor",
+							uuid = "01ed39d0-559e-a93f-8eb7-dcf264e7b0cf",
+							version = 3,
+						},
+					},
 				},
 				loop = true,
 				mechanicTime = 1335.6,
 				name = "LB3 Limit Break - Cosmo Meteor",
+				throttleTime = 200,
 				timeRange = true,
 				timelineIndex = 266,
 				timerEndOffset = 30,
@@ -34285,6 +45220,58 @@ local tbl =
 				timerEndOffset = 30,
 				timerStartOffset = -8,
 				uuid = "839b7913-6c66-d2db-a055-aa116f682dac",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local e = eventArgs and eventArgs.entityID and TensorCore.mGetEntity(eventArgs.entityID)\nlocal who = e and e.name or tostring(eventArgs and eventArgs.entityID)\ndata.topPhysLB3Seen = { at = Now(), timer = TensorReactions_CurrentTimer or 0, who = who }\nd(\"[LB3] phys LB3 by \" .. tostring(who) .. \" at \" .. string.format(\"%.2f\", TensorReactions_CurrentTimer or 0))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"312a0fb6-b759-24e8-b33c-b3b1c9ac8d46",
+									true,
+								},
+							},
+							name = "Remember phys LB3",
+							uuid = "18d966ab-7d11-8304-b6d5-73cf8e19b411",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [LB3] Phys LB seen (2026-11-29): a phys ranged LB3 channel started\nlocal id = eventArgs ~= nil and eventArgs.spellID\nreturn id == 4244 or id == 4245 or id == 24858",
+							dequeueIfLuaFalse = true,
+							name = "Phys LB3 channel",
+							uuid = "312a0fb6-b759-24e8-b33c-b3b1c9ac8d46",
+							version = 3,
+						},
+					},
+				},
+				eventType = 3,
+				mechanicTime = 1335.6,
+				name = "[LB3] Phys LB seen",
+				timeRange = true,
+				timelineIndex = 266,
+				timerEndOffset = 30,
+				timerStartOffset = -8,
+				uuid = "192d1c25-a317-9c2d-b92a-f226fc8f6001",
 				version = 2,
 			},
 		},
@@ -34804,6 +45791,600 @@ local tbl =
 				timerEndOffset = -18.7,
 				timerStartOffset = -24.1,
 				uuid = "97093456-3061-1cbf-adf4-b7cd734e4b8e",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"5ec0cd62-eb2b-4999-bd44-99566c9c10af",
+									true,
+								},
+								
+								{
+									"6dbbc96a-bb0a-9416-bb86-55c8bd5bae41",
+									true,
+								},
+								
+								{
+									"71eef289-4273-5b1f-9717-619ca39fc66b",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+							name = "Reprisal",
+							uuid = "32aa890d-b427-ef8f-b865-cbdbeac389a3",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "5ec0cd62-eb2b-4999-bd44-99566c9c10af",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T1'",
+							name = "I am T1",
+							uuid = "6dbbc96a-bb0a-9416-bb86-55c8bd5bae41",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 7535,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Reprisal ready",
+							uuid = "71eef289-4273-5b1f-9717-619ca39fc66b",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1355.7,
+				name = "[Tank Mit] PLD T1 P6 Cosmo Meteor - Reprisal",
+				timeRange = true,
+				timelineIndex = 274,
+				timerStartOffset = -5,
+				uuid = "7eb995ab-de45-0994-9b73-61cddeeab389",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6dce5248-3753-26c3-b4dc-6401c37f75c2",
+									true,
+								},
+								
+								{
+									"0b585202-8925-0a25-8a53-3b7a1b2401e8",
+									true,
+								},
+								
+								{
+									"72ecc6f0-f5a3-0709-babd-b2558ef9c6c1",
+									true,
+								},
+							},
+							gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+							name = "Divine Veil",
+							uuid = "1d01af46-63c3-4eac-94e2-edd6d01b306e",
+							variableTogglesType = 3,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [Tank Mit] (2026-11-29): the Paladin reactions run only for a Paladin with the option on.\nlocal t = data.topTankMit\nreturn Player ~= nil and Player.job == 19 and t ~= nil and t.on == true",
+							name = "Paladin + Tank mitigation on",
+							uuid = "6dce5248-3753-26c3-b4dc-6401c37f75c2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\nif R == nil or R.current() == nil then return false end\nreturn R.mySlot() == 'T2'",
+							name = "I am T2",
+							uuid = "0b585202-8925-0a25-8a53-3b7a1b2401e8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionCDValue = 1,
+							actionID = 3540,
+							category = "Self",
+							comparator = 2,
+							conditionType = 4,
+							name = "Divine Veil ready",
+							uuid = "72ecc6f0-f5a3-0709-babd-b2558ef9c6c1",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 1355.7,
+				name = "[Tank Mit] PLD T2 P6 Cosmo Meteor - Divine Veil",
+				timeRange = true,
+				timelineIndex = 274,
+				timerStartOffset = -5,
+				uuid = "bec36194-ed8a-b8b4-b0fb-30f8b7a9b3ad",
+				version = 2,
+			},
+		},
+	},
+	[277] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"46340177-a98d-a79a-94a7-cd1a892e7d39",
+									true,
+								},
+								
+								{
+									"5d4c1914-a1ff-b2b3-9825-c650d225c231",
+									true,
+								},
+								
+								{
+									"07b5951f-1504-fc68-9790-3c0832a3e768",
+									true,
+								},
+								
+								{
+									"9a79394e-1060-4810-81e5-d88015b42a7d",
+									true,
+								},
+								
+								{
+									"0c90f6ab-96fd-db2e-a85c-d5a1d9366ac8",
+									true,
+								},
+								
+								{
+									"def8c3ab-797b-97a2-bf23-9ffe9c766126",
+									true,
+								},
+								
+								{
+									"297cac88-f43e-febc-b412-483c25301930",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_LimitBreak",
+							name = "Land Waker",
+							uuid = "99fa9955-fa25-28b0-b242-e826e01b87b5",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [LB3] safety net (2026-11-29): the hotbar LB hasn't gone out, cast my job's LB3 directly\nlocal id = ({ [19] = 199, [21] = 4240, [32] = 4241, [37] = 17105 })[Player.job]\nlocal a = id and ActionList:Get(1, id)\nif a and a:IsReady(Player.id) then\n    a:Cast(Player.id)\n    d(\"[LB3] direct cast \" .. id .. \" at \" .. string.format(\"%.2f\", TensorReactions_CurrentTimer or 0))\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"46340177-a98d-a79a-94a7-cd1a892e7d39",
+									true,
+								},
+								
+								{
+									"5d4c1914-a1ff-b2b3-9825-c650d225c231",
+									true,
+								},
+								
+								{
+									"07b5951f-1504-fc68-9790-3c0832a3e768",
+									true,
+								},
+								
+								{
+									"9a79394e-1060-4810-81e5-d88015b42a7d",
+									true,
+								},
+								
+								{
+									"0c90f6ab-96fd-db2e-a85c-d5a1d9366ac8",
+									true,
+								},
+								
+								{
+									"def8c3ab-797b-97a2-bf23-9ffe9c766126",
+									true,
+								},
+								
+								{
+									"32e843e7-1fc5-c456-854f-738a21a3cd51",
+									true,
+								},
+							},
+							name = "Direct cast my LB3 (safety net)",
+							uuid = "39a57eb0-4b77-949a-9ddf-0f802991b4a4",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [LB3] Tank (2026-11-29): any tank job (Paladin, Warrior, Dark Knight, Gunbreaker)\nlocal j = Player and Player.job\nreturn j == 19 or j == 21 or j == 32 or j == 37",
+							name = "I am a tank",
+							uuid = "46340177-a98d-a79a-94a7-cd1a892e7d39",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Tank LB3 tick boxes in [Looper] Options (2026-11-29)\nlocal L = data.topTankLB\nif L == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-TankLB.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    if type(saved) ~= \"table\" then saved = {} end\n    L = { path = path, cm = saved.cm ~= false, mn1 = saved.mn1 == true, mn2 = saved.mn2 ~= false }\n    data.topTankLB = L\nend\nreturn L.mn1 == true",
+							name = "Tank LB3: Magic Number 1 ticked",
+							uuid = "5d4c1914-a1ff-b2b3-9825-c650d225c231",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return TensorCore.getLBGauge() == 30000",
+							name = "LB3 Gauge",
+							uuid = "07b5951f-1504-fc68-9790-3c0832a3e768",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "9a79394e-1060-4810-81e5-d88015b42a7d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Auto LB switch in Masado's draws (2026-11-23), saved in Settings\\TOP-AutoLB.lua, default on\nlocal a = data.topAutoLB\nif a == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-AutoLB.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    a = { path = path, on = not (type(saved) == \"table\" and saved.on == false) }\n    data.topAutoLB = a\nend\nreturn a.on == true",
+							name = "Auto LB on",
+							uuid = "0c90f6ab-96fd-db2e-a85c-d5a1d9366ac8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no tank LB3 in the last 12 s (mine or the co-tank's)\nlocal s = data.topTankLB3Seen\nreturn not (s ~= nil and Now() - s.at < 12000)",
+							name = "No tank LB3 in 12 s",
+							uuid = "def8c3ab-797b-97a2-bf23-9ffe9c766126",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- hotbar phase\nreturn (TensorReactions_CurrentTimer or 0) <= 1362.4",
+							name = "Hotbar phase (<= 1362.4)",
+							uuid = "297cac88-f43e-febc-b412-483c25301930",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- safety-net phase (last 1.2 s)\nreturn (TensorReactions_CurrentTimer or 0) > 1362.4",
+							name = "Safety net (> 1362.4)",
+							uuid = "32e843e7-1fc5-c456-854f-738a21a3cd51",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 1366.7,
+				name = "[LB3] Tank - Magic Number 1",
+				throttleTime = 200,
+				timeRange = true,
+				timelineIndex = 277,
+				timerEndOffset = -3.1,
+				timerStartOffset = -5.2,
+				uuid = "e87be2cd-832d-af9d-b8a0-93ae6a10dd1e",
+				version = 2,
+			},
+		},
+	},
+	[279] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"11940aeb-5db1-fd68-ad59-26ca15fad919",
+									true,
+								},
+								
+								{
+									"f9b7e42b-4f12-03c5-83cc-55d1b4a21800",
+									true,
+								},
+								
+								{
+									"ca7a96d2-d867-2584-86df-333d7d5a20f3",
+									true,
+								},
+								
+								{
+									"6cd89332-0077-a2f6-944c-ea7af20ac915",
+									true,
+								},
+								
+								{
+									"4e5d14ff-3fbd-ddde-8f2d-5741d84da539",
+									true,
+								},
+								
+								{
+									"be54c269-4645-0143-85c8-beaacff31a5c",
+									true,
+								},
+								
+								{
+									"3837fcb4-af8a-71a8-b3e7-6357b763f136",
+									true,
+								},
+							},
+							gVar = "ACR_RikuWAR3_Hotbar_LimitBreak",
+							name = "Land Waker",
+							uuid = "06c02302-7a55-7fa9-8f4e-b060fb4f9864",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [LB3] safety net (2026-11-29): the hotbar LB hasn't gone out, cast my job's LB3 directly\nlocal id = ({ [19] = 199, [21] = 4240, [32] = 4241, [37] = 17105 })[Player.job]\nlocal a = id and ActionList:Get(1, id)\nif a and a:IsReady(Player.id) then\n    a:Cast(Player.id)\n    d(\"[LB3] direct cast \" .. id .. \" at \" .. string.format(\"%.2f\", TensorReactions_CurrentTimer or 0))\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"11940aeb-5db1-fd68-ad59-26ca15fad919",
+									true,
+								},
+								
+								{
+									"f9b7e42b-4f12-03c5-83cc-55d1b4a21800",
+									true,
+								},
+								
+								{
+									"ca7a96d2-d867-2584-86df-333d7d5a20f3",
+									true,
+								},
+								
+								{
+									"6cd89332-0077-a2f6-944c-ea7af20ac915",
+									true,
+								},
+								
+								{
+									"4e5d14ff-3fbd-ddde-8f2d-5741d84da539",
+									true,
+								},
+								
+								{
+									"be54c269-4645-0143-85c8-beaacff31a5c",
+									true,
+								},
+								
+								{
+									"2c98d344-0fd0-4710-84ac-b41f0e0fbc18",
+									true,
+								},
+							},
+							name = "Direct cast my LB3 (safety net)",
+							uuid = "d17ee933-640d-97c5-ab17-77266ef68aec",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- [LB3] Tank (2026-11-29): any tank job (Paladin, Warrior, Dark Knight, Gunbreaker)\nlocal j = Player and Player.job\nreturn j == 19 or j == 21 or j == 32 or j == 37",
+							name = "I am a tank",
+							uuid = "11940aeb-5db1-fd68-ad59-26ca15fad919",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Tank LB3 tick boxes in [Looper] Options (2026-11-29)\nlocal L = data.topTankLB\nif L == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-TankLB.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    if type(saved) ~= \"table\" then saved = {} end\n    L = { path = path, cm = saved.cm ~= false, mn1 = saved.mn1 == true, mn2 = saved.mn2 ~= false }\n    data.topTankLB = L\nend\nreturn L.mn2 == true",
+							name = "Tank LB3: Magic Number 2 ticked",
+							uuid = "f9b7e42b-4f12-03c5-83cc-55d1b4a21800",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return TensorCore.getLBGauge() == 30000",
+							name = "LB3 Gauge",
+							uuid = "ca7a96d2-d867-2584-86df-333d7d5a20f3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return ACR ~= nil and ACR.IsActive() == true",
+							name = "ACR active",
+							uuid = "6cd89332-0077-a2f6-944c-ea7af20ac915",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Auto LB switch in Masado's draws (2026-11-23), saved in Settings\\TOP-AutoLB.lua, default on\nlocal a = data.topAutoLB\nif a == nil then\n    local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\TOP-AutoLB.lua]]\n    local saved = FileExists(path) and FileLoad(path)\n    a = { path = path, on = not (type(saved) == \"table\" and saved.on == false) }\n    data.topAutoLB = a\nend\nreturn a.on == true",
+							name = "Auto LB on",
+							uuid = "4e5d14ff-3fbd-ddde-8f2d-5741d84da539",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- no tank LB3 in the last 12 s (mine or the co-tank's)\nlocal s = data.topTankLB3Seen\nreturn not (s ~= nil and Now() - s.at < 12000)",
+							name = "No tank LB3 in 12 s",
+							uuid = "be54c269-4645-0143-85c8-beaacff31a5c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- hotbar phase\nreturn (TensorReactions_CurrentTimer or 0) <= 1378.4",
+							name = "Hotbar phase (<= 1378.4)",
+							uuid = "3837fcb4-af8a-71a8-b3e7-6357b763f136",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- safety-net phase (last 1.2 s)\nreturn (TensorReactions_CurrentTimer or 0) > 1378.4",
+							name = "Safety net (> 1378.4)",
+							uuid = "2c98d344-0fd0-4710-84ac-b41f0e0fbc18",
+							version = 3,
+						},
+					},
+				},
+				loop = true,
+				mechanicTime = 1382.8,
+				name = "[LB3] Tank - Magic Number 2",
+				throttleTime = 200,
+				timeRange = true,
+				timelineIndex = 279,
+				timerEndOffset = -3.2,
+				timerStartOffset = -5,
+				uuid = "9c0bc746-d96f-692c-bbdc-237605cacfe6",
 				version = 2,
 			},
 		},
