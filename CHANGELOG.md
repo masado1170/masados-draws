@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-06 (2)
+
+TEA NAUR Draws:
+- Limit Cut: countdowns for Cruise Chaser's cleaves.
+- Wormhole: guidance after the Super Jump bait, a "stay" warning when Cruise Chaser's cleave is next to you, and facing Cruise Chaser's Alpha Sword cleave out of the arena.
+- Party Roster: MT/OT seat is set from who holds Living Liquid's aggro (once per pull).
+- P4 Fate Alpha: Defamation / Aggravated Assault / Shared Sentence spots now always show (the role is read from the clone casts instead of counting tethers).
+
+TEA NAUR DPS Mitigation:
+- Updated profile (Doll Feeds Tactician, Enumeration party mit retimed to the sheet, Addle targets the boss and switches back).
+
 ## 2026-12-06
 
 DSR Draws (new):
