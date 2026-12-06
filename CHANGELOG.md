@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06
+
+DSR Draws (new):
+- Added a DSR profile: P2 Meteor Prey guidance and drop path, P4 red chain circles, P6 Wroth Flames spots with a JP Mana / NA layout choice and Akh Morn puddle side, and P7 exaflare safe spots.
+
 ## 2026-12-04
 
 TOP Draws:
