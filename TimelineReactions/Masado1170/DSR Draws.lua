@@ -16,6 +16,16 @@ local tbl =
 		{
 			data = 
 			{
+				displayPath = "",
+				name = "Settings",
+				uuid = "adb383cf-8eba-5a00-b047-c314a3ef3ba7",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
 				actions = 
 				{
 					
@@ -23,8 +33,8 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local player = TensorCore.mGetPlayer()\nif player == nil or player.incombat then self.used = true; return end\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nlocal settings = DSR_DRAWS_WROTH_SETTINGS\nif settings.strategy ~= \"NA\" then settings.strategy = \"JP Mana\" end\nlocal flags = GUI.WindowFlags_NoTitleBar + GUI.WindowFlags_NoCollapse + GUI.WindowFlags_AlwaysAutoResize\nGUI:SetNextWindowSize(300, 0, GUI.SetCond_Always)\nlocal visible = GUI:Begin(\"DSR Wroth Layout###DSRWrothLayout\", true, flags)\nif visible then\n    GUI:Text(\"DSR Wroth Flames Layout\")\n    GUI:Text(\"Choose the raidplan orientation\")\n    GUI:PushItemWidth(180)\n    local index = settings.strategy == \"NA\" and 2 or 1\n    local newIndex, changed = GUI:Combo(\"##DSRWrothStrategy\", index, {\"JP Mana\", \"NA\"})\n    GUI:PopItemWidth()\n    if changed then\n        settings.strategy = newIndex == 2 and \"NA\" or \"JP Mana\"\n        FileSave(settingsPath, settings)\n    end\nend\nGUI:End()\nself.used = true",
-							name = "DSR Wroth Layout",
+							actionLua = "local player = TensorCore.mGetPlayer()\nif player == nil or player.incombat then self.used = true; return end\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nlocal settings = DSR_DRAWS_WROTH_SETTINGS\nif settings.strategy ~= \"NA\" then settings.strategy = \"JP Mana\" end\nlocal flags = GUI.WindowFlags_NoTitleBar + GUI.WindowFlags_NoCollapse + GUI.WindowFlags_AlwaysAutoResize\nGUI:SetNextWindowSize(300, 0, GUI.SetCond_Always)\nlocal visible = GUI:Begin(\"DSR Options###DSROptions\", true, flags)\nif visible then\n    GUI:Text(\"DSR Options\")\n    GUI:Separator()\n    GUI:Text(\"P6 Wroth Flames layout (raidplan orientation)\")\n    GUI:PushItemWidth(180)\n    local index = settings.strategy == \"NA\" and 2 or 1\n    local newIndex, changed = GUI:Combo(\"##DSRWrothStrategy\", index, {\"JP Mana\", \"NA\"})\n    GUI:PopItemWidth()\n    if changed then\n        settings.strategy = newIndex == 2 and \"NA\" or \"JP Mana\"\n        FileSave(settingsPath, settings)\n    end\n    GUI:Separator()\n    GUI:Text(\"P1 Holiest Hallowing: casts I interrupt\")\n    local boxes = {{\"interrupt1\", \"1st (~72s)\"}, {\"interrupt2\", \"2nd (~90s)\"}, {\"interrupt3\", \"3rd (~109s)\"}}\n    for i, box in ipairs(boxes) do\n        local current = settings[box[1]] == true\n        local value = GUI:Checkbox(box[2] .. \"##DSRInterrupt\" .. i, current)\n        if value ~= nil and value ~= current then\n            settings[box[1]] = value == true\n            FileSave(settingsPath, settings)\n        end\n        if i < 3 then GUI:SameLine() end\n    end\n    GUI:Separator()\n    GUI:Text(\"P7 Exaflares\")\n    local exaOn = settings.exaArrow ~= false\n    local exaValue = GUI:Checkbox(\"Guide arrow to nearest safe spot##DSRExaArrow\", exaOn)\n    if exaValue ~= nil and exaValue ~= exaOn then\n        settings.exaArrow = exaValue == true\n        FileSave(settingsPath, settings)\n    end\nend\nGUI:End()\nself.used = true",
+							name = "DSR Options window",
 							uuid = "dd305a84-4a93-cedc-a1cb-18d8d612b620",
 							version = 2.1,
 						},
@@ -33,9 +43,9 @@ local tbl =
 				conditions = 
 				{
 				},
-				displayPath = "P6 Wroth Flames",
+				displayPath = "Settings",
 				eventType = 13,
-				name = "[Settings] DSR Wroth Layout",
+				name = "[Settings] DSR Options",
 				timeRange = true,
 				timelineIndex = 1,
 				timerEndOffset = 15,
@@ -45,6 +55,341 @@ local tbl =
 			},
 		},
 	}, 
+	[14] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "P1 Interrupts",
+				uuid = "02ccb70b-e378-549c-9534-fa8709e22f4b",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7551,
+							conditions = 
+							{
+								
+								{
+									"5e1ea17e-9327-316b-a0e6-ae016dc693a5",
+									true,
+								},
+								
+								{
+									"338d1802-f2ec-e0d5-a46a-dd32f271ae9e",
+									true,
+								},
+							},
+							endIfUsed = true,
+							ignoreWeaveRules = true,
+							name = "Head Graze - Ser Adelphel (target)",
+							targetContentID = 3634,
+							targetType = "ContentID",
+							uuid = "44dc5450-f34b-fc77-9691-08eab5aa4375",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7538,
+							conditions = 
+							{
+								
+								{
+									"5e1ea17e-9327-316b-a0e6-ae016dc693a5",
+									true,
+								},
+								
+								{
+									"338d1802-f2ec-e0d5-a46a-dd32f271ae9e",
+									true,
+								},
+							},
+							endIfUsed = true,
+							ignoreWeaveRules = true,
+							name = "Interject - Ser Adelphel (target)",
+							targetContentID = 3634,
+							targetType = "ContentID",
+							uuid = "726b91d7-1c3f-0c34-b3de-6fd4ba379dac",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventSpellID = 25296,
+							name = "Holiest Hallowing",
+							uuid = "5e1ea17e-9327-316b-a0e6-ae016dc693a5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Only when this cast is ticked in the DSR Options window.\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nreturn DSR_DRAWS_WROTH_SETTINGS.interrupt1 == true\n",
+							name = "Cast 1 ticked",
+							uuid = "338d1802-f2ec-e0d5-a46a-dd32f271ae9e",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "P1 Interrupts",
+				eventType = 3,
+				mechanicTime = 69.1,
+				name = "[P1] Interrupt Holiest Hallowing 1",
+				timeRange = true,
+				timelineIndex = 14,
+				timerEndOffset = 10,
+				timerStartOffset = -5,
+				uuid = "76f99e33-509b-7e90-9694-eda48021a2ad",
+				version = 2,
+			},
+		},
+	},
+	[16] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "P1 Interrupts",
+				uuid = "aa8b747a-ea0b-417c-b082-2aea3f1fb081",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7551,
+							conditions = 
+							{
+								
+								{
+									"d3ace4a9-536e-b1b7-ad25-88a0fb3dddd9",
+									true,
+								},
+								
+								{
+									"8fab651f-aa3b-622f-8c41-b2c806477087",
+									true,
+								},
+							},
+							endIfUsed = true,
+							ignoreWeaveRules = true,
+							name = "Head Graze - Ser Adelphel (target)",
+							targetContentID = 3634,
+							targetType = "ContentID",
+							uuid = "e993c218-429a-b727-a1bd-6338f5c6609a",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7538,
+							conditions = 
+							{
+								
+								{
+									"d3ace4a9-536e-b1b7-ad25-88a0fb3dddd9",
+									true,
+								},
+								
+								{
+									"8fab651f-aa3b-622f-8c41-b2c806477087",
+									true,
+								},
+							},
+							endIfUsed = true,
+							ignoreWeaveRules = true,
+							name = "Interject - Ser Adelphel (target)",
+							targetContentID = 3634,
+							targetType = "ContentID",
+							uuid = "40a2917e-3779-1536-a5f2-0e55e9577b2d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventSpellID = 25296,
+							name = "Holiest Hallowing",
+							uuid = "d3ace4a9-536e-b1b7-ad25-88a0fb3dddd9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Only when this cast is ticked in the DSR Options window.\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nreturn DSR_DRAWS_WROTH_SETTINGS.interrupt2 == true\n",
+							name = "Cast 2 ticked",
+							uuid = "8fab651f-aa3b-622f-8c41-b2c806477087",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "P1 Interrupts",
+				eventType = 3,
+				mechanicTime = 88.2,
+				name = "[P1] Interrupt Holiest Hallowing 2",
+				timeRange = true,
+				timelineIndex = 16,
+				timerEndOffset = 8,
+				timerStartOffset = -3,
+				uuid = "a343b048-909f-a13d-8e5f-a9589e8c8506",
+				version = 2,
+			},
+		},
+	},
+	[18] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "P1 Interrupts",
+				uuid = "0feb0dea-4863-06b1-9a3a-3c132733ce00",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7551,
+							conditions = 
+							{
+								
+								{
+									"3d4d4992-1eee-cd30-87e5-a333923cc40c",
+									true,
+								},
+								
+								{
+									"6eae6605-05bd-2067-8db6-881c986ede4c",
+									true,
+								},
+							},
+							endIfUsed = true,
+							ignoreWeaveRules = true,
+							name = "Head Graze - Ser Adelphel (target)",
+							targetContentID = 3634,
+							targetType = "ContentID",
+							uuid = "7dbadd51-0676-99dd-b52f-8efd0fc99be3",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7538,
+							conditions = 
+							{
+								
+								{
+									"3d4d4992-1eee-cd30-87e5-a333923cc40c",
+									true,
+								},
+								
+								{
+									"6eae6605-05bd-2067-8db6-881c986ede4c",
+									true,
+								},
+							},
+							endIfUsed = true,
+							ignoreWeaveRules = true,
+							name = "Interject - Ser Adelphel (target)",
+							targetContentID = 3634,
+							targetType = "ContentID",
+							uuid = "060f3eb3-7ac8-d928-8853-8e4413b84e1f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventSpellID = 25296,
+							name = "Holiest Hallowing",
+							uuid = "3d4d4992-1eee-cd30-87e5-a333923cc40c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Only when this cast is ticked in the DSR Options window.\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nreturn DSR_DRAWS_WROTH_SETTINGS.interrupt3 == true\n",
+							name = "Cast 3 ticked",
+							uuid = "6eae6605-05bd-2067-8db6-881c986ede4c",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "P1 Interrupts",
+				eventType = 3,
+				mechanicTime = 104.2,
+				name = "[P1] Interrupt Holiest Hallowing 3",
+				timeRange = true,
+				timelineIndex = 18,
+				timerEndOffset = 12,
+				uuid = "3a1ee3bc-6664-8e78-a380-b28f286a6a09",
+				version = 2,
+			},
+		},
+	},
 	[70] = 
 	{
 		
@@ -519,7 +864,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "if eventArgs.entityContentID ~= 11319 then self.used = true return end\nlocal aura = eventArgs.newActiveAura1\nif aura ~= 1119 and aura ~= 1120 then self.used = true return end\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nif boss == nil or boss.pos == nil then self.used = true return end\nlocal nowMs = Now()\nlocal bossX, bossZ = boss.pos.x, boss.pos.z\nlocal iceIn = aura == 1120\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal lines, count, hitAt = {}, 0, nil\nfor _, a in ipairs(Argus.getCurrentAOEs()) do\n    if a.aoeID == 28060 then\n        count = count + 1\n        if a.aoeCastType ~= 2 or a.aoeLength == nil or a.aoeLength <= 0 then self.used = true return end\n        lines[count] = { x = a.x, z = a.z, h = a.heading, r = a.aoeLength }\n        local t = a.startTime + a.duration * 1000.0\n        if hitAt == nil or t < hitAt then hitAt = t end\n    end\nend\nif count < 3 or hitAt == nil then self.used = true return end\nlocal HIT_R = lines[1].r\nfor i = 2, count do\n    if math.abs(lines[i].r - HIT_R) > 0.01 then self.used = true return end\nend\nlocal ARENA_R, STEP = 20.0, 7.0\nlocal WAVES = 5\nlocal firstImpact = hitAt - nowMs + 270.0\nlocal inOutRemaining = hitAt - nowMs - 900.0\nif inOutRemaining <= 0 then self.used = true return end\nlocal waveOffsets, linger = {0, 1860, 3720, 5580, 7330}, 300.0\nlocal channel, height = 7, 0.05\nlocal hits = {}\nfor w = 1, WAVES do hits[w] = {} end\nlocal halfPi = math.pi * 0.5\nfor _, s in ipairs(lines) do\n    hits[1][#hits[1] + 1] = { x = s.x, z = s.z }\n    for w = 2, WAVES do\n        local d = STEP * (w - 1)\n        for b = -1, 1 do\n            local hd = s.h + b * halfPi\n            local x, z = s.x + math.sin(hd) * d, s.z + math.cos(hd) * d\n            local dx, dz = x - CX, z - CZ\n            if dx * dx + dz * dz < (ARENA_R + HIT_R) ^ 2 then\n                hits[w][#hits[w] + 1] = { x = x, z = z }\n            end\n        end\n    end\nend\nlocal function waveTime(w)\n    if w <= 0 then return 0.0 end\n    return firstImpact + waveOffsets[w]\nend\nlocal overlay = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal baseFlags = Argus2.RenderFlags.FLAG_OCCLUSION_BASE | overlay\nlocal cutFlags = Argus2.RenderFlags.FLAG_OCCLUDE | overlay\nlocal base = TensorCore.getCachedFlatDrawer(0x5500FF00, 0x5500FF00, 0x5500FF00, 0xFFFFFFFF, 2, channel, baseFlags)\nbase:setHeightOffset(height)\nbase:addTimedCircle(waveTime(WAVES) + linger, CX, CY, CZ, ARENA_R, 0, false, true, baseFlags)\nlocal cut = TensorCore.getStaticFlatDrawer(0x00000000, 0.0, channel, cutFlags)\ncut:setHeightOffset(height)\nif iceIn then\n    cut:addTimedDonut(inOutRemaining + linger, bossX, CY, bossZ, 8.0, ARENA_R, 0, false, true, cutFlags)\nelse\n    cut:addTimedCircle(inOutRemaining + linger, bossX, CY, bossZ, 8.0, 0, false, true, cutFlags)\nend\nfor w = 1, WAVES do\n    local startMs = waveTime(w - 1)\n    local duration = waveTime(w) - startMs + linger\n    for _, p in ipairs(hits[w]) do\n        cut:addTimedCircle(duration, p.x, CY, p.z, HIT_R, startMs, false, true, cutFlags)\n    end\nend\nself.used = true\n",
+							actionLua = "if eventArgs.entityContentID ~= 11319 then self.used = true return end\nlocal aura = eventArgs.newActiveAura1\nif aura ~= 1119 and aura ~= 1120 then self.used = true return end\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nif boss == nil or boss.pos == nil then self.used = true return end\nlocal nowMs = Now()\nlocal bossX, bossZ = boss.pos.x, boss.pos.z\nlocal iceIn = aura == 1120\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal lines, count, hitAt = {}, 0, nil\nfor _, a in ipairs(Argus.getCurrentAOEs()) do\n    if a.aoeID == 28060 then\n        count = count + 1\n        if a.aoeCastType ~= 2 or a.aoeLength == nil or a.aoeLength <= 0 then self.used = true return end\n        lines[count] = { x = a.x, z = a.z, h = a.heading, r = a.aoeLength }\n        local t = a.startTime + a.duration * 1000.0\n        if hitAt == nil or t < hitAt then hitAt = t end\n    end\nend\nif count < 3 or hitAt == nil then self.used = true return end\nlocal HIT_R = lines[1].r\nfor i = 2, count do\n    if math.abs(lines[i].r - HIT_R) > 0.01 then self.used = true return end\nend\nlocal ARENA_R, STEP = 20.0, 7.0\nlocal WAVES = 5\nlocal firstImpact = hitAt - nowMs + 270.0\nlocal inOutRemaining = hitAt - nowMs - 900.0\nif inOutRemaining <= 0 then self.used = true return end\nlocal waveOffsets, linger = {0, 1860, 3720, 5580, 7330}, 300.0\nlocal channel, height = 7, 0.05\nlocal hits = {}\nfor w = 1, WAVES do hits[w] = {} end\nlocal halfPi = math.pi * 0.5\nfor _, s in ipairs(lines) do\n    hits[1][#hits[1] + 1] = { x = s.x, z = s.z }\n    for w = 2, WAVES do\n        local d = STEP * (w - 1)\n        for b = -1, 1 do\n            local hd = s.h + b * halfPi\n            local x, z = s.x + math.sin(hd) * d, s.z + math.cos(hd) * d\n            local dx, dz = x - CX, z - CZ\n            if dx * dx + dz * dz < (ARENA_R + HIT_R) ^ 2 then\n                hits[w][#hits[w] + 1] = { x = x, z = z }\n            end\n        end\n    end\nend\nlocal function waveTime(w)\n    if w <= 0 then return 0.0 end\n    return firstImpact + waveOffsets[w]\nend\nlocal overlay = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal baseFlags = Argus2.RenderFlags.FLAG_OCCLUSION_BASE | overlay\nlocal cutFlags = Argus2.RenderFlags.FLAG_OCCLUDE | overlay\nlocal base = TensorCore.getCachedFlatDrawer(0x5500FF00, 0x5500FF00, 0x5500FF00, 0xFFFFFFFF, 2, channel, baseFlags)\nbase:setHeightOffset(height)\nbase:addTimedCircle(waveTime(WAVES) + linger, CX, CY, CZ, ARENA_R, 0, false, true, baseFlags)\nlocal cut = TensorCore.getStaticFlatDrawer(0x00000000, 0.0, channel, cutFlags)\ncut:setHeightOffset(height)\nif iceIn then\n    cut:addTimedDonut(inOutRemaining + linger, bossX, CY, bossZ, 8.0, ARENA_R, 0, false, true, cutFlags)\nelse\n    cut:addTimedCircle(inOutRemaining + linger, bossX, CY, bossZ, 8.0, 0, false, true, cutFlags)\nend\nfor w = 1, WAVES do\n    local startMs = waveTime(w - 1)\n    local duration = waveTime(w) - startMs + linger\n    for _, p in ipairs(hits[w]) do\n        cut:addTimedCircle(duration, p.x, CY, p.z, HIT_R, startMs, false, true, cutFlags)\n    end\nend\n-- Keep this set's waves for the P7 Exaflare guide arrow.\nDSR_DRAWS_EXA = { endAt = nowMs + waveTime(WAVES) + linger, r = HIT_R, arena = ARENA_R, cx = CX, cz = CZ, waves = {},\n    inout = { ice = iceIn, x = bossX, z = bossZ, untilAt = nowMs + inOutRemaining } }\nfor w = 1, WAVES do DSR_DRAWS_EXA.waves[w] = { at = nowMs + waveTime(w), pts = hits[w] } end\nself.used = true\n",
 							conditions = 
 							{
 								
@@ -563,6 +908,39 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- P7 Exaflare: arrow from you to the nearest spot that is safe for the next two waves (and the in/out).\nlocal E = DSR_DRAWS_EXA\nif E == nil then self.used = true return end\nlocal now = Now()\nif now >= E.endAt then self.used = true return end\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nif DSR_DRAWS_WROTH_SETTINGS.exaArrow == false then self.used = true return end\nlocal p = TensorCore.mGetPlayer()\nif p == nil or p.pos == nil then self.used = true return end\nif E.cache == nil or now - E.cache.t >= 100 then\n    local upcoming = {}\n    for _, w in ipairs(E.waves) do\n        if w.at + 300 > now then\n            upcoming[#upcoming + 1] = w\n            if #upcoming == 2 then break end\n        end\n    end\n    local R2 = (E.r + 0.5) ^ 2\n    local io = E.inout\n    local ioActive = now < io.untilAt\n    local function safe(x, z, n)\n        if ioActive then\n            local dx, dz = x - io.x, z - io.z\n            local d2 = dx * dx + dz * dz\n            if io.ice then\n                if d2 > 7.5 * 7.5 then return false end\n            elseif d2 < 8.5 * 8.5 then return false end\n        end\n        for k = 1, n do\n            local w = upcoming[k]\n            if w then\n                for _, q in ipairs(w.pts) do\n                    local dx, dz = x - q.x, z - q.z\n                    if dx * dx + dz * dz < R2 then return false end\n                end\n            end\n        end\n        return true\n    end\n    local lim = E.arena - 0.5\n    local best, bestD\n    for n = 2, 1, -1 do\n        for gx = -19, 19 do\n            for gz = -19, 19 do\n                if gx * gx + gz * gz <= lim * lim then\n                    local x, z = E.cx + gx, E.cz + gz\n                    if safe(x, z, n) then\n                        local dx, dz = x - p.pos.x, z - p.pos.z\n                        local d = dx * dx + dz * dz\n                        if bestD == nil or d < bestD then best, bestD = { x = x, z = z }, d end\n                    end\n                end\n            end\n        end\n        if best then break end\n    end\n    E.cache = { t = now, spot = best }\nend\nlocal spot = E.cache.spot\nif spot then\n    local flags = Argus2.RenderFlags.FLAG_RENDER_OVERLAY + Argus2.RenderFlags.FLAG_WARP_TERRAIN\n    local drawer = TensorCore.getStaticDrawer(0xFF33FF33, 2, 0, flags)\n    local y = p.pos.y + 0.12\n    drawer:addCircle(spot.x, y, spot.z, 0.6, false, flags)\n    local dx, dz = spot.x - p.pos.x, spot.z - p.pos.z\n    local d = math.sqrt(dx * dx + dz * dz)\n    if d > 0.6 then\n        local heading = TensorCore.getHeadingToTarget(p.pos, { x = spot.x, y = p.pos.y, z = spot.z })\n        drawer:addArrow(p.pos.x, y, p.pos.z, heading, math.max(0.1, d - 1.3), 0.6, 1.3, 1.2, false, flags)\n    end\nend\nself.used = true\n",
+							name = "Guide arrow",
+							uuid = "0001502b-321c-c831-b5d1-62913a0fcf04",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 13,
+				mechanicTime = 1553,
+				name = "[Draw] P7 Exaflare Guide Arrow 1",
+				timeRange = true,
+				timelineIndex = 244,
+				timerEndOffset = 15,
+				timerStartOffset = -12,
+				uuid = "c05c4a9c-de09-0318-af44-47f3496dbd09",
+				version = 2,
+			},
+		},
 	},
 	[257] = 
 	{
@@ -587,7 +965,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "if eventArgs.entityContentID ~= 11319 then self.used = true return end\nlocal aura = eventArgs.newActiveAura1\nif aura ~= 1119 and aura ~= 1120 then self.used = true return end\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nif boss == nil or boss.pos == nil then self.used = true return end\nlocal nowMs = Now()\nlocal bossX, bossZ = boss.pos.x, boss.pos.z\nlocal iceIn = aura == 1120\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal lines, count, hitAt = {}, 0, nil\nfor _, a in ipairs(Argus.getCurrentAOEs()) do\n    if a.aoeID == 28060 then\n        count = count + 1\n        if a.aoeCastType ~= 2 or a.aoeLength == nil or a.aoeLength <= 0 then self.used = true return end\n        lines[count] = { x = a.x, z = a.z, h = a.heading, r = a.aoeLength }\n        local t = a.startTime + a.duration * 1000.0\n        if hitAt == nil or t < hitAt then hitAt = t end\n    end\nend\nif count < 3 or hitAt == nil then self.used = true return end\nlocal HIT_R = lines[1].r\nfor i = 2, count do\n    if math.abs(lines[i].r - HIT_R) > 0.01 then self.used = true return end\nend\nlocal ARENA_R, STEP = 20.0, 7.0\nlocal WAVES = 5\nlocal firstImpact = hitAt - nowMs + 270.0\nlocal inOutRemaining = hitAt - nowMs - 900.0\nif inOutRemaining <= 0 then self.used = true return end\nlocal waveOffsets, linger = {0, 1860, 3720, 5580, 7330}, 300.0\nlocal channel, height = 7, 0.05\nlocal hits = {}\nfor w = 1, WAVES do hits[w] = {} end\nlocal halfPi = math.pi * 0.5\nfor _, s in ipairs(lines) do\n    hits[1][#hits[1] + 1] = { x = s.x, z = s.z }\n    for w = 2, WAVES do\n        local d = STEP * (w - 1)\n        for b = -1, 1 do\n            local hd = s.h + b * halfPi\n            local x, z = s.x + math.sin(hd) * d, s.z + math.cos(hd) * d\n            local dx, dz = x - CX, z - CZ\n            if dx * dx + dz * dz < (ARENA_R + HIT_R) ^ 2 then\n                hits[w][#hits[w] + 1] = { x = x, z = z }\n            end\n        end\n    end\nend\nlocal function waveTime(w)\n    if w <= 0 then return 0.0 end\n    return firstImpact + waveOffsets[w]\nend\nlocal overlay = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal baseFlags = Argus2.RenderFlags.FLAG_OCCLUSION_BASE | overlay\nlocal cutFlags = Argus2.RenderFlags.FLAG_OCCLUDE | overlay\nlocal base = TensorCore.getCachedFlatDrawer(0x5500FF00, 0x5500FF00, 0x5500FF00, 0xFFFFFFFF, 2, channel, baseFlags)\nbase:setHeightOffset(height)\nbase:addTimedCircle(waveTime(WAVES) + linger, CX, CY, CZ, ARENA_R, 0, false, true, baseFlags)\nlocal cut = TensorCore.getStaticFlatDrawer(0x00000000, 0.0, channel, cutFlags)\ncut:setHeightOffset(height)\nif iceIn then\n    cut:addTimedDonut(inOutRemaining + linger, bossX, CY, bossZ, 8.0, ARENA_R, 0, false, true, cutFlags)\nelse\n    cut:addTimedCircle(inOutRemaining + linger, bossX, CY, bossZ, 8.0, 0, false, true, cutFlags)\nend\nfor w = 1, WAVES do\n    local startMs = waveTime(w - 1)\n    local duration = waveTime(w) - startMs + linger\n    for _, p in ipairs(hits[w]) do\n        cut:addTimedCircle(duration, p.x, CY, p.z, HIT_R, startMs, false, true, cutFlags)\n    end\nend\nself.used = true\n",
+							actionLua = "if eventArgs.entityContentID ~= 11319 then self.used = true return end\nlocal aura = eventArgs.newActiveAura1\nif aura ~= 1119 and aura ~= 1120 then self.used = true return end\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nif boss == nil or boss.pos == nil then self.used = true return end\nlocal nowMs = Now()\nlocal bossX, bossZ = boss.pos.x, boss.pos.z\nlocal iceIn = aura == 1120\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal lines, count, hitAt = {}, 0, nil\nfor _, a in ipairs(Argus.getCurrentAOEs()) do\n    if a.aoeID == 28060 then\n        count = count + 1\n        if a.aoeCastType ~= 2 or a.aoeLength == nil or a.aoeLength <= 0 then self.used = true return end\n        lines[count] = { x = a.x, z = a.z, h = a.heading, r = a.aoeLength }\n        local t = a.startTime + a.duration * 1000.0\n        if hitAt == nil or t < hitAt then hitAt = t end\n    end\nend\nif count < 3 or hitAt == nil then self.used = true return end\nlocal HIT_R = lines[1].r\nfor i = 2, count do\n    if math.abs(lines[i].r - HIT_R) > 0.01 then self.used = true return end\nend\nlocal ARENA_R, STEP = 20.0, 7.0\nlocal WAVES = 5\nlocal firstImpact = hitAt - nowMs + 270.0\nlocal inOutRemaining = hitAt - nowMs - 900.0\nif inOutRemaining <= 0 then self.used = true return end\nlocal waveOffsets, linger = {0, 1860, 3720, 5580, 7330}, 300.0\nlocal channel, height = 7, 0.05\nlocal hits = {}\nfor w = 1, WAVES do hits[w] = {} end\nlocal halfPi = math.pi * 0.5\nfor _, s in ipairs(lines) do\n    hits[1][#hits[1] + 1] = { x = s.x, z = s.z }\n    for w = 2, WAVES do\n        local d = STEP * (w - 1)\n        for b = -1, 1 do\n            local hd = s.h + b * halfPi\n            local x, z = s.x + math.sin(hd) * d, s.z + math.cos(hd) * d\n            local dx, dz = x - CX, z - CZ\n            if dx * dx + dz * dz < (ARENA_R + HIT_R) ^ 2 then\n                hits[w][#hits[w] + 1] = { x = x, z = z }\n            end\n        end\n    end\nend\nlocal function waveTime(w)\n    if w <= 0 then return 0.0 end\n    return firstImpact + waveOffsets[w]\nend\nlocal overlay = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal baseFlags = Argus2.RenderFlags.FLAG_OCCLUSION_BASE | overlay\nlocal cutFlags = Argus2.RenderFlags.FLAG_OCCLUDE | overlay\nlocal base = TensorCore.getCachedFlatDrawer(0x5500FF00, 0x5500FF00, 0x5500FF00, 0xFFFFFFFF, 2, channel, baseFlags)\nbase:setHeightOffset(height)\nbase:addTimedCircle(waveTime(WAVES) + linger, CX, CY, CZ, ARENA_R, 0, false, true, baseFlags)\nlocal cut = TensorCore.getStaticFlatDrawer(0x00000000, 0.0, channel, cutFlags)\ncut:setHeightOffset(height)\nif iceIn then\n    cut:addTimedDonut(inOutRemaining + linger, bossX, CY, bossZ, 8.0, ARENA_R, 0, false, true, cutFlags)\nelse\n    cut:addTimedCircle(inOutRemaining + linger, bossX, CY, bossZ, 8.0, 0, false, true, cutFlags)\nend\nfor w = 1, WAVES do\n    local startMs = waveTime(w - 1)\n    local duration = waveTime(w) - startMs + linger\n    for _, p in ipairs(hits[w]) do\n        cut:addTimedCircle(duration, p.x, CY, p.z, HIT_R, startMs, false, true, cutFlags)\n    end\nend\n-- Keep this set's waves for the P7 Exaflare guide arrow.\nDSR_DRAWS_EXA = { endAt = nowMs + waveTime(WAVES) + linger, r = HIT_R, arena = ARENA_R, cx = CX, cz = CZ, waves = {},\n    inout = { ice = iceIn, x = bossX, z = bossZ, untilAt = nowMs + inOutRemaining } }\nfor w = 1, WAVES do DSR_DRAWS_EXA.waves[w] = { at = nowMs + waveTime(w), pts = hits[w] } end\nself.used = true\n",
 							conditions = 
 							{
 								
@@ -631,6 +1009,39 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- P7 Exaflare: arrow from you to the nearest spot that is safe for the next two waves (and the in/out).\nlocal E = DSR_DRAWS_EXA\nif E == nil then self.used = true return end\nlocal now = Now()\nif now >= E.endAt then self.used = true return end\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nif DSR_DRAWS_WROTH_SETTINGS.exaArrow == false then self.used = true return end\nlocal p = TensorCore.mGetPlayer()\nif p == nil or p.pos == nil then self.used = true return end\nif E.cache == nil or now - E.cache.t >= 100 then\n    local upcoming = {}\n    for _, w in ipairs(E.waves) do\n        if w.at + 300 > now then\n            upcoming[#upcoming + 1] = w\n            if #upcoming == 2 then break end\n        end\n    end\n    local R2 = (E.r + 0.5) ^ 2\n    local io = E.inout\n    local ioActive = now < io.untilAt\n    local function safe(x, z, n)\n        if ioActive then\n            local dx, dz = x - io.x, z - io.z\n            local d2 = dx * dx + dz * dz\n            if io.ice then\n                if d2 > 7.5 * 7.5 then return false end\n            elseif d2 < 8.5 * 8.5 then return false end\n        end\n        for k = 1, n do\n            local w = upcoming[k]\n            if w then\n                for _, q in ipairs(w.pts) do\n                    local dx, dz = x - q.x, z - q.z\n                    if dx * dx + dz * dz < R2 then return false end\n                end\n            end\n        end\n        return true\n    end\n    local lim = E.arena - 0.5\n    local best, bestD\n    for n = 2, 1, -1 do\n        for gx = -19, 19 do\n            for gz = -19, 19 do\n                if gx * gx + gz * gz <= lim * lim then\n                    local x, z = E.cx + gx, E.cz + gz\n                    if safe(x, z, n) then\n                        local dx, dz = x - p.pos.x, z - p.pos.z\n                        local d = dx * dx + dz * dz\n                        if bestD == nil or d < bestD then best, bestD = { x = x, z = z }, d end\n                    end\n                end\n            end\n        end\n        if best then break end\n    end\n    E.cache = { t = now, spot = best }\nend\nlocal spot = E.cache.spot\nif spot then\n    local flags = Argus2.RenderFlags.FLAG_RENDER_OVERLAY + Argus2.RenderFlags.FLAG_WARP_TERRAIN\n    local drawer = TensorCore.getStaticDrawer(0xFF33FF33, 2, 0, flags)\n    local y = p.pos.y + 0.12\n    drawer:addCircle(spot.x, y, spot.z, 0.6, false, flags)\n    local dx, dz = spot.x - p.pos.x, spot.z - p.pos.z\n    local d = math.sqrt(dx * dx + dz * dz)\n    if d > 0.6 then\n        local heading = TensorCore.getHeadingToTarget(p.pos, { x = spot.x, y = p.pos.y, z = spot.z })\n        drawer:addArrow(p.pos.x, y, p.pos.z, heading, math.max(0.1, d - 1.3), 0.6, 1.3, 1.2, false, flags)\n    end\nend\nself.used = true\n",
+							name = "Guide arrow",
+							uuid = "3520f6b6-7123-11b1-b70b-a1dc46199f52",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 13,
+				mechanicTime = 1632,
+				name = "[Draw] P7 Exaflare Guide Arrow 2",
+				timeRange = true,
+				timelineIndex = 257,
+				timerEndOffset = 15,
+				timerStartOffset = -12,
+				uuid = "e84df7a1-0bf5-22ae-a528-7813b0e2026b",
+				version = 2,
+			},
+		},
 	},
 	[270] = 
 	{
@@ -655,7 +1066,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "if eventArgs.entityContentID ~= 11319 then self.used = true return end\nlocal aura = eventArgs.newActiveAura1\nif aura ~= 1119 and aura ~= 1120 then self.used = true return end\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nif boss == nil or boss.pos == nil then self.used = true return end\nlocal nowMs = Now()\nlocal bossX, bossZ = boss.pos.x, boss.pos.z\nlocal iceIn = aura == 1120\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal lines, count, hitAt = {}, 0, nil\nfor _, a in ipairs(Argus.getCurrentAOEs()) do\n    if a.aoeID == 28060 then\n        count = count + 1\n        if a.aoeCastType ~= 2 or a.aoeLength == nil or a.aoeLength <= 0 then self.used = true return end\n        lines[count] = { x = a.x, z = a.z, h = a.heading, r = a.aoeLength }\n        local t = a.startTime + a.duration * 1000.0\n        if hitAt == nil or t < hitAt then hitAt = t end\n    end\nend\nif count < 3 or hitAt == nil then self.used = true return end\nlocal HIT_R = lines[1].r\nfor i = 2, count do\n    if math.abs(lines[i].r - HIT_R) > 0.01 then self.used = true return end\nend\nlocal ARENA_R, STEP = 20.0, 7.0\nlocal WAVES = 5\nlocal firstImpact = hitAt - nowMs + 270.0\nlocal inOutRemaining = hitAt - nowMs - 900.0\nif inOutRemaining <= 0 then self.used = true return end\nlocal waveOffsets, linger = {0, 1860, 3720, 5580, 7330}, 300.0\nlocal channel, height = 7, 0.05\nlocal hits = {}\nfor w = 1, WAVES do hits[w] = {} end\nlocal halfPi = math.pi * 0.5\nfor _, s in ipairs(lines) do\n    hits[1][#hits[1] + 1] = { x = s.x, z = s.z }\n    for w = 2, WAVES do\n        local d = STEP * (w - 1)\n        for b = -1, 1 do\n            local hd = s.h + b * halfPi\n            local x, z = s.x + math.sin(hd) * d, s.z + math.cos(hd) * d\n            local dx, dz = x - CX, z - CZ\n            if dx * dx + dz * dz < (ARENA_R + HIT_R) ^ 2 then\n                hits[w][#hits[w] + 1] = { x = x, z = z }\n            end\n        end\n    end\nend\nlocal function waveTime(w)\n    if w <= 0 then return 0.0 end\n    return firstImpact + waveOffsets[w]\nend\nlocal overlay = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal baseFlags = Argus2.RenderFlags.FLAG_OCCLUSION_BASE | overlay\nlocal cutFlags = Argus2.RenderFlags.FLAG_OCCLUDE | overlay\nlocal base = TensorCore.getCachedFlatDrawer(0x5500FF00, 0x5500FF00, 0x5500FF00, 0xFFFFFFFF, 2, channel, baseFlags)\nbase:setHeightOffset(height)\nbase:addTimedCircle(waveTime(WAVES) + linger, CX, CY, CZ, ARENA_R, 0, false, true, baseFlags)\nlocal cut = TensorCore.getStaticFlatDrawer(0x00000000, 0.0, channel, cutFlags)\ncut:setHeightOffset(height)\nif iceIn then\n    cut:addTimedDonut(inOutRemaining + linger, bossX, CY, bossZ, 8.0, ARENA_R, 0, false, true, cutFlags)\nelse\n    cut:addTimedCircle(inOutRemaining + linger, bossX, CY, bossZ, 8.0, 0, false, true, cutFlags)\nend\nfor w = 1, WAVES do\n    local startMs = waveTime(w - 1)\n    local duration = waveTime(w) - startMs + linger\n    for _, p in ipairs(hits[w]) do\n        cut:addTimedCircle(duration, p.x, CY, p.z, HIT_R, startMs, false, true, cutFlags)\n    end\nend\nself.used = true\n",
+							actionLua = "if eventArgs.entityContentID ~= 11319 then self.used = true return end\nlocal aura = eventArgs.newActiveAura1\nif aura ~= 1119 and aura ~= 1120 then self.used = true return end\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nif boss == nil or boss.pos == nil then self.used = true return end\nlocal nowMs = Now()\nlocal bossX, bossZ = boss.pos.x, boss.pos.z\nlocal iceIn = aura == 1120\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal lines, count, hitAt = {}, 0, nil\nfor _, a in ipairs(Argus.getCurrentAOEs()) do\n    if a.aoeID == 28060 then\n        count = count + 1\n        if a.aoeCastType ~= 2 or a.aoeLength == nil or a.aoeLength <= 0 then self.used = true return end\n        lines[count] = { x = a.x, z = a.z, h = a.heading, r = a.aoeLength }\n        local t = a.startTime + a.duration * 1000.0\n        if hitAt == nil or t < hitAt then hitAt = t end\n    end\nend\nif count < 3 or hitAt == nil then self.used = true return end\nlocal HIT_R = lines[1].r\nfor i = 2, count do\n    if math.abs(lines[i].r - HIT_R) > 0.01 then self.used = true return end\nend\nlocal ARENA_R, STEP = 20.0, 7.0\nlocal WAVES = 5\nlocal firstImpact = hitAt - nowMs + 270.0\nlocal inOutRemaining = hitAt - nowMs - 900.0\nif inOutRemaining <= 0 then self.used = true return end\nlocal waveOffsets, linger = {0, 1860, 3720, 5580, 7330}, 300.0\nlocal channel, height = 7, 0.05\nlocal hits = {}\nfor w = 1, WAVES do hits[w] = {} end\nlocal halfPi = math.pi * 0.5\nfor _, s in ipairs(lines) do\n    hits[1][#hits[1] + 1] = { x = s.x, z = s.z }\n    for w = 2, WAVES do\n        local d = STEP * (w - 1)\n        for b = -1, 1 do\n            local hd = s.h + b * halfPi\n            local x, z = s.x + math.sin(hd) * d, s.z + math.cos(hd) * d\n            local dx, dz = x - CX, z - CZ\n            if dx * dx + dz * dz < (ARENA_R + HIT_R) ^ 2 then\n                hits[w][#hits[w] + 1] = { x = x, z = z }\n            end\n        end\n    end\nend\nlocal function waveTime(w)\n    if w <= 0 then return 0.0 end\n    return firstImpact + waveOffsets[w]\nend\nlocal overlay = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal baseFlags = Argus2.RenderFlags.FLAG_OCCLUSION_BASE | overlay\nlocal cutFlags = Argus2.RenderFlags.FLAG_OCCLUDE | overlay\nlocal base = TensorCore.getCachedFlatDrawer(0x5500FF00, 0x5500FF00, 0x5500FF00, 0xFFFFFFFF, 2, channel, baseFlags)\nbase:setHeightOffset(height)\nbase:addTimedCircle(waveTime(WAVES) + linger, CX, CY, CZ, ARENA_R, 0, false, true, baseFlags)\nlocal cut = TensorCore.getStaticFlatDrawer(0x00000000, 0.0, channel, cutFlags)\ncut:setHeightOffset(height)\nif iceIn then\n    cut:addTimedDonut(inOutRemaining + linger, bossX, CY, bossZ, 8.0, ARENA_R, 0, false, true, cutFlags)\nelse\n    cut:addTimedCircle(inOutRemaining + linger, bossX, CY, bossZ, 8.0, 0, false, true, cutFlags)\nend\nfor w = 1, WAVES do\n    local startMs = waveTime(w - 1)\n    local duration = waveTime(w) - startMs + linger\n    for _, p in ipairs(hits[w]) do\n        cut:addTimedCircle(duration, p.x, CY, p.z, HIT_R, startMs, false, true, cutFlags)\n    end\nend\n-- Keep this set's waves for the P7 Exaflare guide arrow.\nDSR_DRAWS_EXA = { endAt = nowMs + waveTime(WAVES) + linger, r = HIT_R, arena = ARENA_R, cx = CX, cz = CZ, waves = {},\n    inout = { ice = iceIn, x = bossX, z = bossZ, untilAt = nowMs + inOutRemaining } }\nfor w = 1, WAVES do DSR_DRAWS_EXA.waves[w] = { at = nowMs + waveTime(w), pts = hits[w] } end\nself.used = true\n",
 							conditions = 
 							{
 								
@@ -696,6 +1107,39 @@ local tbl =
 				timerEndOffset = -2,
 				timerStartOffset = -12,
 				uuid = "05f1fb0d-4e02-0843-bc77-055194b9f8ff",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- P7 Exaflare: arrow from you to the nearest spot that is safe for the next two waves (and the in/out).\nlocal E = DSR_DRAWS_EXA\nif E == nil then self.used = true return end\nlocal now = Now()\nif now >= E.endAt then self.used = true return end\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nif DSR_DRAWS_WROTH_SETTINGS.exaArrow == false then self.used = true return end\nlocal p = TensorCore.mGetPlayer()\nif p == nil or p.pos == nil then self.used = true return end\nif E.cache == nil or now - E.cache.t >= 100 then\n    local upcoming = {}\n    for _, w in ipairs(E.waves) do\n        if w.at + 300 > now then\n            upcoming[#upcoming + 1] = w\n            if #upcoming == 2 then break end\n        end\n    end\n    local R2 = (E.r + 0.5) ^ 2\n    local io = E.inout\n    local ioActive = now < io.untilAt\n    local function safe(x, z, n)\n        if ioActive then\n            local dx, dz = x - io.x, z - io.z\n            local d2 = dx * dx + dz * dz\n            if io.ice then\n                if d2 > 7.5 * 7.5 then return false end\n            elseif d2 < 8.5 * 8.5 then return false end\n        end\n        for k = 1, n do\n            local w = upcoming[k]\n            if w then\n                for _, q in ipairs(w.pts) do\n                    local dx, dz = x - q.x, z - q.z\n                    if dx * dx + dz * dz < R2 then return false end\n                end\n            end\n        end\n        return true\n    end\n    local lim = E.arena - 0.5\n    local best, bestD\n    for n = 2, 1, -1 do\n        for gx = -19, 19 do\n            for gz = -19, 19 do\n                if gx * gx + gz * gz <= lim * lim then\n                    local x, z = E.cx + gx, E.cz + gz\n                    if safe(x, z, n) then\n                        local dx, dz = x - p.pos.x, z - p.pos.z\n                        local d = dx * dx + dz * dz\n                        if bestD == nil or d < bestD then best, bestD = { x = x, z = z }, d end\n                    end\n                end\n            end\n        end\n        if best then break end\n    end\n    E.cache = { t = now, spot = best }\nend\nlocal spot = E.cache.spot\nif spot then\n    local flags = Argus2.RenderFlags.FLAG_RENDER_OVERLAY + Argus2.RenderFlags.FLAG_WARP_TERRAIN\n    local drawer = TensorCore.getStaticDrawer(0xFF33FF33, 2, 0, flags)\n    local y = p.pos.y + 0.12\n    drawer:addCircle(spot.x, y, spot.z, 0.6, false, flags)\n    local dx, dz = spot.x - p.pos.x, spot.z - p.pos.z\n    local d = math.sqrt(dx * dx + dz * dz)\n    if d > 0.6 then\n        local heading = TensorCore.getHeadingToTarget(p.pos, { x = spot.x, y = p.pos.y, z = spot.z })\n        drawer:addArrow(p.pos.x, y, p.pos.z, heading, math.max(0.1, d - 1.3), 0.6, 1.3, 1.2, false, flags)\n    end\nend\nself.used = true\n",
+							name = "Guide arrow",
+							uuid = "e11f5925-e78f-0afd-a343-047196e5ae96",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 13,
+				mechanicTime = 1712,
+				name = "[Draw] P7 Exaflare Guide Arrow 3",
+				timeRange = true,
+				timelineIndex = 270,
+				timerEndOffset = 15,
+				timerStartOffset = -12,
+				uuid = "a93ca69d-920f-90aa-8422-4132313a99ac",
 				version = 2,
 			},
 		},
