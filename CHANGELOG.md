@@ -13,6 +13,9 @@ TEA NAUR DPS Mitigation:
 
 ## 2026-12-06
 
+TOP Draws:
+- Feint: when you are the only melee in the party, you Feint on P1 Stack 1, Hello World, Critical Error, Delta, Omega and Cosmo Dive 2. With two or more melee, your M1/M2 slot decides as before.
+
 DSR Draws (new):
 - Added a DSR profile: P2 Meteor Prey guidance and drop path, P4 red chain circles, P6 Wroth Flames spots with a JP Mana / NA layout choice and Akh Morn puddle side, and P7 exaflare safe spots.
 
