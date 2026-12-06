@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 (3)
+
+DSR Draws:
+- The settings window is now **DSR Options** (was "DSR Wroth Layout"). Your saved Wroth layout carries over.
+- P1: pick which Holiest Hallowing casts you interrupt (1st / 2nd / 3rd) in DSR Options. Head Graze or Interject is used on Ser Adelphel only for the ticked casts.
+- P7: a guide arrow to the nearest spot that is safe for the next two exaflare waves and the in/out. It can be turned off in DSR Options.
+
 ## 2026-12-06 (2)
 
 TEA NAUR Draws:
