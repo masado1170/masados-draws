@@ -396,6 +396,119 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "DPS Mit",
+				name = "Tactician",
+				uuid = "58b817c7-8bd2-88b9-9515-410a3740fc86",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"fe441123-8856-b037-8d00-dc16b4ca5a7d",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "018d6cbd-d32d-4744-ae8b-08c2303d570e",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							name = "R1 slot",
+							uuid = "fe441123-8856-b037-8d00-dc16b4ca5a7d",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "DPS Mit/Tactician",
+				mechanicTime = 39.7,
+				name = "[Mit] R1 Doll Feeds Tactician",
+				timeRange = true,
+				timelineIndex = 9,
+				timerEndOffset = 2.5,
+				timerStartOffset = 0.2,
+				uuid = "2388126c-0544-c4ae-8caa-dc5cd7c95cb0",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"9d4a8ebb-2bf5-bdda-873e-f2435ce73bd0",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							gVarValue = 2,
+							uuid = "24aa5325-f78a-ce97-83cb-d936b2267db2",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							name = "R1 slot",
+							uuid = "9d4a8ebb-2bf5-bdda-873e-f2435ce73bd0",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "DPS Mit/Tactician",
+				mechanicTime = 39.7,
+				name = "[Mit] R1 Doll Feeds Tactician (reset)",
+				timeRange = true,
+				timelineIndex = 9,
+				timerEndOffset = 3.5,
+				timerStartOffset = 2.5,
+				uuid = "a9eaa1b7-44cc-4e06-b6c8-ad4efb3d878d",
+				version = 2,
+			},
+		},
 	},
 	[20] = 
 	{
@@ -923,6 +1036,26 @@ local tbl =
 					{
 						data = 
 						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Addle has to sit on the boss doing the hit. If you're on something else (e.g. Liquid Hand at\n-- Splashes, Cruise Chaser at Water 2), remember it, target the boss, and switch back once Addle is on.\nlocal ROW, CID = \"[Mit] R2 Splashes Addle\", 9211\nlocal cur = Player:GetTarget()\nif cur and cur.contentid == CID then self.used = true return end\nlocal boss\nfor _, e in pairs(TensorCore.entityList(\"contentid=\" .. CID) or {}) do\n    if e and e.targetable and e.hp and (e.hp.current or 0) > 0 then boss = e break end\nend\nif not boss then return end\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then st = { row = ROW, prev = cur and cur.id or 0 }; data.teaAddleRetarget = st end\nlocal now = Now()\nif st.at and now - st.at < 300 then return end\nst.at = now\nPlayer:SetTarget(boss.id)",
+							conditions = 
+							{
+								
+								{
+									"65d997c4-5b3f-ad7d-b327-c5436e357d2e",
+									true,
+								},
+							},
+							name = "Target the boss for Addle",
+							uuid = "0f44cc51-fc82-2643-91f3-00c7b4ce2007",
+							version = 2.1,
+						},
+						inheritedIndex = 1,
+					},
+					
+					{
+						data = 
+						{
 							aType = "ACR",
 							conditions = 
 							{
@@ -945,6 +1078,25 @@ local tbl =
 							gVar = "ACR_RikuPCT3_Hotbar_Addle",
 							uuid = "a7559521-0a2b-1001-a508-55312a041c9c",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting once Addle is on the boss.\nlocal ROW = \"[Mit] R2 Splashes Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\nlocal cur = Player:GetTarget()\nif not (cur and TensorCore.hasBuff(cur, 1203)) then return end -- Addle (1203) not on the boss yet\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"65d997c4-5b3f-ad7d-b327-c5436e357d2e",
+									true,
+								},
+							},
+							name = "Switch back after Addle",
+							uuid = "0de85b40-68f7-e51b-8a61-3708d13c1661",
 							version = 2.1,
 						},
 					},
@@ -1019,6 +1171,25 @@ local tbl =
 							gVarValue = 2,
 							uuid = "e9afb3c7-7e77-963b-8c5b-555dbeb338a4",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting when the Addle window closes (backup).\nlocal ROW = \"[Mit] R2 Splashes Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\n\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"c577c014-39a0-13e0-9f71-928d57f8f33e",
+									true,
+								},
+							},
+							name = "Switch back to the previous target",
+							uuid = "3c7577b2-7a37-ee8b-91eb-b714d959e79d",
 							version = 2.1,
 						},
 					},
@@ -1779,6 +1950,26 @@ local tbl =
 					{
 						data = 
 						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Addle has to sit on the boss doing the hit. If you're on something else (e.g. Liquid Hand at\n-- Splashes, Cruise Chaser at Water 2), remember it, target the boss, and switch back once Addle is on.\nlocal ROW, CID = \"[Mit] R2 Water 2 Addle\", 9216\nlocal cur = Player:GetTarget()\nif cur and cur.contentid == CID then self.used = true return end\nlocal boss\nfor _, e in pairs(TensorCore.entityList(\"contentid=\" .. CID) or {}) do\n    if e and e.targetable and e.hp and (e.hp.current or 0) > 0 then boss = e break end\nend\nif not boss then return end\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then st = { row = ROW, prev = cur and cur.id or 0 }; data.teaAddleRetarget = st end\nlocal now = Now()\nif st.at and now - st.at < 300 then return end\nst.at = now\nPlayer:SetTarget(boss.id)",
+							conditions = 
+							{
+								
+								{
+									"8787fcfd-1a9d-0a23-9c79-8e3a0f8f359a",
+									true,
+								},
+							},
+							name = "Target the boss for Addle",
+							uuid = "fc755bd1-4d62-f90c-b420-b69499e6f7dd",
+							version = 2.1,
+						},
+						inheritedIndex = 1,
+					},
+					
+					{
+						data = 
+						{
 							aType = "ACR",
 							conditions = 
 							{
@@ -1801,6 +1992,25 @@ local tbl =
 							gVar = "ACR_RikuPCT3_Hotbar_Addle",
 							uuid = "67c8af60-1ce1-a6d9-86f4-6e27c1e143dd",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting once Addle is on the boss.\nlocal ROW = \"[Mit] R2 Water 2 Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\nlocal cur = Player:GetTarget()\nif not (cur and TensorCore.hasBuff(cur, 1203)) then return end -- Addle (1203) not on the boss yet\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"8787fcfd-1a9d-0a23-9c79-8e3a0f8f359a",
+									true,
+								},
+							},
+							name = "Switch back after Addle",
+							uuid = "dd76d87e-fc6d-8905-b1bf-13059727624e",
 							version = 2.1,
 						},
 					},
@@ -1875,6 +2085,25 @@ local tbl =
 							gVarValue = 2,
 							uuid = "00ab7421-fabe-9039-a2c5-2bd3210d881e",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting when the Addle window closes (backup).\nlocal ROW = \"[Mit] R2 Water 2 Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\n\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"6b7c6597-7f56-b68e-9697-c30d101e3fcd",
+									true,
+								},
+							},
+							name = "Switch back to the previous target",
+							uuid = "f4612faa-b81c-6fb3-918a-d4bb7079a083",
 							version = 2.1,
 						},
 					},
@@ -1959,8 +2188,8 @@ local tbl =
 				name = "[Mit] R1 Enumeration Tactician",
 				timeRange = true,
 				timelineIndex = 71,
-				timerEndOffset = -1.1,
-				timerStartOffset = -4.2,
+				timerEndOffset = -12.5,
+				timerStartOffset = -14,
 				uuid = "d4ea3f01-143c-fe7a-9d36-0eb9632542e7",
 				version = 2,
 			},
@@ -2011,8 +2240,8 @@ local tbl =
 				name = "[Mit] R1 Enumeration Tactician (reset)",
 				timeRange = true,
 				timelineIndex = 71,
-				timerEndOffset = -0.1,
-				timerStartOffset = -1.1,
+				timerEndOffset = -11.5,
+				timerStartOffset = -12.5,
 				uuid = "126a6080-8341-c7e6-8368-e049543e3957",
 				version = 2,
 			},
@@ -2072,8 +2301,8 @@ local tbl =
 				name = "[Mit] R1 Enumeration Troubadour",
 				timeRange = true,
 				timelineIndex = 71,
-				timerEndOffset = -1.1,
-				timerStartOffset = -4.2,
+				timerEndOffset = -12.5,
+				timerStartOffset = -14,
 				uuid = "be8d4bd9-bad8-ffed-8a4e-ecd09ca33ee4",
 				version = 2,
 			},
@@ -2124,8 +2353,8 @@ local tbl =
 				name = "[Mit] R1 Enumeration Troubadour (reset)",
 				timeRange = true,
 				timelineIndex = 71,
-				timerEndOffset = -0.1,
-				timerStartOffset = -1.1,
+				timerEndOffset = -11.5,
+				timerStartOffset = -12.5,
 				uuid = "1ee8d6fc-405e-8df7-ae14-665221bef124",
 				version = 2,
 			},
@@ -2185,8 +2414,8 @@ local tbl =
 				name = "[Mit] R1 Enumeration Shield Samba",
 				timeRange = true,
 				timelineIndex = 71,
-				timerEndOffset = -1.1,
-				timerStartOffset = -4.2,
+				timerEndOffset = -12.5,
+				timerStartOffset = -14,
 				uuid = "a193011c-8efd-5a2b-886d-155c39408cce",
 				version = 2,
 			},
@@ -2237,8 +2466,8 @@ local tbl =
 				name = "[Mit] R1 Enumeration Shield Samba (reset)",
 				timeRange = true,
 				timelineIndex = 71,
-				timerEndOffset = -0.1,
-				timerStartOffset = -1.1,
+				timerEndOffset = -11.5,
+				timerStartOffset = -12.5,
 				uuid = "145b197b-761c-f7ad-86d3-ff8f918c1ea4",
 				version = 2,
 			},
@@ -3471,6 +3700,26 @@ local tbl =
 					{
 						data = 
 						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Addle has to sit on the boss doing the hit. If you're on something else (e.g. Liquid Hand at\n-- Splashes, Cruise Chaser at Water 2), remember it, target the boss, and switch back once Addle is on.\nlocal ROW, CID = \"[Mit] R2 Mega Holy Addle\", 9220\nlocal cur = Player:GetTarget()\nif cur and cur.contentid == CID then self.used = true return end\nlocal boss\nfor _, e in pairs(TensorCore.entityList(\"contentid=\" .. CID) or {}) do\n    if e and e.targetable and e.hp and (e.hp.current or 0) > 0 then boss = e break end\nend\nif not boss then return end\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then st = { row = ROW, prev = cur and cur.id or 0 }; data.teaAddleRetarget = st end\nlocal now = Now()\nif st.at and now - st.at < 300 then return end\nst.at = now\nPlayer:SetTarget(boss.id)",
+							conditions = 
+							{
+								
+								{
+									"69d0f296-5578-2bb9-8187-065fad66427d",
+									true,
+								},
+							},
+							name = "Target the boss for Addle",
+							uuid = "97e4ede1-1f4e-c646-8944-c3b6495f8c26",
+							version = 2.1,
+						},
+						inheritedIndex = 1,
+					},
+					
+					{
+						data = 
+						{
 							aType = "ACR",
 							conditions = 
 							{
@@ -3493,6 +3742,25 @@ local tbl =
 							gVar = "ACR_RikuPCT3_Hotbar_Addle",
 							uuid = "d4ae96d9-26a1-8b7f-a9d7-db4636563036",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting once Addle is on the boss.\nlocal ROW = \"[Mit] R2 Mega Holy Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\nlocal cur = Player:GetTarget()\nif not (cur and TensorCore.hasBuff(cur, 1203)) then return end -- Addle (1203) not on the boss yet\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"69d0f296-5578-2bb9-8187-065fad66427d",
+									true,
+								},
+							},
+							name = "Switch back after Addle",
+							uuid = "2deb08ee-ecfc-fdb1-9b89-4fb7d4962a4c",
 							version = 2.1,
 						},
 					},
@@ -3567,6 +3835,25 @@ local tbl =
 							gVarValue = 2,
 							uuid = "fcc8596d-3207-3aee-991f-c7cc0139c7b7",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting when the Addle window closes (backup).\nlocal ROW = \"[Mit] R2 Mega Holy Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\n\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"16a14d62-6d3c-6cbd-a098-61ca89a92be9",
+									true,
+								},
+							},
+							name = "Switch back to the previous target",
+							uuid = "fb57d651-b9a7-fb53-a163-f1c1ac4f0d0e",
 							version = 2.1,
 						},
 					},
@@ -4777,6 +5064,26 @@ local tbl =
 					{
 						data = 
 						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Addle has to sit on the boss doing the hit. If you're on something else (e.g. Liquid Hand at\n-- Splashes, Cruise Chaser at Water 2), remember it, target the boss, and switch back once Addle is on.\nlocal ROW, CID = \"[Mit] R2 Optical Sight Addle\", 9042\nlocal cur = Player:GetTarget()\nif cur and cur.contentid == CID then self.used = true return end\nlocal boss\nfor _, e in pairs(TensorCore.entityList(\"contentid=\" .. CID) or {}) do\n    if e and e.targetable and e.hp and (e.hp.current or 0) > 0 then boss = e break end\nend\nif not boss then return end\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then st = { row = ROW, prev = cur and cur.id or 0 }; data.teaAddleRetarget = st end\nlocal now = Now()\nif st.at and now - st.at < 300 then return end\nst.at = now\nPlayer:SetTarget(boss.id)",
+							conditions = 
+							{
+								
+								{
+									"a5993424-0248-7f60-a666-4b3d7c008429",
+									true,
+								},
+							},
+							name = "Target the boss for Addle",
+							uuid = "fbf3d55a-b77c-0117-96d9-04bfb7541388",
+							version = 2.1,
+						},
+						inheritedIndex = 1,
+					},
+					
+					{
+						data = 
+						{
 							aType = "ACR",
 							conditions = 
 							{
@@ -4799,6 +5106,25 @@ local tbl =
 							gVar = "ACR_RikuPCT3_Hotbar_Addle",
 							uuid = "6d2463e3-ca32-7e36-a2d6-ae03fc7b7072",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting once Addle is on the boss.\nlocal ROW = \"[Mit] R2 Optical Sight Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\nlocal cur = Player:GetTarget()\nif not (cur and TensorCore.hasBuff(cur, 1203)) then return end -- Addle (1203) not on the boss yet\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"a5993424-0248-7f60-a666-4b3d7c008429",
+									true,
+								},
+							},
+							name = "Switch back after Addle",
+							uuid = "4dc384cb-9f69-4c81-8714-b381a33c8bcd",
 							version = 2.1,
 						},
 					},
@@ -4873,6 +5199,25 @@ local tbl =
 							gVarValue = 2,
 							uuid = "9de7dc9e-eb30-4b65-a5fd-91d9959f11e4",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting when the Addle window closes (backup).\nlocal ROW = \"[Mit] R2 Optical Sight Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\n\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"57b7d723-15ad-eccb-b46d-4bd2b00dd23d",
+									true,
+								},
+							},
+							name = "Switch back to the previous target",
+							uuid = "50384401-72cf-2d40-95b3-b0acdd00b9cf",
 							version = 2.1,
 						},
 					},
@@ -5563,6 +5908,26 @@ local tbl =
 					{
 						data = 
 						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Addle has to sit on the boss doing the hit. If you're on something else (e.g. Liquid Hand at\n-- Splashes, Cruise Chaser at Water 2), remember it, target the boss, and switch back once Addle is on.\nlocal ROW, CID = \"[Mit] R2 Grace 1 Addle\", 9042\nlocal cur = Player:GetTarget()\nif cur and cur.contentid == CID then self.used = true return end\nlocal boss\nfor _, e in pairs(TensorCore.entityList(\"contentid=\" .. CID) or {}) do\n    if e and e.targetable and e.hp and (e.hp.current or 0) > 0 then boss = e break end\nend\nif not boss then return end\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then st = { row = ROW, prev = cur and cur.id or 0 }; data.teaAddleRetarget = st end\nlocal now = Now()\nif st.at and now - st.at < 300 then return end\nst.at = now\nPlayer:SetTarget(boss.id)",
+							conditions = 
+							{
+								
+								{
+									"6b411f11-44e8-7622-b977-d3c226d9ba74",
+									true,
+								},
+							},
+							name = "Target the boss for Addle",
+							uuid = "4b800dc8-160b-1560-b97f-d24491473d31",
+							version = 2.1,
+						},
+						inheritedIndex = 1,
+					},
+					
+					{
+						data = 
+						{
 							aType = "ACR",
 							conditions = 
 							{
@@ -5585,6 +5950,25 @@ local tbl =
 							gVar = "ACR_RikuPCT3_Hotbar_Addle",
 							uuid = "6999e530-8732-9d2f-9b21-3a5b6698ef1d",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting once Addle is on the boss.\nlocal ROW = \"[Mit] R2 Grace 1 Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\nlocal cur = Player:GetTarget()\nif not (cur and TensorCore.hasBuff(cur, 1203)) then return end -- Addle (1203) not on the boss yet\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"6b411f11-44e8-7622-b977-d3c226d9ba74",
+									true,
+								},
+							},
+							name = "Switch back after Addle",
+							uuid = "403b72fa-83fe-ca16-8a88-20a899ae5ed1",
 							version = 2.1,
 						},
 					},
@@ -5630,8 +6014,8 @@ local tbl =
 				name = "[Mit] R2 Grace 1 Addle",
 				timeRange = true,
 				timelineIndex = 203,
-				timerEndOffset = -1.2,
-				timerStartOffset = -3.9,
+				timerEndOffset = -1.2000000476837,
+				timerStartOffset = -3.9000000953674,
 				uuid = "daf5987c-a941-d631-bc00-d18c12508fd2",
 				version = 2,
 			},
@@ -5659,6 +6043,25 @@ local tbl =
 							gVarValue = 2,
 							uuid = "a832cba0-888a-86c9-86ad-b9621f6c9dcc",
 							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [2026-11-13] Switch back to what you were hitting when the Addle window closes (backup).\nlocal ROW = \"[Mit] R2 Grace 1 Addle\"\nlocal st = data.teaAddleRetarget\nif not st or st.row ~= ROW then self.used = true return end\n\nlocal prev = st.prev and st.prev ~= 0 and TensorCore.mGetEntity(st.prev)\nif prev and prev.targetable and prev.hp and (prev.hp.current or 0) > 0 then Player:SetTarget(prev.id) end\ndata.teaAddleRetarget = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"b7c43fd0-cd4d-2c98-a90d-3dd520d1fcd6",
+									true,
+								},
+							},
+							name = "Switch back to the previous target",
+							uuid = "565ff128-b3c9-936d-bb92-298b7ae8d220",
 							version = 2.1,
 						},
 					},
