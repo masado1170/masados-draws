@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07
+
+UCOB NAUR Draws:
+- Tenstrike Trio: the Hatch orb arrow now sends you to the Neurolink you are standing in. Pairs are re-checked until the first Hatch hits, and a second set of Hatch markers becomes the second soakers. The second soaker waits beside the link and comes in from the side.
+- Tenstrike Trio: spread arrows to the raidplan QM spots (L1-L4 / R1-R4) with on-screen text, and Earthshaker spots that never follow another player.
+- Red circles on every Twister in all phases (not only P1).
+- P2 Thunder automarker rebuilt like the TOP one (game marker action, retries, clears its own marks when Thunderstruck drops).
+- Fixed flashing draws from P1 into P2 (Meteor Stream circles, regroup and spread arrows).
+- Added draws ported from LPDU: Flatten countdown, Twister bait spots, Hypernova puddles, Earthshaker cones, Heavensfall preview and dive lanes, Fireball stack arrow, Exaflare "Safe area" mode, Grand Octet dive locks.
 ## 2026-12-06 (3)
 
 DSR Draws:
