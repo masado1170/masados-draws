@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 (2)
+
+UCOB NAUR Draws:
+- DPS Mitigation: the Feint/Addle slot now comes from the Party Roster. M2 uses the Secondary list and every other seat uses the Primary list. The Mitigation slot option is now "Auto (Party Roster)" by default and can still force Primary or Secondary.
+- P4 Adds Megaflare: Addle is no longer used there, so it is off cooldown for Adds Quote 2 and Adds Megaflare 2.
+- Removed the draws ported from LPDU.
+
 ## 2026-12-07
 
 UCOB NAUR Draws:
