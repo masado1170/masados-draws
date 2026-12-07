@@ -8,7 +8,6 @@ UCOB NAUR Draws:
 - Red circles on every Twister in all phases (not only P1).
 - P2 Thunder automarker rebuilt like the TOP one (game marker action, retries, clears its own marks when Thunderstruck drops).
 - Fixed flashing draws from P1 into P2 (Meteor Stream circles, regroup and spread arrows).
-- Added draws ported from LPDU: Flatten countdown, Twister bait spots, Hypernova puddles, Earthshaker cones, Heavensfall preview and dive lanes, Fireball stack arrow, Exaflare "Safe area" mode, Grand Octet dive locks.
 ## 2026-12-06 (3)
 
 DSR Draws:
