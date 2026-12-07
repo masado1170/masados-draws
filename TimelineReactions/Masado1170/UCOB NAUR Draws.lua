@@ -18,6 +18,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "UCOB\\ACR3 optimization UCOB",
+				uuid = "8697aef1-b0d2-9ea5-bf3e-9aeb24632261",
+			},
+			inheritanceRoot = "UCOB\\ACR3 optimization UCOB",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "NAUR Personal Guidance",
 				uuid = "5beca012-20ed-f9b0-a059-f8ee9d4fedee",
 			},
@@ -245,7 +256,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\ndata.ucobLHActualTwin=eventArgs.entityID\nif eventArgs.castPosX==nil or eventArgs.castPosZ==nil then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobLiquidAlert\nif not s or now-s.last>2500 then s={count=0,last=now,puddles={},own=false};data.ucobLiquidAlert=s end\nif now-s.last<150 and s.count>0 then self.used=true return end\ns.count=s.count+1;s.last=now\ns.puddles[#s.puddles+1]={x=eventArgs.castPosX,z=eventArgs.castPosZ,expires=now+30000}\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif p and (p.pos.x-eventArgs.castPosX)^2+(p.pos.z-eventArgs.castPosZ)^2<36 then s.own=true end\nlocal alertEligible\nif not data.ucobP1LHEnded then alertEligible=isFarthest() else alertEligible=R and R.current() and R.mySlot()=='R1' end\nif alertEligible then\n if s.count==1 then AnyoneCore.Shotcall('Liquid Hell, keep moving', not (NAUR_TTS and NAUR_TTS.enabled==false),4,false)\n elseif s.count==5 then AnyoneCore.Shotcall('Last puddle, move clear', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false) end\nend\nself.used=true",
+							actionLua = "local function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\ndata.ucobLHActualTwin=eventArgs.entityID\nif eventArgs.castPosX==nil or eventArgs.castPosZ==nil then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobLiquidAlert\nif not s or now-s.last>2500 then s={count=0,last=now,puddles={},own=false};data.ucobLiquidAlert=s end\nif now-s.last<150 and s.count>0 then self.used=true return end\ns.count=s.count+1;s.last=now\ns.puddles[#s.puddles+1]={x=eventArgs.castPosX,z=eventArgs.castPosZ,expires=now+30000}\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif p and (p.pos.x-eventArgs.castPosX)^2+(p.pos.z-eventArgs.castPosZ)^2<36 then s.own=true end\nlocal alertEligible\nif not data.ucobP1LHEnded then alertEligible=isFarthest() else alertEligible=R and R.current() and R.mySlot()=='R1' end\nif alertEligible then\n if s.count==1 then AnyoneCore.Shotcall('Liquid Hell, keep moving', not (NAUR_TTS and NAUR_TTS.enabled==false),4,false)\n elseif s.count==5 then AnyoneCore.Shotcall('Last puddle, move clear', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false) end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -304,7 +315,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal s=data.ucobOwnFireball\nlocal p=TensorCore.mGetPlayer()\nif not s or not p or Now()>=s.expires or Now()-s.started<2000 then self.used=true return end\nif data.ucobOwnHatchPending and Now()<data.ucobOwnHatchPending then self.used=true return end\nfor _,index in ipairs({22,27,31,36}) do\n local hatch=data['ucobMultiHatch'..index]\n local pair=hatch and hatch.assignments and hatch.assignments[p.id]\n if hatch and Now()-hatch.started<25000 and pair and pair.target==p.id and pair.phase==0 then self.used=true return end\nend\nlocal lh=data.ucobLiquidAlert\nif lh and lh.own and Now()-lh.last<6500 and lh.count<5 then self.used=true return end\nlocal b=TensorCore.mGetEntity(p.targetid)\nif not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then self.used=true return end\nlocal dest={x=b.pos.x-math.sin(b.pos.h)*4,y=b.pos.y,z=b.pos.z-math.cos(b.pos.h)*4}\nif lh then\n for _,q in ipairs(lh.puddles) do\n  if Now()<q.expires and (dest.x-q.x)^2+(dest.z-q.z)^2<36 then self.used=true return end\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal s=data.ucobOwnFireball\nlocal p=TensorCore.mGetPlayer()\nif not s or not p or Now()>=s.expires or Now()-s.started<2000 then self.used=true return end\nif data.ucobOwnHatchPending and Now()<data.ucobOwnHatchPending then self.used=true return end\nfor _,index in ipairs({22,27,31,36}) do\n local hatch=data['ucobMultiHatch'..index]\n local pair=hatch and hatch.assignments and hatch.assignments[p.id]\n if hatch and Now()-hatch.started<25000 and pair and pair.target==p.id and pair.phase==0 then self.used=true return end\nend\nlocal lh=data.ucobLiquidAlert\nif lh and lh.own and Now()-lh.last<6500 and lh.count<5 then self.used=true return end\nlocal b=TensorCore.mGetEntity(p.targetid)\nif not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then self.used=true return end\nlocal dest={x=b.pos.x-math.sin(b.pos.h)*4,y=b.pos.y,z=b.pos.z-math.cos(b.pos.h)*4}\nif lh then\n for _,q in ipairs(lh.puddles) do\n  if Now()<q.expires and (dest.x-q.x)^2+(dest.z-q.z)^2<36 then self.used=true return end\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P1 Fireball - Delayed personal regroup arrow",
 							uuid = "4fb877f7-5e51-90a4-b310-b115cc4d5d28",
 							version = 2.1,
@@ -616,6 +627,70 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "bd0839c8-5e5a-168b-b107-b8ec6ab0e326",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local timer = data.ucobPersonalTwister\nif timer and timer.uuid then AnyoneCore.removeTimedWorldText(timer.uuid) end\ndata.ucobPersonalTwister = nil\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"05f922a5-2d9d-62be-9f84-7da591c6ab5d",
+									true,
+								},
+							},
+							name = "Personal Twister - Clear on resolution",
+							uuid = "c71cd8b8-4e15-bb9d-bca1-133a1a674380",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local timer=data.ucobPersonalTwister\nreturn timer ~= nil and timer.source == eventArgs.entityID and (eventArgs.spellID == 9898 or eventArgs.spellID == 9906)",
+							dequeueIfLuaFalse = true,
+							name = "Personal Twister - Clear on resolution",
+							uuid = "05f922a5-2d9d-62be-9f84-7da591c6ab5d",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 7,
+				name = "[NAUR] Personal Twister - Clear on resolution",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 977,
+				timerStartOffset = -7,
+				uuid = "a6baa99f-794e-78c8-9d04-dafdcf241009",
+				version = 2,
+			},
+		},
 	},
 	[3] = 
 	{
@@ -697,6 +772,353 @@ local tbl =
 				timerEndOffset = 187,
 				timerStartOffset = -13.10000038147,
 				uuid = "dffcc928-6672-446f-8f15-1b7c0ed97075",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [NAUR] All Twisters (2026-12-02): same red circle as the P1 opening Twister, for every Twister in the fight\n-- (P1, Quickmarch, Heavensfall, Grand Octet, P4). Same spawn event in every phase (checked in a pull log).\nlocal e=eventArgs\nif not e.entityID or type(e.x)~=\"number\" or type(e.z)~=\"number\" then return end\nlocal s=data.ucobAllTwisters\nif not s then s={spots={}} data.ucobAllTwisters=s end\ns.spots[e.entityID]={x=e.x,y=e.y or 0,z=e.z,expires=Now()+4500}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"fc069c97-329a-264b-88f9-375874096b37",
+									true,
+								},
+							},
+							name = "Capture twister",
+							uuid = "bc8a76fe-3673-8483-a516-a698ed6083f6",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e=eventArgs\nreturn e.entityContentID==2001168 and e.keyID==2001168 and e.type==7 and e.flags==5 and e.state==4",
+							dequeueIfLuaFalse = true,
+							name = "Twister ground effect",
+							uuid = "fc069c97-329a-264b-88f9-375874096b37",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 29,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[NAUR] All Twisters - Capture spawned twisters",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 1440,
+				timerStartOffset = -15,
+				uuid = "b2213a11-1aa4-55a9-beed-66e00b77b436",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobAllTwisters\nlocal entity=TensorCore.mGetEntity(eventArgs.entityID)\nlocal pos=entity and entity.pos\nif not s or not pos then return end\nfor id,spot in pairs(s.spots) do\n if (spot.x-pos.x)^2+(spot.z-pos.z)^2<=0.25^2 then s.spots[id]=nil break end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"9a9c0b8b-2d2b-54c5-922f-6934cc801ffa",
+									true,
+								},
+							},
+							name = "Remove twister",
+							uuid = "f4431e2e-db12-7918-96e3-601f5910e9f5",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 1482 and eventArgs.spellID == 9899",
+							dequeueIfLuaFalse = true,
+							name = "Twister went off",
+							uuid = "9a9c0b8b-2d2b-54c5-922f-6934cc801ffa",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[NAUR] All Twisters - Remove triggered twister",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 1440,
+				timerStartOffset = -15,
+				uuid = "51472399-9ce4-fbaa-9d3b-3b024902874b",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobAllTwisters\nif not s or not next(s.spots) then self.used=true return end\nlocal now=Now()\n-- Skip spots the P1 opening / Grand Octet Twister draws already show, so nothing is drawn twice.\nlocal function shown(spot)\n for _,t in ipairs({data.ucobOpeningTwisterDraw,data.ucobOctetTwisterDraw}) do\n  if t and t.spots then\n   for _,o in pairs(t.spots) do\n    if now<(o.expires or 0) and (o.x-spot.x)^2+(o.z-spot.z)^2<0.25 then return true end\n   end\n  end\n end\n return false\nend\nlocal drawer=TensorCore.getStaticDrawer(0x750000FF,2)\nlocal flags=Argus2.RenderFlags.FLAG_WARP_TERRAIN\nfor id,spot in pairs(s.spots) do\n if now>=spot.expires then s.spots[id]=nil\n elseif not shown(spot) then drawer:addCircle(spot.x,spot.y,spot.z,1.25,false,flags) end\nend\nself.used=true",
+							name = "Draw red twister circles",
+							uuid = "1798103c-c342-4941-9322-48fa575e2116",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[NAUR] All Twisters - Red circles",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 1440,
+				timerStartOffset = -15,
+				uuid = "185d2ef6-80fa-f8d3-967f-b6f552c12399",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "ec5984f1-7d92-1dbe-83ec-34e586651eb9",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobOpeningTwisterDraw\nlocal e=eventArgs\nif not s or not e.entityID or type(e.x)~=\"number\" or type(e.y)~=\"number\" or type(e.z)~=\"number\" then return end\ns.previewUntil=nil\ns.spots[e.entityID]={x=e.x,y=e.y,z=e.z,expires=Now()+4500}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"dc538d29-94da-503b-ad17-2fadf97d0b3f",
+									true,
+								},
+							},
+							name = "[LPDU] Opening Twister - Actual ground positions",
+							uuid = "d1e2aab2-c487-acb9-8ba8-8a1c8254ce10",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e=eventArgs\nreturn e.entityContentID==2001168 and e.keyID==2001168 and e.type==7 and e.flags==5 and e.state==4",
+							dequeueIfLuaFalse = true,
+							name = "[LPDU] Opening Twister - Actual ground positions",
+							uuid = "dc538d29-94da-503b-ad17-2fadf97d0b3f",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 29,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[NAUR] Opening Twister - Actual ground positions",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 2,
+				timerStartOffset = -2,
+				uuid = "29e1727b-61d1-373f-825b-e695ab185745",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobOpeningTwisterDraw\nif not s then return end\nlocal now=Now()\nlocal flags=Argus2.RenderFlags.FLAG_WARP_TERRAIN\nif s.previewUntil and now<s.previewUntil then\n -- This is the current bait position, before the server confirms a spawn.\n local player=TensorCore.mGetPlayer()\n if player and player.alive and player.pos then\n  local p=player.pos\n  TensorCore.getStaticDrawer(0x507080FF,2):addCircle(p.x,p.y,p.z,1.25,false,flags)\n end\nend\nif next(s.spots) then\n local drawer=TensorCore.getStaticDrawer(0x750000FF,2)\n for id,spot in pairs(s.spots) do\n  if now<spot.expires then\n   drawer:addCircle(spot.x,spot.y,spot.z,1.25,false,flags)\n  else\n   s.spots[id]=nil\n  end\n end\nend\nself.used=true",
+							name = "[LPDU] Opening Twister - Bait and locked circles",
+							uuid = "54f4d37e-f162-9afb-99a4-89a25d481a83",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[NAUR] Opening Twister - Bait and locked circles",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 6,
+				timerStartOffset = -4,
+				uuid = "76b9dbf3-9d67-8183-b674-db771853497d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobOpeningTwisterDraw\nlocal entity=TensorCore.mGetEntity(eventArgs.entityID)\nlocal pos=entity and entity.pos\nif not s or not pos then return end\nfor id,spot in pairs(s.spots) do\n if (spot.x-pos.x)^2+(spot.z-pos.z)^2<=0.25^2 then s.spots[id]=nil; break end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"7a6a6750-70f3-4044-8cbe-5744fe8310b4",
+									true,
+								},
+							},
+							name = "[LPDU] Opening Twister - Remove triggered circle",
+							uuid = "2862b460-3c95-35fc-8988-0de9b24b5007",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 1482 and eventArgs.spellID == 9899",
+							dequeueIfLuaFalse = true,
+							name = "[LPDU] Opening Twister - Remove triggered circle",
+							uuid = "7a6a6750-70f3-4044-8cbe-5744fe8310b4",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[NAUR] Opening Twister - Remove triggered circle",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 6,
+				timerStartOffset = -2,
+				uuid = "9b7b0c3b-2bf4-6adb-bcc6-7c72d2c1aef9",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local duration=(eventArgs.channelTimeMax or 0)*1000\nif duration<=0 then return end\ndata.ucobOpeningTwisterDraw={previewUntil=Now()+duration+1000,spots={}}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"36040b33-6dbd-f73d-b5ad-2e1dea3c8dd8",
+									true,
+								},
+							},
+							name = "[LPDU] Opening Twister - Start bait preview",
+							uuid = "3e3d6a6c-2e41-74db-9261-65ac34d6cca2",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 1482 and eventArgs.spellID == 9898",
+							dequeueIfLuaFalse = true,
+							name = "[LPDU] Opening Twister - Start bait preview",
+							uuid = "36040b33-6dbd-f73d-b5ad-2e1dea3c8dd8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				mechanicTime = 13.1,
+				name = "[NAUR] Opening Twister - Start bait preview",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 1,
+				timerStartOffset = -4,
+				uuid = "c838fc48-2bed-9940-8b90-a0dfb60b09df",
 				version = 2,
 			},
 		},
@@ -845,7 +1267,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not R.isReady() or not s or Now()>=s.expires then self.used=true return end\nlocal slot=R.mySlot()\nif slot~=\"M1\" and slot~=\"M2\" and slot~=\"R1\" and slot~=\"R2\" then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest=target.pos\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not R.isReady() or not s or Now()>=s.expires then self.used=true return end\nlocal slot=R.mySlot()\nif slot~=\"M1\" and slot~=\"M2\" and slot~=\"R1\" and slot~=\"R2\" then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest=target.pos\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							uuid = "60c69efe-92bb-87be-9b5a-d2421c26efb7",
 							version = 2.1,
 						},
@@ -900,7 +1322,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return false end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() then return false end\nlocal slot=R.mySlot()\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nif choice~=\"Unassigned\" then return false end\nreturn slot==\"H1\" or slot==\"H2\"",
+							conditionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nlocal slot=R.mySlot()\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nif choice~=\"Unassigned\" then return false end\nreturn slot==\"H1\" or slot==\"H2\"",
 							name = "healer roster slots",
 							uuid = "bb84d004-e7a2-0e85-b112-9b97cfcf38b4",
 							version = 3,
@@ -951,7 +1373,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() then return false end\nlocal slot=R.mySlot()\nreturn slot==\"T1\" or slot==\"T2\"",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nlocal slot=R.mySlot()\nreturn slot==\"T1\" or slot==\"T2\"",
 							name = "tank roster slots",
 							uuid = "adff3a99-a0a0-9349-9c31-c5561db91bcc",
 							version = 3,
@@ -980,7 +1402,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "if not NAUR_TTS then\n local path=GetLuaModsPath()..[[TensorReactions\\Settings\\NAUR-TTS.lua]]\n local v=FileExists(path) and FileLoad(path)\n NAUR_TTS={enabled=not (type(v)==\"table\" and v.enabled==false),path=path}\n function NAUR_TTS.save()\n  local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n  if not FolderExists(folder) then FolderCreate(folder) end\n  FileSave(NAUR_TTS.path,{enabled=NAUR_TTS.enabled})\n end\nend\n-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal settings=rootSettings and rootSettings.values\nif not settings then return end\nif not data.ucobAssignmentGuiOptions then\n data.ucobAssignmentGuiOptions={healer={\"Unassigned\",\"In\",\"Out\"},tower={\"Unassigned\",\"Close\",\"Far\"}}\nend\nlocal options=data.ucobAssignmentGuiOptions\nlocal healer=settings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal slot=R and R.current() and R.mySlot() or nil\nlocal defaultTower=(slot==\"M1\" or slot==\"M2\") and \"Close\" or (slot==\"R1\" or slot==\"R2\") and \"Far\" or nil\noptions.tower[1]=\"Auto: any (NAUR)\"\nlocal tower=settings.NAUR_UCOB_BlackfireTower or \"Unassigned\"\nlocal hi=healer==\"In\" and 2 or healer==\"Out\" and 3 or 1\nlocal ti=tower==\"Close\" and 2 or tower==\"Far\" and 3 or 1\nlocal visible=GUI:Begin(\"[NAUR] UCOB - Assignments\",true,GUI.WindowFlags_AlwaysAutoResize)\nif visible then\n local naurTTS=GUI:Checkbox(\"Voice callouts (TTS)##NAURTTS\",NAUR_TTS.enabled)\n if naurTTS~=NAUR_TTS.enabled then NAUR_TTS.enabled=naurTTS;NAUR_TTS.save() end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Shared by the TEA, UCOB and UWU NAUR draws. Off: callouts stay on screen, no voice.\") end\n if GUI:Button(\"Open Party Roster##NAURRoster\") then\n  if AnyoneCore and AnyoneCore.RosterPopup and AnyoneCore.RosterPopup.openManual then AnyoneCore.RosterPopup.openManual() end\n end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Opens Anyone's Party Roster to set or check your slot.\") end\n settings.NAUR_UCOB_AutoTarget=GUI:Checkbox(\"Automatic targeting##UCOBAutoTarget\",settings.NAUR_UCOB_AutoTarget~=false)\n if GUI:IsItemHovered()then GUI:SetTooltip(\"Target attackable enemies at the existing phase/return windows. Automatically yields when the UCOB AutoSim profile owns targeting. This does not disable draws, assignments, potions or mitigation.\")end\n if (data.ucobRPRAutoSim or data.ucobBRDAutoSim or data.ucobBLMAutoSim) then GUI:Text(\"Targeting managed by AutoSim\")end\n GUI:PushItemWidth(150)\n GUI:Text(\"P1 Healer Fireball - DPS targeted\")\n if GUI:IsItemHovered() then\n  GUI:SetTooltip(\"First Fireball only.\\nDPS targeted: use your chosen In/Out assignment.\\nHealer targeted: that healer goes in; the other stays out automatically.\\nUnassigned: agree which healer stays out.\\nBoth tanks stay out.\")\n end\n GUI:SameLine(255)\n local newH,changedH=GUI:Combo(\"##NAURFirstFireballHealer\",hi,options.healer)\n if newH~=hi and options.healer[newH] then settings.NAUR_UCOB_FirstFireballHealer=options.healer[newH] end\n GUI:Text(\"P3 Blackfire DPS Tower\")\n if GUI:IsItemHovered() then GUI:SetTooltip(\"NAUR: any priority for DPS towers; Auto marks both DPS towers.\\nChoose Close/Far for a personal arrow.\") end\n GUI:SameLine(255)\n local newT,changedT=GUI:Combo(\"##NAURBlackfireTower\",ti,options.tower)\n if newT~=ti and options.tower[newT] then settings.NAUR_UCOB_BlackfireTower=newT==1 and \"Unassigned\" or options.tower[newT] end\n if GUI:CollapsingHeader(\"Potions##UCOBPotionsSection\") then\n settings.NAUR_UCOB_PotionsEnabled=GUI:Checkbox(\"Enable NAUR potion schedule##UCOBPots\",settings.NAUR_UCOB_PotionsEnabled~=false)\n if GUI:IsItemHovered() then local route=settings.NAUR_UCOB_PotionSecond or \"Late Nael\"\n local secondTimes={['Late Nael']='5:40.3 (340.3s)', ['Delayed Nael']='6:08.9 (368.9s)', ['Bahamut opener']='8:32.0 (512.0s)', ['After Blackfire']='9:51.3 (591.3s)'}\n local opener=settings.NAUR_UCOB_PotionOpener~=false and \"Opener: 0:03.3 (3.3s)\" or \"Opener: disabled\"\n local secondText=secondTimes[route] and (\"Second: \"..route..\" - \"..secondTimes[route]) or \"Second: disabled / manual\"\n GUI:SetTooltip(opener..\"\\n\"..secondText..\"\\nAdds opener: 14:05.8 (845.8s)\\nLate Golden: 22:46.6 (1366.6s)\\nSynced timeline times, not elapsed pull/replay time.\\nEach window lasts 3 seconds; normal weave rules apply.\\nUnavailable items or potion cooldown can skip a window.\\nDisable duplicate potion automation in your job profile.\") end\n settings.NAUR_UCOB_PotionOpener=GUI:Checkbox(\"Opener potion##UCOBPotOpener\",settings.NAUR_UCOB_PotionOpener~=false)\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Disable for a three-potion route. Default opener: timeline 3.3s.\") end\n if not data.ucobPotionSecondOptions then data.ucobPotionSecondOptions={\"Late Nael\",\"Delayed Nael\",\"Bahamut opener\",\"After Blackfire\",\"Disabled / manual\"} end\n local potOptions=data.ucobPotionSecondOptions\n local second=settings.NAUR_UCOB_PotionSecond or \"Late Nael\"\n local secondIndex=1\n for i=1,#potOptions do if potOptions[i]==second then secondIndex=i break end end\n GUI:Text(\"Second potion window\")\n GUI:SameLine(255)\n local newSecond=GUI:Combo(\"##UCOBSecondPotion\",secondIndex,potOptions)\n if newSecond~=secondIndex and potOptions[newSecond] then settings.NAUR_UCOB_PotionSecond=potOptions[newSecond] end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Alternatives, not extra potions.\\nLate Nael 340.3 / Delayed Nael 368.9 / Bahamut opener 512.0 / After Blackfire 591.3.\\nAdds opener 845.8 and Late Golden 1366.6 remain enabled.\\nTimes are synced timeline coordinates, not seconds since pull.\\nReal cooldown or missing items can cause a window to be skipped.\") end\n end\n GUI:PopItemWidth()\nend\nif profileStore.error then\n GUI:Text('Could not save preferences: '..profileStore.error)\n if GUI:Button('Retry saving preferences')then profileStore.failedContent=nil;profileStore.save()end\nend\nGUI:End();profileStore.save()\nself.used=true",
+							actionLua = "-- NAUR guide-arrow style (2026-11-15), shared by the TEA, UCOB, UWU and FRU testdraw profiles and saved to\n-- TensorReactions\\NaurArrowStyle.lua: every guide arrow is TEA's red arrow with a white outline, or with \"Tether\" a line\n-- from you to the spot, in the colour picked here. Scripts call data.naurSty(drawer) in front of addArrow/addTimedArrow.\nif not data.naurStyle or (data.naurStyle.version or 0) < 2 then\n local S = { version = 2 }\n S.path = GetLuaModsPath() .. [[TensorReactions\\NaurArrowStyle.lua]]\n S.NAMES = { \"Red\", \"Orange\", \"Yellow\", \"Green\", \"Cyan\", \"Blue\", \"Magenta\", \"White\" }\n S.COLORS = { Red = 0xFF0000FF, Orange = 0xFF0088FF, Yellow = 0xFF00FFFF, Green = 0xFF00FF00, Cyan = 0xFFFFFF00,\n              Blue = 0xFFFF0000, Magenta = 0xFFFF00FF, White = 0xFFFFFFFF }\n local saved = FileExists(S.path) and FileLoad(S.path)\n if type(saved) ~= \"table\" then saved = {} end\n S.style = saved.style == \"Tether\" and \"Tether\" or \"Arrow\"\n S.color = S.COLORS[saved.color] and saved.color or \"Red\"\n S.lines = {}\n function S.save()\n  FileSave(S.path, { style = S.style, color = S.color })\n end\n -- The line drawer: every colour slot is the chosen colour (a white outline slot turned the whole line white before).\n function S.line()\n  local c = S.COLORS[S.color] or 0xFF0000FF\n  local d = S.lines[c]\n  if d == nil then\n   local overlay = Argus2 and Argus2.RenderFlags and Argus2.RenderFlags.FLAG_RENDER_OVERLAY or 0\n   d = TensorCore.getCachedDrawer(c, c, c, c, 2, 0, overlay)\n   S.lines[c] = d\n  end\n  return d\n end\n -- TEA's arrow drawer; timed arrows stay red the whole time (the frame drawer fades yellow to red on timed draws).\n function S.frame()\n  if S.frameDrawer == nil then S.frameDrawer = TensorCore.getCachedDrawer(0xFF00FFFF, 0xFF0088FF, 0xFF0000FF, 0xFFFFFFFF, 2) end\n  return S.frameDrawer\n end\n function S.timed()\n  if S.timedDrawer == nil then S.timedDrawer = TensorCore.getCachedDrawer(0xFF0000FF, nil, 0xFF0000FF, 0xFFFFFFFF, 2) end\n  return S.timedDrawer\n end\n -- Stands in for a script's drawer: arrows follow the style, every other call goes to the real drawer.\n local methods = {}\n function methods.addArrow(self, x, y, z, heading, length, width, tip, tipWidth, ...)\n  if S.style == \"Tether\" then\n   local reach = length + tip\n   S.line():addLine(x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3)\n  else\n   S.frame():addArrow(x, y, z, heading, length, width, tip, tipWidth, ...)\n  end\n end\n function methods.addTimedArrow(self, timeout, x, y, z, heading, length, width, tip, tipWidth, delay, ...)\n  if S.style == \"Tether\" then\n   local reach = length + tip\n   S.line():addTimedLine(timeout, x, y, z, x + math.sin(heading) * reach, y, z + math.cos(heading) * reach, 8, 3, delay or 0)\n  else\n   S.timed():addTimedArrow(timeout, x, y, z, heading, length, width, tip, tipWidth, delay, ...)\n  end\n end\n local meta = { __index = function(self, k)\n  if methods[k] then return methods[k] end\n  local real = rawget(self, \"real\")\n  local f = real[k]\n  if type(f) == \"function\" then\n   return function(_, ...) return f(real, ...) end\n  end\n  return f\n end }\n function S.wrap(real)\n  if real == nil then return real end\n  return setmetatable({ real = real }, meta)\n end\n -- Two compact rows for a settings window: label, then a fixed-width box at x 150 (v2, 2026-11-15: the v1 full-width boxes\n -- with long labels made the auto-sizing TEA window grow past the screen edge).\n function S.gui()\n  GUI:Separator()\n  GUI:Text(\"Guide arrows\")\n  if GUI:IsItemHovered() then GUI:SetTooltip(\"Shared by the TEA, UCOB and UWU draws.\") end\n  local styles = { \"Arrow\", \"Tether\" }\n  local current = S.style == \"Tether\" and 2 or 1\n  GUI:Text(\"Arrow or tether\")\n  GUI:SameLine(150)\n  GUI:PushItemWidth(138)\n  local picked = GUI:Combo(\"##NaurStyle\", current, styles)\n  GUI:PopItemWidth()\n  if picked ~= current and styles[picked] then\n   S.style = styles[picked]\n   S.save()\n  end\n  local colorIndex = 1\n  for i, name in ipairs(S.NAMES) do\n   if name == S.color then colorIndex = i end\n  end\n  GUI:Text(\"Tether colour\")\n  GUI:SameLine(150)\n  GUI:PushItemWidth(138)\n  local pickedColor = GUI:Combo(\"##NaurStyleColor\", colorIndex, S.NAMES)\n  GUI:PopItemWidth()\n  if pickedColor ~= colorIndex and S.NAMES[pickedColor] then\n   S.color = S.NAMES[pickedColor]\n   S.save()\n  end\n end\n data.naurStyle = S\n data.naurSty = S.wrap\nend\nif not NAUR_TTS then\n local path=GetLuaModsPath()..[[TensorReactions\\Settings\\NAUR-TTS.lua]]\n local v=FileExists(path) and FileLoad(path)\n NAUR_TTS={enabled=not (type(v)==\"table\" and v.enabled==false),path=path}\n function NAUR_TTS.save()\n  local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n  if not FolderExists(folder) then FolderCreate(folder) end\n  FileSave(NAUR_TTS.path,{enabled=NAUR_TTS.enabled})\n end\nend\n-- NAUR Party Roster (shared by the TEA/UCOB/UWU NAUR settings windows and TOP; same block in each, newest version wins).\n-- v7 (2026-11-15): the window is \"Party Roster\" (everyone's roster, not NAUR's). Seating is by role everywhere (phys R1,\n-- caster R2), except TOP (map 1122) with the NA region, which seats the caster R1 and phys ranged R2. The Region combo\n-- shows in TOP only. Everything else is as v6.\n-- Seats by NAUR rules (Regen H1, Shield H2, melee M1/M2, phys R1, caster R2), editable, saved per party.\n-- Same API as Anyone's roster; falls back to Anyone's roster when off or without 8 members.\nif not NAUR_Roster or (NAUR_Roster.version or 0) < 7 then\n local old = NAUR_Roster\n local R = { version = 7, slots = { \"T1\", \"T2\", \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" } }\n R.folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\n R.path = R.folder .. [[NAUR-Roster.lua]]\n local saved = FileExists(R.path) and FileLoad(R.path)\n if type(saved) ~= \"table\" then saved = {} end\n R.enabled = saved.enabled ~= false\n R.REGIONS = { \"NA\", \"Elemental\", \"OCE\", \"LDPU\", \"Mana\" }\n R.region = \"NA\"\n for _, name in ipairs(R.REGIONS) do if saved.region == name then R.region = name end end\n function R.inTop() return Player ~= nil and Player.localmapid == 1122 end\n R.records = type(saved.records) == \"table\" and saved.records or {}\n R.show = old and old.show or false\n R.openedMap = old and old.openedMap\n R.lastDraw = old and old.lastDraw\n function R.save()\n  if not FolderExists(R.folder) then FolderCreate(R.folder) end\n  FileSave(R.path, { enabled = R.enabled, records = R.records, region = R.region })\n end\n local function anyone() return AnyoneCore and AnyoneCore[\"Roster\"] end\n local TANK = { [1] = true, [3] = true, [19] = true, [21] = true, [32] = true, [37] = true }\n local HEALER = { [6] = true, [24] = true, [28] = true, [33] = true, [40] = true }\n local REGEN = { [6] = true, [24] = true, [33] = true }\n local MELEE = { [2] = true, [4] = true, [20] = true, [22] = true, [29] = true, [30] = true, [34] = true, [39] = true, [41] = true }\n local PHYS = { [5] = true, [23] = true, [31] = true, [38] = true }\n local function partyList()\n  local rows = {}\n  for k, e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n   if e and e.id then\n    local key = e.guid and tostring(e.guid) or e.name\n    if key then rows[#rows + 1] = { order = tonumber(k) or e.id, id = e.id, guid = key, key = key, job = e.job, name = e.name or \"?\" } end\n   end\n  end\n  table.sort(rows, function(a, b) return a.order < b.order end)\n  return rows\n end\n function R.autofill(list)\n  local bySlot, used = {}, {}\n  local function put(slot, row) if row and not bySlot[slot] and not used[row] then bySlot[slot] = row; used[row] = true end end\n  local tanks, healers, melee, ranged = {}, {}, {}, {}\n  for _, row in ipairs(list) do\n   if TANK[row.job] then tanks[#tanks + 1] = row\n   elseif HEALER[row.job] then healers[#healers + 1] = row\n   elseif MELEE[row.job] then melee[#melee + 1] = row\n   elseif row.job then ranged[#ranged + 1] = row end\n  end\n  table.sort(healers, function(a, b)\n   local ra, rb = REGEN[a.job] and 0 or 1, REGEN[b.job] and 0 or 1\n   if ra ~= rb then return ra < rb end\n   return a.order < b.order\n  end)\n  table.sort(ranged, function(a, b)\n   local pa, pb = PHYS[a.job] and 0 or 1, PHYS[b.job] and 0 or 1\n   -- TOP with the NA region: the caster takes R1 and physical ranged R2. Everywhere else physical ranged takes R1.\n   if pa ~= pb then if R.inTop() and R.region == \"NA\" then return pa > pb end return pa < pb end\n   return a.order < b.order\n  end)\n  put(\"T1\", tanks[1]); put(\"T2\", tanks[2])\n  put(\"H1\", healers[1]); put(\"H2\", healers[2])\n  put(\"M1\", melee[1]); put(\"M2\", melee[2])\n  put(\"R1\", ranged[1]); put(\"R2\", ranged[2])\n  for _, slot in ipairs(R.slots) do\n   if not bySlot[slot] then\n    for _, row in ipairs(list) do if not used[row] then put(slot, row) break end end\n   end\n  end\n  return bySlot\n end\n function R.build()\n  local list = partyList()\n  if #list ~= 8 then return nil end\n  local keys = {}\n  for i, row in ipairs(list) do keys[i] = row.key end\n  table.sort(keys)\n  local party = table.concat(keys, \",\")\n  local rec, bySlot = R.records[party], nil\n  if type(rec) == \"table\" then\n   bySlot = {}\n   local taken = {}\n   for _, slot in ipairs(R.slots) do\n    for _, row in ipairs(list) do\n     if row.key == rec[slot] and not taken[row] then bySlot[slot] = row; taken[row] = true end\n    end\n    if not bySlot[slot] then bySlot = nil break end\n   end\n   if not bySlot then rec = nil end\n  else\n   rec = nil\n  end\n  bySlot = bySlot or R.autofill(list)\n  local s = { party = party, list = list, bySlot = bySlot, byId = {}, byKey = {}, saved = rec ~= nil, members = {} }\n  for _, slot in ipairs(R.slots) do\n   local row = bySlot[slot]\n   if not row then return nil end\n   row.slot = slot\n   s.byId[row.id] = row\n   s.byKey[row.key] = row\n   s.members[slot] = { guid = row.guid, job = row.job, name = row.name, id = row.id }\n  end\n  return s\n end\n function R.state()\n  if not R.enabled then return nil end\n  local now = os.clock()\n  if not R.cache or now - R.cache.t > 0.5 or now < R.cache.t then R.cache = { t = now, s = R.build() } end\n  return R.cache.s\n end\n function R.current() local s = R.state() if s then return s end local a = anyone() return a and a.current() end\n function R.members() local s = R.state() if s then return s.members end local a = anyone() return a and a.members() end\n function R.idOf(slot)\n  local s = R.state()\n  if s then local row = s.bySlot[slot] return row and row.id end\n  local a = anyone() return a and a.idOf(slot)\n end\n function R.entOf(slot)\n  local s = R.state()\n  if s then\n   local row = s.bySlot[slot]\n   if not row then return nil end\n   local me = TensorCore.mGetPlayer()\n   if me and me.id == row.id then return me end\n   return TensorCore.mGetEntity(row.id)\n  end\n  local a = anyone() return a and a.entOf(slot)\n end\n function R.slotOf(x)\n  local s = R.state()\n  if s then\n   local row = (type(x) == \"number\" and s.byId[x]) or s.byKey[tostring(x)]\n   return row and row.slot\n  end\n  local a = anyone() return a and a.slotOf(x)\n end\n function R.mySlot()\n  local s = R.state()\n  if s then\n   local me = TensorCore.mGetPlayer()\n   local row = me and s.byId[me.id]\n   return row and row.slot\n  end\n  local a = anyone() return a and a.mySlot()\n end\n function R.isReady()\n  local s = R.state()\n  if s then\n   for _, slot in ipairs(R.slots) do if not R.entOf(slot) then return false end end\n   return true\n  end\n  local a = anyone() return a and a.isReady()\n end\n local function recordOf(s)\n  local rec = {}\n  for _, slot in ipairs(R.slots) do rec[slot] = s.bySlot[slot].key end\n  return rec\n end\n local JOBNAME = { [1] = \"Gladiator\", [2] = \"Pugilist\", [3] = \"Marauder\", [4] = \"Lancer\", [5] = \"Archer\", [6] = \"Conjurer\",\n  [7] = \"Thaumaturge\", [19] = \"Paladin\", [20] = \"Monk\", [21] = \"Warrior\", [22] = \"Dragoon\", [23] = \"Bard\", [24] = \"WhiteMage\",\n  [25] = \"BlackMage\", [26] = \"Arcanist\", [27] = \"Summoner\", [28] = \"Scholar\", [29] = \"Rogue\", [30] = \"Ninja\", [31] = \"Machinist\",\n  [32] = \"DarkKnight\", [33] = \"Astrologian\", [34] = \"Samurai\", [35] = \"RedMage\", [36] = \"BlueMage\", [37] = \"Gunbreaker\",\n  [38] = \"Dancer\", [39] = \"Reaper\", [40] = \"Sage\", [41] = \"Viper\", [42] = \"Pictomancer\" }\n local LABEL = { T1 = \"MT\", T2 = \"OT\", H1 = \"H1\", H2 = \"H2\", M1 = \"M1\", M2 = \"M2\", R1 = \"R1\", R2 = \"R2\" }\n -- Job icons ship with the profile: LuaMods\\TensorReactions\\Images\\NAURRoster\\<Job>.png (no addon needed).\n R.icons = {}\n function R.drawIcon(job, size)\n  local path = R.icons[job]\n  if path == nil then\n   local name = JOBNAME[job]\n   path = name and (GetLuaModsPath() .. [[TensorReactions\\Images\\NAURRoster\\]] .. name .. \".png\") or false\n   if path and not FileExists(path) then path = false end\n   R.icons[job] = path\n  end\n  if path then GUI:Image(path, size, size) end\n end\n local function roleColor(slot)\n  local c = slot:sub(1, 1)\n  if c == \"T\" then return 0.45, 0.62, 1.00 elseif c == \"H\" then return 0.40, 0.82, 0.40 end\n  return 0.95, 0.38, 0.38\n end\n local function swap(s, a, b)\n  if not a or not b or a == b then return end\n  local rec = recordOf(s)\n  rec[a], rec[b] = rec[b], rec[a]\n  R.records[s.party] = rec\n  R.save()\n  R.cache = nil\n end\n function R.draw()\n  -- Open once on entering the instance: a new map, or the profile wasn't drawing for a while (we were outside).\n  local now = os.clock()\n  local map = Player and Player.localmapid\n  if map and map ~= R.openedMap then R.show = true end -- v6 (2026-11-13): auto-open only when entering the instance, not after a wipe/reset gap\n  R.openedMap = map or R.openedMap\n  R.lastDraw = now\n  if not R.show then R.drag = nil return end\n  local visible, open = GUI:Begin(\"Party Roster###NAURPartyRoster\", true, GUI.WindowFlags_AlwaysAutoResize)\n  if visible then\n   local s = R.enabled and R.state()\n   GUI:PushStyleVar(GUI.StyleVar_FrameRounding, 6)\n   GUI:PushStyleColor(GUI.Col_Button, 0.20, 0.22, 0.32, 1)\n   GUI:PushStyleColor(GUI.Col_ButtonHovered, 0.20, 0.22, 0.32, 1)\n   GUI:PushStyleColor(GUI.Col_ButtonActive, 0.20, 0.22, 0.32, 1)\n   GUI:Button(\"Roster##NAURRosterPill\")\n   GUI:PopStyleColor(3)\n   GUI:SameLine()\n   if not R.enabled then\n    GUI:Text(\"Off - the draws use Anyone's Party Roster.\")\n   elseif not s then\n    GUI:Text(\"Waiting for 8 party members (Anyone's roster until then).\")\n   elseif s.saved then\n    GUI:Text(\"Saved roster for this party.\")\n   else\n    GUI:Text(\"New party - seated by \" .. (R.inTop() and (R.region .. \" rules\") or \"role\") .. \". Confirm or adjust.\")\n   end\n   local on, onChanged = GUI:Checkbox(\"Use this roster##NAURRosterOn\", R.enabled)\n   if onChanged then R.enabled = on; R.cache = nil; R.save() end\n   if GUI:IsItemHovered() then GUI:SetTooltip(\"Off: the draws use Anyone's Party Roster.\") end\n   GUI:SameLine()\n   if GUI:Button(\"Anyone's roster##NAURRosterAnyone\") and AnyoneCore and AnyoneCore.RosterPopup and AnyoneCore.RosterPopup.openManual then\n    AnyoneCore.RosterPopup.openManual()\n   end\n   if R.inTop() then\n    GUI:PushItemWidth(120)\n    local regionIndex = 1\n    for i, name in ipairs(R.REGIONS) do if name == R.region then regionIndex = i end end\n    local pickedRegion = GUI:Combo(\"Region##NAURRosterRegion\", regionIndex, R.REGIONS)\n    if GUI:IsItemHovered() then GUI:SetTooltip(\"TOP seating for a new party and Default Order. NA: caster R1, physical ranged R2.\\n\"\n     .. \"Elemental, OCE, LDPU, Mana: physical ranged R1 (D3), caster R2 (D4). A confirmed roster keeps its seats.\") end\n    GUI:PopItemWidth()\n    if pickedRegion ~= regionIndex and R.REGIONS[pickedRegion] then R.region = R.REGIONS[pickedRegion]; R.cache = nil; R.save() end\n   end\n   if s then\n    local W, H = 320, 34\n    local mx, my = GUI:GetMousePos()\n    local rects = {}\n    for _, slot in ipairs(R.slots) do\n     local row = s.bySlot[slot]\n     local x, y = GUI:GetCursorScreenPos()\n     rects[slot] = { x, y, x + W, y + H }\n     local over = R.drag and R.drag ~= slot and mx and mx >= x and mx <= x + W and my >= y and my <= y + H\n     local base = (R.drag == slot and 0.24) or (over and 0.30) or 0.14\n     GUI:PushStyleColor(GUI.Col_Button, base, base, base + 0.03, 1)\n     GUI:PushStyleColor(GUI.Col_ButtonHovered, 0.20, 0.20, 0.24, 1)\n     GUI:PushStyleColor(GUI.Col_ButtonActive, 0.24, 0.24, 0.28, 1)\n     GUI:Button(\"##NAURRosterRow\" .. slot, W, H)\n     GUI:PopStyleColor(3)\n     if GUI:IsItemActive() and GUI:IsMouseDragging(0) then R.drag = R.drag or slot end\n     if GUI:IsItemHovered() and not R.drag then GUI:SetTooltip(row.name) end\n     if GUI:IsItemClicked(1) then R.pick = slot; GUI:OpenPopup(\"NAURRosterPick\") end\n     local r, g, b = roleColor(slot)\n     GUI:SetCursorScreenPos(x + 14, y + 9)\n     GUI:TextColored(r, g, b, 1, LABEL[slot])\n     if row.job then\n      GUI:SetCursorScreenPos(x + 50, y + 4)\n      R.drawIcon(row.job, 26)\n     end\n     GUI:SetCursorScreenPos(x + 88, y + 9)\n     GUI:Text(JOBNAME[row.job] or tostring(row.job))\n     GUI:SetCursorScreenPos(x, y + H + 5)\n    end\n    GUI:Dummy(W, 1)\n    if R.drag and not GUI:IsMouseDown(0) then\n     for slot, rc in pairs(rects) do\n      if mx and mx >= rc[1] and mx <= rc[3] and my >= rc[2] and my <= rc[4] then swap(s, R.drag, slot) break end\n     end\n     R.drag = nil\n    end\n    if GUI:BeginPopup(\"NAURRosterPick\") then\n     GUI:Text((LABEL[R.pick] or \"?\") .. \" is:\")\n     for _, row in ipairs(s.list) do\n      local a, c = GUI:Selectable((JOBNAME[row.job] or \"?\") .. \"  \" .. row.name .. \"##NAURPick\" .. row.key, row.slot == R.pick)\n      if (c == nil and a) or c then swap(s, R.pick, row.slot); GUI:CloseCurrentPopup() end\n     end\n     GUI:EndPopup()\n    end\n    if GUI:Button(\"Default Order##NAURRosterAuto\", 104, 26) then R.records[s.party] = nil; R.save(); R.cache = nil end\n    if GUI:IsItemHovered() then GUI:SetTooltip(\"Forget this party's saved roster and seat by role (TOP: by the Region).\") end\n    GUI:SameLine()\n    if GUI:Button(\"Confirm##NAURRosterSave\", 104, 26) then R.records[s.party] = recordOf(s); R.save(); R.cache = nil; R.show = false; R.drag = nil end\n    GUI:SameLine()\n    if GUI:Button(\"Show labels##NAURRosterLabels\", 104, 26) and AnyoneCore and AnyoneCore.addTimedWorldTextOnEnt then\n     for _, slot in ipairs(R.slots) do AnyoneCore.addTimedWorldTextOnEnt(5000, LABEL[slot], s.bySlot[slot].id, 0xFFFFFFFF, true, 1.8, 0.3) end\n    end\n    GUI:TextColored(0.55, 0.55, 0.6, 1, \"Drag a row onto another to swap. Right-click for a direct pick.\")\n   end\n   GUI:PopStyleVar(1)\n  end\n  GUI:End()\n  if open == false then R.show = false; R.drag = nil end\n end\n setmetatable(R, { __index = function(_, k) local a = anyone() return a and a[k] end })\n NAUR_Roster = R\nend\nNAUR_Roster.draw()\n\n-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal settings=rootSettings and rootSettings.values\nif not settings then return end\n-- Keep-open option (2026-11-23): the window is drawn before the pull and through the first 15s as before; with\n-- \"Keep this window open\" on, it stays up for the whole fight (the reaction range now covers the fight).\nif settings.NAUR_UCOB_KeepWindowOpen~=true and (TensorReactions_CurrentTimer or 0)>15 then self.used=true return end\nif not data.ucobAssignmentGuiOptions then\n data.ucobAssignmentGuiOptions={healer={\"Unassigned\",\"In\",\"Out\"},tower={\"Unassigned\",\"Close\",\"Far\"}}\nend\nlocal options=data.ucobAssignmentGuiOptions\nlocal healer=settings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal slot=R and R.current() and R.mySlot() or nil\nlocal defaultTower=(slot==\"M1\" or slot==\"M2\") and \"Close\" or (slot==\"R1\" or slot==\"R2\") and \"Far\" or nil\noptions.tower[1]=\"Auto: any (NAUR)\"\nlocal tower=settings.NAUR_UCOB_BlackfireTower or \"Unassigned\"\nlocal hi=healer==\"In\" and 2 or healer==\"Out\" and 3 or 1\nlocal ti=tower==\"Close\" and 2 or tower==\"Far\" and 3 or 1\nlocal visible=GUI:Begin(\"[NAUR] UCOB - Assignments\",true,GUI.WindowFlags_AlwaysAutoResize)\nif visible then\n settings.NAUR_UCOB_KeepWindowOpen=GUI:Checkbox(\"Keep this window open##UCOBKeepOpen\",settings.NAUR_UCOB_KeepWindowOpen==true)\n if GUI:IsItemHovered() then GUI:SetTooltip(\"On: this window stays open for the whole fight.\\nOff: it only shows before the pull and in the first 15s.\") end\n local naurTTS=GUI:Checkbox(\"Voice callouts (TTS)##NAURTTS\",NAUR_TTS.enabled)\n if naurTTS~=NAUR_TTS.enabled then NAUR_TTS.enabled=naurTTS;NAUR_TTS.save() end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Shared by the TEA, UCOB and UWU NAUR draws. Off: callouts stay on screen, no voice.\") end\n if GUI:Button(\"Open Party Roster##NAURRoster\") then NAUR_Roster.show = true end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Opens the NAUR party roster (seated by NAUR rules; editable).\") end\n settings.NAUR_UCOB_AutoTarget=GUI:Checkbox(\"Automatic targeting##UCOBAutoTarget\",settings.NAUR_UCOB_AutoTarget~=false)\n if GUI:IsItemHovered()then GUI:SetTooltip(\"Target attackable enemies at the existing phase/return windows. Automatically yields when the UCOB AutoSim profile owns targeting. This does not disable draws, assignments, potions or mitigation.\")end\n if (data.ucobRPRAutoSim or data.ucobBRDAutoSim or data.ucobBLMAutoSim) then GUI:Text(\"Targeting managed by AutoSim\")end\n GUI:PushItemWidth(150)\n GUI:Text(\"P1 Healer Fireball - DPS targeted\")\n if GUI:IsItemHovered() then\n  GUI:SetTooltip(\"First Fireball only.\\nDPS targeted: use your chosen In/Out assignment.\\nHealer targeted: that healer goes in; the other stays out automatically.\\nUnassigned: agree which healer stays out.\\nBoth tanks stay out.\")\n end\n GUI:SameLine(255)\n local newH,changedH=GUI:Combo(\"##NAURFirstFireballHealer\",hi,options.healer)\n if newH~=hi and options.healer[newH] then settings.NAUR_UCOB_FirstFireballHealer=options.healer[newH] end\n GUI:Text(\"P3 Blackfire DPS Tower\")\n if GUI:IsItemHovered() then GUI:SetTooltip(\"NAUR: any priority for DPS towers; Auto marks both DPS towers.\\nChoose Close/Far for a personal arrow.\") end\n GUI:SameLine(255)\n local newT,changedT=GUI:Combo(\"##NAURBlackfireTower\",ti,options.tower)\n if newT~=ti and options.tower[newT] then settings.NAUR_UCOB_BlackfireTower=newT==1 and \"Unassigned\" or options.tower[newT] end\n if GUI:CollapsingHeader(\"Potions##UCOBPotionsSection\") then\n settings.NAUR_UCOB_PotionsEnabled=GUI:Checkbox(\"Enable NAUR potion schedule##UCOBPots\",settings.NAUR_UCOB_PotionsEnabled~=false)\n if GUI:IsItemHovered() then local route=settings.NAUR_UCOB_PotionSecond or \"Late Nael\"\n local secondTimes={['Late Nael']='5:40.3 (340.3s)', ['Delayed Nael']='6:08.9 (368.9s)', ['Bahamut opener']='8:32.0 (512.0s)', ['After Blackfire']='9:51.3 (591.3s)'}\n local opener=settings.NAUR_UCOB_PotionOpener~=false and \"Opener: 0:03.3 (3.3s)\" or \"Opener: disabled\"\n local secondText=secondTimes[route] and (\"Second: \"..route..\" - \"..secondTimes[route]) or \"Second: disabled / manual\"\n GUI:SetTooltip(opener..\"\\n\"..secondText..\"\\nAdds opener: 14:05.8 (845.8s)\\nLate Golden: 22:46.6 (1366.6s)\\nSynced timeline times, not elapsed pull/replay time.\\nEach window lasts 3 seconds; normal weave rules apply.\\nUnavailable items or potion cooldown can skip a window.\\nDisable duplicate potion automation in your job profile.\") end\n settings.NAUR_UCOB_PotionOpener=GUI:Checkbox(\"Opener potion##UCOBPotOpener\",settings.NAUR_UCOB_PotionOpener~=false)\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Disable for a three-potion route. Default opener: timeline 3.3s.\") end\n if not data.ucobPotionSecondOptions then data.ucobPotionSecondOptions={\"Late Nael\",\"Delayed Nael\",\"Bahamut opener\",\"After Blackfire\",\"Disabled / manual\"} end\n local potOptions=data.ucobPotionSecondOptions\n local second=settings.NAUR_UCOB_PotionSecond or \"Late Nael\"\n local secondIndex=1\n for i=1,#potOptions do if potOptions[i]==second then secondIndex=i break end end\n GUI:Text(\"Second potion window\")\n GUI:SameLine(255)\n local newSecond=GUI:Combo(\"##UCOBSecondPotion\",secondIndex,potOptions)\n if newSecond~=secondIndex and potOptions[newSecond] then settings.NAUR_UCOB_PotionSecond=potOptions[newSecond] end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Alternatives, not extra potions.\\nLate Nael 340.3 / Delayed Nael 368.9 / Bahamut opener 512.0 / After Blackfire 591.3.\\nAdds opener 845.8 and Late Golden 1366.6 remain enabled.\\nTimes are synced timeline coordinates, not seconds since pull.\\nReal cooldown or missing items can cause a window to be skipped.\") end\n end\n if GUI:CollapsingHeader(\"DPS Mitigation##UCOBDPSMitSection\") then\n  settings.NAUR_UCOB_DPSMit=GUI:Checkbox(\"Enable DPS mitigation##UCOBDPSMit\",settings.NAUR_UCOB_DPSMit~=false)\n  if GUI:IsItemHovered() then GUI:SetTooltip(\"Hotbar mitigation from the UCOB DPS mit sheet (NAUR DPS Mitigation reactions).\\nWhile on, the universal profile's party mit reactions stand down.\") end\n  settings.NAUR_UCOB_OptionalMit=GUI:Checkbox(\"Use optional mitigation##UCOBOptMit\",settings.NAUR_UCOB_OptionalMit~=false)\n  if GUI:IsItemHovered() then GUI:SetTooltip(\"Sheet entries marked optional or 'if LB2':\\nP2 Transition party mit, Nael Quote 1 Feint/Addle/Dismantle, P3 Transition party mit + shields.\\nOff: those are skipped; everything else is unchanged.\") end\n  if not data.ucobMitSlotOptions then data.ucobMitSlotOptions={\"Primary\",\"Secondary\"} end\n  local slots=data.ucobMitSlotOptions\n  local si=settings.NAUR_UCOB_MitSlot==\"Secondary\" and 2 or 1\n  GUI:Text(\"Mitigation slot\")\n  GUI:SameLine(255)\n  local newSlot=GUI:Combo(\"##UCOBMitSlot\",si,slots)\n  if newSlot~=si and slots[newSlot] then settings.NAUR_UCOB_MitSlot=slots[newSlot] end\n  if GUI:IsItemHovered() then GUI:SetTooltip(\"Primary: Feint/Addle 1 slots, Golden Feint/Addle 1/3/5, party mit + Dismantle 1/4, Quote 1.\\nSecondary: Feint/Addle 2 slots, Golden 2/4, party mit + Dismantle 2/5, Quote 2.\\nUnnumbered sheet entries are pressed by either slot (buff checks prevent overlap).\") end\n end\n if GUI:CollapsingHeader(\"Golden Exaflares##UCOBExaSection\") then\n  if not data.ucobExaModes then data.ucobExaModes={\"Rolling circles\",\"Safe area\"} end\n  local modes=data.ucobExaModes\n  local mi=settings.NAUR_UCOB_GoldenExaflares==\"Safe area\" and 2 or 1\n  GUI:Text(\"Exaflare draw\")\n  GUI:SameLine(255)\n  local nm=GUI:Combo(\"##UCOBExaMode\",mi,modes)\n  if nm~=mi and modes[nm] then settings.NAUR_UCOB_GoldenExaflares=modes[nm] end\n  if GUI:IsItemHovered() then GUI:SetTooltip(\"Rolling circles: the next three blasts of each lane (current draw).\\nSafe area: green arena with the next three blasts of each lane cut out.\") end\n end\n if GUI:CollapsingHeader(\"Automarkers##UCOBAMSection\") then\n  settings.NAUR_UCOB_AMThunder=GUI:Checkbox(\"P2 Thunder automarker##UCOBAMThunder\",settings.NAUR_UCOB_AMThunder==true)\n  if GUI:IsItemHovered() then GUI:SetTooltip(\"Marks the two Chain Lightning (Thunderstruck) players in party-list order (Lemegeton's rule).\\nNo targeting: /mk <sign> <me> or <party slot>.\\nStops if a target already has a mark it didn't place. Off by default.\") end\n  if not data.ucobAMSignOptions then data.ucobAMSignOptions={\"Attack 1\",\"Attack 2\",\"Attack 3\",\"Attack 4\",\"Attack 5\",\"Attack 6\",\"Attack 7\",\"Attack 8\",\"Bind 1\",\"Bind 2\",\"Bind 3\",\"Ignore 1\",\"Ignore 2\",\"Square\",\"Circle\",\"Cross\",\"Triangle\"} end\n  local signs=data.ucobAMSignOptions\n  local function pick(label,id,key,default)\n   local cur=settings[key] or default\n   local idx=1\n   for i=1,#signs do if signs[i]==cur then idx=i break end end\n   GUI:Text(label)\n   GUI:SameLine(255)\n   local n=GUI:Combo(id,idx,signs)\n   if n~=idx and signs[n] then settings[key]=signs[n] end\n  end\n  pick(\"First Thunder mark\",\"##UCOBAMThunder1\",\"NAUR_UCOB_AMThunder1\",\"Attack 6\")\n  pick(\"Second Thunder mark\",\"##UCOBAMThunder2\",\"NAUR_UCOB_AMThunder2\",\"Attack 7\")\n  if (settings.NAUR_UCOB_AMThunder1 or \"Attack 6\")==(settings.NAUR_UCOB_AMThunder2 or \"Attack 7\") then GUI:TextColored(1,.4,.3,1,\"Both marks are the same sign; nothing will be marked.\") end\n  settings.NAUR_UCOB_AMClear=GUI:Checkbox(\"Clear marks when Thunderstruck ends##UCOBAMClear\",settings.NAUR_UCOB_AMClear~=false)\n  if GUI:IsItemHovered() then GUI:SetTooltip(\"Clears only the marks the automarker placed.\") end\n  GUI:Text(\"Last: \"..tostring(data.ucobAM and data.ucobAM.status or \"Idle\"))\n end\n GUI:PopItemWidth()\nend\nif profileStore.error then\n GUI:Text('Could not save preferences: '..profileStore.error)\n if GUI:Button('Retry saving preferences')then profileStore.failedContent=nil;profileStore.save()end\nend\nif data.naurStyle then data.naurStyle.gui() end\nGUI:End();profileStore.save()\nself.used=true",
 							name = "Assignment and potion settings",
 							uuid = "a7689b1f-29f6-541f-a839-c69ff7957246",
 							version = 2.1,
@@ -997,7 +1419,7 @@ local tbl =
 				name = "[NAUR] UCOB - Personal Assignment Settings",
 				timeRange = true,
 				timelineIndex = 4,
-				timerEndOffset = -1.2999999523163,
+				timerEndOffset = 1440,
 				timerStartOffset = -17,
 				uuid = "2d4a308e-6ea4-77d9-9d6c-934086d7a583",
 				version = 2,
@@ -1037,7 +1459,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return false end\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not s or Now()>=s.expires then return false end\nlocal slot=R.mySlot()\nif slot~=\"H1\" and slot~=\"H2\" then return false end\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal targetSlot=R.slotOf(s.target)\nlocal goIn=choice==\"In\"\nif targetSlot==\"H1\" or targetSlot==\"H2\" then goIn=targetSlot==slot end\nif choice==\"Unassigned\" and targetSlot~=\"H1\" and targetSlot~=\"H2\" then return false end\nreturn goIn==true",
+							conditionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not s or Now()>=s.expires then return false end\nlocal slot=R.mySlot()\nif slot~=\"H1\" and slot~=\"H2\" then return false end\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal targetSlot=R.slotOf(s.target)\nlocal goIn=choice==\"In\"\nif targetSlot==\"H1\" or targetSlot==\"H2\" then goIn=targetSlot==slot end\nif choice==\"Unassigned\" and targetSlot~=\"H1\" and targetSlot~=\"H2\" then return false end\nreturn goIn==true",
 							name = "Resolved Healer Assignment",
 							uuid = "56c3e3d1-f56b-9e68-80e6-717940280ad8",
 							version = 3,
@@ -1088,7 +1510,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return false end\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not s or Now()>=s.expires then return false end\nlocal slot=R.mySlot()\nif slot~=\"H1\" and slot~=\"H2\" then return false end\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal targetSlot=R.slotOf(s.target)\nlocal goIn=choice==\"In\"\nif targetSlot==\"H1\" or targetSlot==\"H2\" then goIn=targetSlot==slot end\nif choice==\"Unassigned\" and targetSlot~=\"H1\" and targetSlot~=\"H2\" then return false end\nreturn goIn==false",
+							conditionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not s or Now()>=s.expires then return false end\nlocal slot=R.mySlot()\nif slot~=\"H1\" and slot~=\"H2\" then return false end\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal targetSlot=R.slotOf(s.target)\nlocal goIn=choice==\"In\"\nif targetSlot==\"H1\" or targetSlot==\"H2\" then goIn=targetSlot==slot end\nif choice==\"Unassigned\" and targetSlot~=\"H1\" and targetSlot~=\"H2\" then return false end\nreturn goIn==false",
 							name = "Resolved Healer Assignment",
 							uuid = "f42143cc-6f7b-c045-8913-020744b18d15",
 							version = 3,
@@ -1116,7 +1538,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not s or Now()>=s.expires then self.used=true return end\nlocal slot=R.mySlot()\nif slot~=\"H1\" and slot~=\"H2\" then self.used=true return end\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal targetSlot=R.slotOf(s.target)\nlocal goIn=choice==\"In\"\nif targetSlot==\"H1\" or targetSlot==\"H2\" then goIn=targetSlot==slot end\nif not goIn or not R.isReady() then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest=target.pos\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\n-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobFirstFireball\nif not R or not R.current() or not s or Now()>=s.expires then self.used=true return end\nlocal slot=R.mySlot()\nif slot~=\"H1\" and slot~=\"H2\" then self.used=true return end\nlocal choice=ucobSettings.NAUR_UCOB_FirstFireballHealer or \"Unassigned\"\nlocal targetSlot=R.slotOf(s.target)\nlocal goIn=choice==\"In\"\nif targetSlot==\"H1\" or targetSlot==\"H2\" then goIn=targetSlot==slot end\nif not goIn or not R.isReady() then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest=target.pos\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Healer Stack Arrow",
 							uuid = "4b005849-f8c8-a4d5-a8bc-30e8406cf7ac",
 							version = 2.1,
@@ -1136,6 +1558,220 @@ local tbl =
 				timerEndOffset = 0.2,
 				timerStartOffset = -8,
 				uuid = "abb7fde8-e429-61e6-b355-671dcfde5ea5",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [NAUR] Simple guide text (2026-12-02): shows what to do right now. Any guide reaction can fill data.ucobGuide each frame:\n-- {t=Now(), text=\"what to do\", label=\"spot name\", x,y,z = spot, good=true when already in place}. Hidden 0.3s after the\n-- guide stops updating it.\nlocal g=data.ucobGuide\nif not g or Now()-g.t>300 then self.used=true return end\nlocal width,height=GUI:GetScreenSize()\nGUI:SetNextWindowPos(0,0,GUI.SetCond_Always)\nGUI:SetNextWindowSize(width,height,GUI.SetCond_Always)\nGUI:PushStyleColor(GUI.Col_WindowBg,0,0,0,0)\nlocal flags=GUI.WindowFlags_NoTitleBar+GUI.WindowFlags_NoResize+GUI.WindowFlags_NoMove+GUI.WindowFlags_NoScrollbar+GUI.WindowFlags_NoSavedSettings+GUI.WindowFlags_NoInputs+GUI.WindowFlags_NoFocusOnAppearing\nif GUI:Begin('##UCOBSimpleGuide',true,flags) then\n local color=g.good and 0xFF55FF55 or 0xFF33DDFF\n -- Big instruction near the top of the screen.\n if g.text then\n  GUI:SetWindowFontScale(2.2)\n  local w,h=GUI:CalcTextSize(g.text)\n  local x,y=width/2-w/2,height*0.18\n  GUI:AddRectFilled(x-10,y-6,x+w+10,y+h+6,0xB0000000,6)\n  GUI:AddText(x,y,color,g.text)\n end\n -- Spot name floating over the spot.\n if g.label and g.x then\n  local sx,sy=RenderManager:WorldToScreen({x=g.x,y=(g.y or 0)+1.5,z=g.z},true)\n  if sx and sy then\n   GUI:SetWindowFontScale(2.0)\n   local w,h=GUI:CalcTextSize(g.label)\n   GUI:AddRectFilled(sx-w/2-6,sy-h/2-3,sx+w/2+6,sy+h/2+3,0xB0000000,4)\n   GUI:AddText(sx-w/2,sy-h/2,color,g.label)\n  end\n end\n GUI:SetWindowFontScale(1)\nend\nGUI:End();GUI:PopStyleColor()\nself.used=true\n",
+							name = "Simple guide text",
+							uuid = "21d3da56-9d40-d913-a271-de4259c6ac8a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 13,
+				loop = true,
+				mechanicTime = 16.3,
+				name = "[NAUR] Simple guide text",
+				timeRange = true,
+				timelineIndex = 4,
+				timerEndOffset = 1440,
+				timerStartOffset = -17,
+				uuid = "98df9b17-b9a6-63f6-bf96-bce31725c9f5",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "7296952a-1baa-2568-8011-41c12368ea3a",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a27a1327-e268-f607-96e2-422355fbeaf6",
+									true,
+								},
+								
+								{
+									"5648f581-8382-6165-8f4e-c6380d5b3bf7",
+									true,
+								},
+								
+								{
+									"453f9e4a-aea3-944c-ac4a-b87999a41e26",
+									true,
+								},
+								
+								{
+									"fb1a531d-7e38-d6b7-9cf9-8e667ce6d983",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "e536dad5-efbd-5e04-b8ec-7c2ea33e9146",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a27a1327-e268-f607-96e2-422355fbeaf6",
+									true,
+								},
+								
+								{
+									"5648f581-8382-6165-8f4e-c6380d5b3bf7",
+									true,
+								},
+								
+								{
+									"453f9e4a-aea3-944c-ac4a-b87999a41e26",
+									true,
+								},
+								
+								{
+									"fb1a531d-7e38-d6b7-9cf9-8e667ce6d983",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "f5f87dbd-9661-785f-bdf3-ea53831caa9b",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a27a1327-e268-f607-96e2-422355fbeaf6",
+									true,
+								},
+								
+								{
+									"5648f581-8382-6165-8f4e-c6380d5b3bf7",
+									true,
+								},
+								
+								{
+									"453f9e4a-aea3-944c-ac4a-b87999a41e26",
+									true,
+								},
+								
+								{
+									"fb1a531d-7e38-d6b7-9cf9-8e667ce6d983",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "e33a5e1a-9a3c-1751-8218-babe709ecdd1",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "a27a1327-e268-f607-96e2-422355fbeaf6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "5648f581-8382-6165-8f4e-c6380d5b3bf7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "453f9e4a-aea3-944c-ac4a-b87999a41e26",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "fb1a531d-7e38-d6b7-9cf9-8e667ce6d983",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 16.3,
+				name = "[NAUR] DPS Mit - P1 Fireball 1",
+				timeRange = true,
+				timelineIndex = 4,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "f8c4a1e1-da4c-f6a1-ba98-be91456efca5",
 				version = 2,
 			},
 		},
@@ -1233,7 +1869,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nreturn isFarthest()",
+							conditionLua = "local function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nreturn isFarthest()",
 							name = "Furthest living player only",
 							uuid = "d9bc3ec5-5a89-b3b1-a711-3c046917c2f4",
 							version = 3,
@@ -1286,7 +1922,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn8 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn8=true end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn8 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn8=true end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "L4 first post-Fireball Liquid Hell edge bait",
 							uuid = "ecfccc92-48f8-8ea9-b8c2-b5af1119d7d4",
 							version = 2.1,
@@ -1306,6 +1942,129 @@ local tbl =
 				timerEndOffset = -0.1,
 				timerStartOffset = -5,
 				uuid = "4ea4e63d-63ae-0993-8358-4bb83e866622",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "c4e28c32-6916-76a5-9836-0cbf265e1ba6",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"20385c34-b654-2f04-b780-acd42ddca78f",
+									true,
+								},
+								
+								{
+									"8a228da8-c82f-2f77-b41f-8f111dc54801",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "2552e332-6fa7-64f2-99e6-925b0b262059",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"20385c34-b654-2f04-b780-acd42ddca78f",
+									true,
+								},
+								
+								{
+									"a3fb6b56-938a-a48e-a43c-1b4f171bac49",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "6e91ff05-c9f0-fed4-b3d9-0cf2243a0706",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "20385c34-b654-2f04-b780-acd42ddca78f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "68a41fd4-25d5-30df-a2c7-b14581bf194b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "8a228da8-c82f-2f77-b41f-8f111dc54801",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "a3fb6b56-938a-a48e-a43c-1b4f171bac49",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 36,
+				name = "[NAUR] DPS Mit - P1 Fireball 2 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 8,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "195662e9-d575-7bf1-aad9-167712fc2af8",
 				version = 2,
 			},
 		},
@@ -1344,7 +2103,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn10 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn10=true end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn10 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn10=true end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "L4 early Liquid Hell edge bait",
 							uuid = "ac0cb3f0-15bf-f712-9212-a5efa2f16405",
 							version = 2.1,
@@ -1402,7 +2161,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\ndata.ucobFirstIntercept=nil\nif not R or not R.current() or eventArgs.entityID~=R.idOf(\"R1\") then self.used=true return end\nlocal dest=nil\nlocal count=0\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 dest={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobFirstIntercept={dest=dest,expires=Now()+12000} end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\ndata.ucobFirstIntercept=nil\nif not R or not R.current() or eventArgs.entityID~=R.idOf(\"R1\") then self.used=true return end\nlocal dest=nil\nlocal count=0\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 dest={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobFirstIntercept={dest=dest,expires=Now()+12000} end\nself.used=true",
 							conditions = 
 							{
 								
@@ -1461,7 +2220,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nreturn R and R.current() and R.mySlot()==\"R2\" and eventArgs.entityID==R.idOf(\"R1\") and (function() local lh=data.ucobLiquidAlert return lh~=nil and Now()-lh.last<2500 and lh.count<5 end)()",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nreturn R and R.current() and R.mySlot()==\"R2\" and eventArgs.entityID==R.idOf(\"R1\") and (function() local lh=data.ucobLiquidAlert return lh~=nil and Now()-lh.last<2500 and lh.count<5 end)()",
 							dequeueIfLuaFalse = true,
 							name = "Caster intercepts marked physical ranged",
 							uuid = "666e65b8-e98b-636b-9dfe-cc57a7ffd318",
@@ -1493,7 +2252,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobFirstIntercept\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R2\" or not s or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobFirstIntercept\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R2\" or not s or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "First Hatch caster personal intercept arrow",
 							uuid = "9b737e08-f94b-97aa-abe2-d28647b99728",
 							version = 2.1,
@@ -1585,7 +2344,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p or eventArgs.entityID~=p.id then self.used=true return end\ndata.ucobSingleHatch12=nil\n-- Keep the existing physical-ranged/caster interception assignment.\nif p.id==R.idOf(\"R1\") then local lh=data.ucobLiquidAlert if lh and Now()-lh.last<2500 and lh.count<5 then self.used=true return end end\nlocal count,link=0,nil\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 link={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobSingleHatch12={target=p.id,dest=link,ready=true,expires=Now()+12000} end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p or eventArgs.entityID~=p.id then self.used=true return end\ndata.ucobSingleHatch12=nil\n-- Keep the existing physical-ranged/caster interception assignment.\nif p.id==R.idOf(\"R1\") then local lh=data.ucobLiquidAlert if lh and Now()-lh.last<2500 and lh.count<5 then self.used=true return end end\nlocal count,link=0,nil\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 link={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobSingleHatch12={target=p.id,dest=link,ready=true,expires=Now()+12000} end\nself.used=true",
 							conditions = 
 							{
 								
@@ -1639,7 +2398,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobSingleHatch12\nif not R or not R.current() or not R.isReady() or not p or not s or s.target~=p.id or not s.ready or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobSingleHatch12\nif not R or not R.current() or not R.isReady() or not p or not s or s.target~=p.id or not s.ready or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P1 First Hatch - Marked Player Neurolink Arrow",
 							uuid = "07dbc5e6-781e-cb0f-9cde-b0b3e6654148",
 							version = 2.1,
@@ -1774,7 +2533,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobSingleHatch12\nif not s or not s.ready or s.soakAlert then return false end\nreturn s.target==p.id and Now()<s.expires",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobSingleHatch12\nif not s or not s.ready or s.soakAlert then return false end\nreturn s.target==p.id and Now()<s.expires",
 							dequeueIfLuaFalse = true,
 							name = "Assigned soak ready",
 							uuid = "e39e479a-e6ef-eecf-ae3e-7ac6c3637cfa",
@@ -1848,7 +2607,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobFirstIntercept\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nreturn R.mySlot()==\"R2\" and Now()<s.expires",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobFirstIntercept\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nreturn R.mySlot()==\"R2\" and Now()<s.expires",
 							dequeueIfLuaFalse = true,
 							name = "Your soak ready",
 							uuid = "ee648df3-6ab3-0103-969a-da959ac3bebc",
@@ -1904,7 +2663,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn13 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn13=true end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn13 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn13=true end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "L4 early Liquid Hell edge bait",
 							uuid = "475f5ccc-8ab2-fa0f-a16b-a6ba34f048e0",
 							version = 2.1,
@@ -2053,7 +2812,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobSecondIntercept\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R2\" or not s or not s.ready or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobSecondIntercept\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R2\" or not s or not s.ready or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Second Hatch caster personal intercept arrow",
 							uuid = "98da4e38-5a7b-2f49-8009-6fc907c80cf0",
 							version = 2.1,
@@ -2087,7 +2846,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\ndata.ucobSecondIntercept=nil\nif not R or not R.current() or eventArgs.entityID~=R.idOf(\"R1\") then self.used=true return end\nlocal dest=nil\nlocal count=0\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 dest={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobSecondIntercept={dest=dest,expires=Now()+12000,ready=false} end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\ndata.ucobSecondIntercept=nil\nif not R or not R.current() or eventArgs.entityID~=R.idOf(\"R1\") then self.used=true return end\nlocal dest=nil\nlocal count=0\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 dest={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobSecondIntercept={dest=dest,expires=Now()+12000,ready=false} end\nself.used=true",
 							conditions = 
 							{
 								
@@ -2146,7 +2905,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nreturn R and R.current() and R.mySlot()==\"R2\" and eventArgs.entityID==R.idOf(\"R1\") and (function() local lh=data.ucobLiquidAlert return lh~=nil and Now()-lh.last<2500 and lh.count<5 end)()",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nreturn R and R.current() and R.mySlot()==\"R2\" and eventArgs.entityID==R.idOf(\"R1\") and (function() local lh=data.ucobLiquidAlert return lh~=nil and Now()-lh.last<2500 and lh.count<5 end)()",
 							dequeueIfLuaFalse = true,
 							name = "Caster intercepts marked physical ranged",
 							uuid = "aea31b40-9edc-637a-901a-0f9b0760c6a7",
@@ -2235,7 +2994,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p or eventArgs.entityID~=p.id then self.used=true return end\ndata.ucobSingleHatch15=nil\n-- Keep the existing physical-ranged/caster interception assignment.\nif p.id==R.idOf(\"R1\") then local lh=data.ucobLiquidAlert if lh and Now()-lh.last<2500 and lh.count<5 then self.used=true return end end\nlocal count,link=0,nil\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 link={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobSingleHatch15={target=p.id,dest=link,ready=false,expires=Now()+12000} end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p or eventArgs.entityID~=p.id then self.used=true return end\ndata.ucobSingleHatch15=nil\n-- Keep the existing physical-ranged/caster interception assignment.\nif p.id==R.idOf(\"R1\") then local lh=data.ucobLiquidAlert if lh and Now()-lh.last<2500 and lh.count<5 then self.used=true return end end\nlocal count,link=0,nil\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==2001151 then count=count+1 link={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nif count==1 then data.ucobSingleHatch15={target=p.id,dest=link,ready=false,expires=Now()+12000} end\nself.used=true",
 							conditions = 
 							{
 								
@@ -2289,7 +3048,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobSingleHatch15\nif not R or not R.current() or not R.isReady() or not p or not s or s.target~=p.id or not s.ready or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobSingleHatch15\nif not R or not R.current() or not R.isReady() or not p or not s or s.target~=p.id or not s.ready or Now()>=s.expires then self.used=true return end\nlocal dest=s.dest\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P1 Second Hatch - Marked Player Neurolink Arrow",
 							uuid = "6dc81c06-d96c-5c0b-9c80-50ffa595405c",
 							version = 2.1,
@@ -2424,7 +3183,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobSingleHatch15\nif not s or not s.ready or s.soakAlert then return false end\nreturn s.target==p.id and Now()<s.expires",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobSingleHatch15\nif not s or not s.ready or s.soakAlert then return false end\nreturn s.target==p.id and Now()<s.expires",
 							dequeueIfLuaFalse = true,
 							name = "Assigned soak ready",
 							uuid = "465f03a9-0c2f-7d6e-9ad4-f9e7a33c553b",
@@ -2498,7 +3257,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobSecondIntercept\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nreturn R.mySlot()==\"R2\" and Now()<s.expires and s.ready",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobSecondIntercept\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nreturn R.mySlot()==\"R2\" and Now()<s.expires and s.ready",
 							dequeueIfLuaFalse = true,
 							name = "Your soak ready",
 							uuid = "a46bebc0-3dc1-84d6-ab9a-92297d026e95",
@@ -2600,7 +3359,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn18 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn18=true end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn18 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn18=true end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "L4 early Liquid Hell edge bait",
 							uuid = "b40e522c-85f7-8550-93dd-291aa812bf4e",
 							version = 2.1,
@@ -2658,7 +3417,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn20 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn20=true end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn20 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn20=true end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "L4 early Liquid Hell edge bait",
 							uuid = "5f76c91e-5795-bfef-8a10-0efee6cd43d0",
 							version = 2.1,
@@ -2705,7 +3464,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch22\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=true}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch22=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch22\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=true}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch22=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
 							conditions = 
 							{
 								
@@ -2759,7 +3518,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch22\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n if Now()-s.lastMarker<450 then self.used=true return end\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch22\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\n-- Phase on the frame the Neurolink buff (1434) appears; buffs present at first assignment are ignored.\nif pair and pair.phase==0 and pair.target then\n s.preBuff=s.preBuff or {}\n local pre=s.preBuff\n if pre[pair.target]==nil then pre[pair.target]=TensorCore.hasBuff(pair.target,1434) end\n if not pre[pair.target] and TensorCore.hasBuff(pair.target,1434) then pair.phase=1 end\nend\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P1 double Hatch deterministic personal arrows",
 							uuid = "8819e831-9795-bb30-8b67-fdb6bfb79411",
 							version = 2.1,
@@ -2890,7 +3649,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch22\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch22\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
 							dequeueIfLuaFalse = true,
 							name = "Assigned soak ready",
 							uuid = "a513899a-7c5e-6d94-8f16-5adc57a7a8e4",
@@ -2923,6 +3682,156 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "edbecf7e-cc6c-4695-944b-1bd5157bb9a5",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.ucobFireball124 = {target=eventArgs.entityID, expires=Now()+9000}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"393b1f7e-b0c8-4e62-bbd9-82acefcafd38",
+									true,
+								},
+							},
+							name = "Fireball 124.6 - Capture stack target",
+							uuid = "ed156b2e-5a7f-7152-88c6-fd11ff436c1b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID == 117",
+							dequeueIfLuaFalse = true,
+							name = "Fireball 124.6 - Capture stack target",
+							uuid = "393b1f7e-b0c8-4e62-bbd9-82acefcafd38",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 4,
+				mechanicTime = 124.6,
+				name = "[NAUR] Fireball 124.6 - Capture stack target",
+				timeRange = true,
+				timelineIndex = 24,
+				timerEndOffset = 1,
+				timerStartOffset = -9,
+				uuid = "d951715c-d497-1f15-b804-994691a7e345",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.ucobFireball124 = nil\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"d8da5760-ebdf-8b1b-81ad-c878feaafea3",
+									true,
+								},
+							},
+							name = "Fireball 124.6 - Clear stack arrow",
+							uuid = "51760212-7472-a2f4-b682-5b8d4e0b2ed5",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 1482 and eventArgs.spellID == 9900",
+							dequeueIfLuaFalse = true,
+							name = "Fireball 124.6 - Clear stack arrow",
+							uuid = "d8da5760-ebdf-8b1b-81ad-c878feaafea3",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 2,
+				mechanicTime = 124.6,
+				name = "[NAUR] Fireball 124.6 - Clear stack arrow",
+				timeRange = true,
+				timelineIndex = 24,
+				timerEndOffset = 3,
+				timerStartOffset = -4,
+				uuid = "b9310b48-c62d-8c7c-b1c4-698ba13ae299",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local stack = data.ucobFireball124\nlocal now = Now()\nif not stack or now >= stack.expires then return end\nlocal player = TensorCore.mGetPlayer()\nif not player or not player.alive or player.id == stack.target then return end\nlocal transition = data.ucobP1Transition\nif transition and now < transition.expires then return end\nif data.ucobOwnHatchPending and now < data.ucobOwnHatchPending then return end\nfor _, index in ipairs({22, 27, 31, 36}) do\n local hatch = data[\"ucobMultiHatch\" .. index]\n local pair = hatch and hatch.assignments and hatch.assignments[player.id]\n if pair and pair.phase == 0 and pair.target == player.id and now - hatch.started < 25000 then return end\nend\nlocal volley = data.ucobLiquidAlert\nif volley and volley.own and volley.count < 5 and now - volley.last < 6500 then return end\nlocal boss = data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\nif boss and boss.targetid == player.id then return end\nlocal target = TensorCore.mGetEntity(stack.target)\nif not target or not target.alive or not target.pos then return end\nlocal dest = target.pos\nif volley then\n for _, puddle in ipairs(volley.puddles or {}) do\n  if now < puddle.expires and (dest.x-puddle.x)^2+(dest.z-puddle.z)^2 < 36 then return end\n end\nend\nlocal p = player\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n drawer:addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),math.max(0.1,distance-tip),0.55,tip,1.1,false,flags)\nend\ndrawer:addCircle(dest.x,dest.y,dest.z,0.8,false,flags)\nself.used=true",
+							name = "Fireball 124.6 - Stack player arrow",
+							uuid = "c7c8ba66-f74d-de76-86e1-20e634b80205",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 124.6,
+				name = "[NAUR] Fireball 124.6 - Stack player arrow",
+				timeRange = true,
+				timelineIndex = 24,
+				timerEndOffset = 2,
+				timerStartOffset = -4,
+				uuid = "a5a8dda9-0a50-a0ba-94ab-a45b943bdddb",
+				version = 2,
+			},
 		},
 	},
 	[26] = 
@@ -2994,7 +3903,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch27\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch27=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch27\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch27=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
 							conditions = 
 							{
 								
@@ -3048,7 +3957,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch27\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n if Now()-s.lastMarker<450 then self.used=true return end\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch27\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\n-- Phase on the frame the Neurolink buff (1434) appears; buffs present at first assignment are ignored.\nif pair and pair.phase==0 and pair.target then\n s.preBuff=s.preBuff or {}\n local pre=s.preBuff\n if pre[pair.target]==nil then pre[pair.target]=TensorCore.hasBuff(pair.target,1434) end\n if not pre[pair.target] and TensorCore.hasBuff(pair.target,1434) then pair.phase=1 end\nend\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P1 double Hatch deterministic personal arrows",
 							uuid = "6ad57068-f624-7f48-93d3-f5f87f6a1732",
 							version = 2.1,
@@ -3237,7 +4146,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch27\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch27\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
 							dequeueIfLuaFalse = true,
 							name = "Assigned soak ready",
 							uuid = "549c38b3-7af9-04e9-8337-4f383d232ad0",
@@ -3338,7 +4247,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn30 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn30=true end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal function isFarthest()\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\nif not data.ucobLHBaitWarn30 and isFarthest() then AnyoneCore.Shotcall('Liquid Hell, bait edge', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobLHBaitWarn30=true end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() or R.mySlot()~=\"R1\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nif distance<0.5 then self.used=true return end\nlocal dest={x=p.pos.x/distance*21,y=0,z=p.pos.z/distance*21}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "L4 early Liquid Hell edge bait",
 							uuid = "a0637816-c94d-c0ca-ba92-9e4975738293",
 							version = 2.1,
@@ -3385,7 +4294,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch31\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=true}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch31=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch31\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=true}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch31=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
 							conditions = 
 							{
 								
@@ -3439,7 +4348,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch31\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n if Now()-s.lastMarker<450 then self.used=true return end\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch31\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\n-- Phase on the frame the Neurolink buff (1434) appears; buffs present at first assignment are ignored.\nif pair and pair.phase==0 and pair.target then\n s.preBuff=s.preBuff or {}\n local pre=s.preBuff\n if pre[pair.target]==nil then pre[pair.target]=TensorCore.hasBuff(pair.target,1434) end\n if not pre[pair.target] and TensorCore.hasBuff(pair.target,1434) then pair.phase=1 end\nend\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P1 double Hatch deterministic personal arrows",
 							uuid = "8953f140-edfe-c654-a144-4dbcb6ab50a0",
 							version = 2.1,
@@ -3570,7 +4479,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch31\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch31\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
 							dequeueIfLuaFalse = true,
 							name = "Assigned soak ready",
 							uuid = "232bc068-0f7e-6c3e-b9ad-189135bd73cf",
@@ -3674,7 +4583,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch36\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch36=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch36\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch36=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
 							conditions = 
 							{
 								
@@ -3728,7 +4637,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch36\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n if Now()-s.lastMarker<450 then self.used=true return end\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal transition=data.ucobP1Transition\nif transition and Now()<transition.expires then self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch36\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- Refresh only unresolved pairings; never restart the original lifetime.\nif s.assignments and Now()>=(s.nextAssignmentCheck or 0) then\n local resolved=false\n for _,pair in pairs(s.assignments) do if pair.phase>=1 then resolved=true;break end end\n if not resolved then s.assignments=nil end\n s.nextAssignmentCheck=Now()+1000\nend\nif not s.assignments then\n -- Snapshot current positions after marker settling, before locking assignments.\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=2 or #s.links<2 then self.used=true return end\n -- Compare both complete pairings using current positions after marker settling.\n -- Each player receives a separate link; Quickmarch order breaks equal-cost ties.\n local function match(ids,links)\n  -- Respect a marked player already inside a link before comparing travel.\n  for i,link in ipairs(links) do\n   local best,cost=nil,4\n   for _,id in ipairs(ids) do\n    local pos=s.positions[id]\n    local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n    if d<cost then best=id;cost=d end\n   end\n   if best then\n    local other=ids[1]==best and ids[2] or ids[1]\n    if i==1 then return {best,other} else return {other,best} end\n   end\n  end\n  local function distance(id,link)\n   local p=s.positions[id]\n   local dx,dz=p.x-link.x,p.z-link.z\n   return math.sqrt(dx*dx+dz*dz)\n  end\n  local direct=distance(ids[1],links[1])+distance(ids[2],links[2])\n  local swapped=distance(ids[1],links[2])+distance(ids[2],links[1])\n  if swapped<direct-0.001 then return {ids[2],ids[1]} end\n  return {ids[1],ids[2]}\n end\n local links={}\n for i=1,2 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n s.nextAssignmentCheck=Now()+1000\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\n-- Phase on the frame the Neurolink buff (1434) appears; buffs present at first assignment are ignored.\nif pair and pair.phase==0 and pair.target then\n s.preBuff=s.preBuff or {}\n local pre=s.preBuff\n if pre[pair.target]==nil then pre[pair.target]=TensorCore.hasBuff(pair.target,1434) end\n if not pre[pair.target] and TensorCore.hasBuff(pair.target,1434) then pair.phase=1 end\nend\nif not pair or pair.phase>=1 or not s.ready then self.used=true return end\nlocal link=pair.link\nlocal dest=link\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P1 double Hatch deterministic personal arrows",
 							uuid = "ae70a37f-e694-51c2-bd07-329718633346",
 							version = 2.1,
@@ -3917,7 +4826,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch36\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch36\nif not s or not s.ready or s.soakAlert then return false end\nlocal a=s.assignments and s.assignments[p.id]\nreturn a~=nil and a.target==p.id and a.phase==0 and Now()-s.started<25000",
 							dequeueIfLuaFalse = true,
 							name = "Assigned soak ready",
 							uuid = "a00a48d5-9cf8-0834-8eb0-23247462ab14",
@@ -4063,7 +4972,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobP1Transition\nif not s or Now()>=s.expires then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\n-- Stack with the party: point at the most clustered group of party members (not me): the member with\n-- the most others within 6y, then the average position of that group.\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal pts={}\nif R and R.current() and R.isReady() then\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nelse\n for _,e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nend\nif #pts==0 then self.used=true return end\nlocal best,bestN=nil,-1\nfor i=1,#pts do\n local n=0\n for j=1,#pts do\n  local dx,dz=pts[i].x-pts[j].x,pts[i].z-pts[j].z\n  if dx*dx+dz*dz<=36 then n=n+1 end\n end\n if n>bestN then best,bestN=pts[i],n end\nend\nlocal sx,sz,c=0,0,0\nfor j=1,#pts do\n local dx,dz=best.x-pts[j].x,best.z-pts[j].z\n if dx*dx+dz*dz<=36 then sx,sz,c=sx+pts[j].x,sz+pts[j].z,c+1 end\nend\nlocal dest={x=sx/c,y=p.pos.y,z=sz/c}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance>0.8 then\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end\nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true\n",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal s=data.ucobP1Transition\nif not s or Now()>=s.expires then self.used=true return end\n-- Anti-flicker: the spread arrow takes over once the transition cones are known.\nlocal cones=data.ucobTransitionSlices\nif cones and Now()<cones.expires then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\n-- Stack with the party: point at the most clustered group of party members (not me): the member with\n-- the most others within 6y, then the average position of that group.\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal pts={}\nif R and R.current() and R.isReady() then\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nelse\n for _,e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nend\nif #pts==0 then self.used=true return end\nlocal best,bestN=nil,-1\nfor i=1,#pts do\n local n=0\n for j=1,#pts do\n  local dx,dz=pts[i].x-pts[j].x,pts[i].z-pts[j].z\n  if dx*dx+dz*dz<=36 then n=n+1 end\n end\n if n>bestN then best,bestN=pts[i],n end\nend\nlocal sx,sz,c=0,0,0\nfor j=1,#pts do\n local dx,dz=best.x-pts[j].x,best.z-pts[j].z\n if dx*dx+dz*dz<=36 then sx,sz,c=sx+pts[j].x,sz+pts[j].z,c+1 end\nend\nlocal raw={x=sx/c,y=p.pos.y,z=sz/c}\n-- Anti-flicker: glide toward the cluster centre instead of snapping between tied groups each frame.\nlocal sm=s.smoothDest\nif not sm then sm={x=raw.x,z=raw.z};s.smoothDest=sm else sm.x=sm.x+(raw.x-sm.x)*0.12;sm.z=sm.z+(raw.z-sm.z)*0.12 end\nlocal dest={x=sm.x,y=p.pos.y,z=sm.z}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance>1.5 then\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end\nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true\n",
 							name = "P1 transition D marker arrow",
 							uuid = "b29e4918-c647-c932-977e-112eb7dbbb92",
 							version = 2.1,
@@ -4213,7 +5122,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobTransitionSlices\nif not R or not R.current() or not R.isReady() or not s or Now()>=s.expires then self.used=true return end\nlocal angles={T1=-22.5,H1=-67.5,M1=-112.5,R1=-157.5,T2=22.5,H2=67.5,M2=112.5,R2=157.5}\nlocal angle=angles[R.mySlot()]\nif not angle then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal now=Now()\nlocal phase=math.rad(s.phase*22.5)\nangle=(s.localAngle or math.rad(angle))+phase\nlocal function wrap(a) return (a+math.pi)%(2*math.pi)-math.pi end\nlocal px,pz=p.pos.x,p.pos.z\nlocal pr=math.sqrt(px*px+pz*pz)\nlocal pa=math.atan2(px,-pz)\nlocal cones=s.cones\nlocal threshold=math.cos(math.rad(12.25))\nlocal function safeRoute(x,z)\n for step=1,12 do\n  local t=step/12\n  local sx,sz=px+(x-px)*t,pz+(z-pz)*t\n  local radius=math.sqrt(sx*sx+sz*sz)\n  if radius<5 then return false end\n  if cones then\n   for _,c in pairs(cones) do\n    if now<c.expires then\n     local dot=(sx*c.x+sz*c.z)/radius\n     local initial=pr>0 and (px*c.x+pz*c.z)/pr or 1\n     if dot>threshold and (initial<=threshold or dot>initial+0.0001) then return false end\n    end\n   end\n  end\n end\n return true\nend\nlocal function waypoint(a)\n local delta=wrap(a-pa)\n if math.abs(delta)>math.rad(10) and pr>5 then a=pa+(delta>0 and 1 or -1)*math.rad(10) end\n return {x=math.sin(a)*18,y=0,z=-math.cos(a)*18}\nend\nlocal dest=waypoint(angle)\nif cones and not safeRoute(dest.x,dest.z) then\n local best,cost=nil,math.huge\n local ph=math.atan2(px,pz)\n for _,c in pairs(cones) do\n  if now<c.expires then\n   local h=c.heading-math.pi/8\n   local delta=wrap(h-ph)\n   local score=math.abs(delta)+(delta>0 and 0.00001 or 0)\n   if score<cost then best=h;cost=score end\n  end\n end\n if best then\n  angle=math.atan2(math.sin(best),-math.cos(best))\n  s.localAngle=angle-phase\n  dest=waypoint(angle)\n end\nend\nlocal showArrow=safeRoute(dest.x,dest.z)\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif showArrow and distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobTransitionSlices\nif not R or not R.current() or not R.isReady() or not s or Now()>=s.expires then self.used=true return end\nlocal angles={T1=-22.5,H1=-67.5,M1=-112.5,R1=-157.5,T2=22.5,H2=67.5,M2=112.5,R2=157.5}\nlocal angle=angles[R.mySlot()]\nif not angle then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal now=Now()\nlocal phase=math.rad(s.phase*22.5)\nangle=(s.localAngle or math.rad(angle))+phase\nlocal function wrap(a) return (a+math.pi)%(2*math.pi)-math.pi end\nlocal px,pz=p.pos.x,p.pos.z\nlocal pr=math.sqrt(px*px+pz*pz)\nlocal pa=math.atan2(px,-pz)\nlocal cones=s.cones\nlocal threshold=math.cos(math.rad(12.25))\nlocal function safeRoute(x,z)\n for step=1,12 do\n  local t=step/12\n  local sx,sz=px+(x-px)*t,pz+(z-pz)*t\n  local radius=math.sqrt(sx*sx+sz*sz)\n  if radius<5 then return false end\n  if cones then\n   for _,c in pairs(cones) do\n    if now<c.expires then\n     local dot=(sx*c.x+sz*c.z)/radius\n     local initial=pr>0 and (px*c.x+pz*c.z)/pr or 1\n     if dot>threshold and (initial<=threshold or dot>initial+0.0001) then return false end\n    end\n   end\n  end\n end\n return true\nend\nlocal function waypoint(a)\n local delta=wrap(a-pa)\n if math.abs(delta)>math.rad(10) and pr>5 then a=pa+(delta>0 and 1 or -1)*math.rad(10) end\n return {x=math.sin(a)*18,y=0,z=-math.cos(a)*18}\nend\nlocal dest=waypoint(angle)\nif cones and not safeRoute(dest.x,dest.z) then\n local best,cost=nil,math.huge\n local ph=math.atan2(px,pz)\n for _,c in pairs(cones) do\n  if now<c.expires then\n   local h=c.heading-math.pi/8\n   local delta=wrap(h-ph)\n   local score=math.abs(delta)+(delta>0 and 0.00001 or 0)\n   if score<cost then best=h;cost=score end\n  end\n end\n if best then\n  angle=math.atan2(math.sin(best),-math.cos(best))\n  s.localAngle=angle-phase\n  dest=waypoint(angle)\n end\nend\n-- Anti-flicker: only switch the arrow on/off after the route result has held for 300ms.\nlocal safe=safeRoute(dest.x,dest.z)\nif s.arrowOn==nil then s.arrowOn=safe end\nif safe~=s.arrowOn then\n s.arrowFlipAt=s.arrowFlipAt or now\n if now-s.arrowFlipAt>=300 then s.arrowOn=safe;s.arrowFlipAt=nil end\nelse s.arrowFlipAt=nil end\nlocal showArrow=s.arrowOn\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif showArrow and distance>1.2 then\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P2 transition personal spread then clockwise arrow",
 							uuid = "8b18142c-bd56-bc94-a6d7-fa5492ef2cda",
 							version = 2.1,
@@ -4305,7 +5214,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif R and R.current() and eventArgs.entityContentID==1482 and R.slotOf(eventArgs.targetID) then data.ucobLastTwinAggro=eventArgs.targetID end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif R and R.current() and eventArgs.entityContentID==1482 and R.slotOf(eventArgs.targetID) then data.ucobLastTwinAggro=eventArgs.targetID end\nself.used=true",
 							conditions = 
 							{
 								
@@ -4363,7 +5272,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "if eventArgs.entityContentID==1482 and not eventArgs.isTargetable then\n local R=AnyoneCore and AnyoneCore.Roster\n local e=TensorCore.mGetEntity(eventArgs.entityID)\n local id=data.ucobLastTwinAggro\n if R and R.current() and e and R.slotOf(e.targetid) then id=e.targetid end\n data.ucobLandingMark={id=id,volley=0,last=0,active=false}\nend\nself.used=true",
+							actionLua = "if eventArgs.entityContentID==1482 and not eventArgs.isTargetable then\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local e=TensorCore.mGetEntity(eventArgs.entityID)\n local id=data.ucobLastTwinAggro\n if R and R.current() and e and R.slotOf(e.targetid) then id=e.targetid end\n data.ucobLandingMark={id=id,volley=0,last=0,active=false}\nend\nself.used=true",
 							name = "P2 freeze last Twintania aggro",
 							uuid = "594636f6-b860-2f9f-98f7-bd4d8fdc662a",
 							version = 2.1,
@@ -4605,7 +5514,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "data.ucobP1LHEnded=true\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobOpeningMeteorTimers\nif not s or now-s.started>20000 then s={started=now,last=0,hit={},count=0,volley=0};data.ucobOpeningMeteorTimers=s end\nif now-s.last<1500 then self.used=true return end\ns.last=now;s.volley=s.volley+1\nif s.volley>2 then self.used=true return end\nlocal remaining=s.volley==1 and 1600 or 600\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.hp.current>0 and not s.hit[e.id] then\n  local id=e.id\n  AnyoneCore.addWorldTextCountdown(remaining,setmetatable({entityID=id},{__index=function(t,k) local e=TensorCore.mGetEntity(t.entityID);if not e then return 0 end;if k=='x' then return e.pos.x elseif k=='y' then return e.pos.y+1.8 elseif k=='z' then return e.pos.z end end}),0xFFFFFFFF,true,.85)\n end\nend\nself.used=true",
+							actionLua = "data.ucobP1LHEnded=true\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobOpeningMeteorTimers\nif not s or now-s.started>20000 then s={started=now,last=0,hit={},count=0,volley=0};data.ucobOpeningMeteorTimers=s end\nif now-s.last<1500 then self.used=true return end\ns.last=now;s.volley=s.volley+1\nif s.volley>2 then self.used=true return end\nlocal remaining=s.volley==1 and 1600 or 600\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.hp.current>0 and not s.hit[e.id] then\n  local id=e.id\n  AnyoneCore.addWorldTextCountdown(remaining,setmetatable({entityID=id},{__index=function(t,k) local e=TensorCore.mGetEntity(t.entityID);if not e then return 0 end;if k=='x' then return e.pos.x elseif k=='y' then return e.pos.y+1.8 elseif k=='z' then return e.pos.z end end}),0xFFFFFFFF,true,.85)\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -4712,6 +5621,238 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "b4c8e21f-4e0e-3969-8bcf-b99729dcc8a8",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3563b9b4-9485-0075-9fbc-07f5ac5db169",
+									true,
+								},
+								
+								{
+									"36ada93b-2742-e5cd-9b89-55693a2fb48d",
+									true,
+								},
+								
+								{
+									"730a9593-1f51-e133-aca8-967b61684e26",
+									true,
+								},
+								
+								{
+									"5750d13f-38d3-5909-a6ae-e15e87a92e5b",
+									true,
+								},
+								
+								{
+									"c6d8dc01-d26e-ba51-b0b5-d826eead5674",
+									true,
+								},
+								
+								{
+									"08d63ca3-f250-27b1-b8cf-09acbfb5d4d8",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "71bf1577-1a68-e5b6-b619-42e0976ea45f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3563b9b4-9485-0075-9fbc-07f5ac5db169",
+									true,
+								},
+								
+								{
+									"36ada93b-2742-e5cd-9b89-55693a2fb48d",
+									true,
+								},
+								
+								{
+									"730a9593-1f51-e133-aca8-967b61684e26",
+									true,
+								},
+								
+								{
+									"5750d13f-38d3-5909-a6ae-e15e87a92e5b",
+									true,
+								},
+								
+								{
+									"c6d8dc01-d26e-ba51-b0b5-d826eead5674",
+									true,
+								},
+								
+								{
+									"08d63ca3-f250-27b1-b8cf-09acbfb5d4d8",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "8b38834e-c406-ddf8-989d-361845e8319b",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3563b9b4-9485-0075-9fbc-07f5ac5db169",
+									true,
+								},
+								
+								{
+									"36ada93b-2742-e5cd-9b89-55693a2fb48d",
+									true,
+								},
+								
+								{
+									"730a9593-1f51-e133-aca8-967b61684e26",
+									true,
+								},
+								
+								{
+									"5750d13f-38d3-5909-a6ae-e15e87a92e5b",
+									true,
+								},
+								
+								{
+									"c6d8dc01-d26e-ba51-b0b5-d826eead5674",
+									true,
+								},
+								
+								{
+									"08d63ca3-f250-27b1-b8cf-09acbfb5d4d8",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "c63dd57c-07e5-522c-8fde-fb97f61430ed",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "36ada93b-2742-e5cd-9b89-55693a2fb48d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "730a9593-1f51-e133-aca8-967b61684e26",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "5750d13f-38d3-5909-a6ae-e15e87a92e5b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "c6d8dc01-d26e-ba51-b0b5-d826eead5674",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "08d63ca3-f250-27b1-b8cf-09acbfb5d4d8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Menu toggle: DPS Mitigation > Use optional mitigation (sheet's optional / if-LB2 entries).\nlocal s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_OptionalMit~=false",
+							name = "Optional Mit On",
+							uuid = "3563b9b4-9485-0075-9fbc-07f5ac5db169",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 200,
+				name = "[NAUR] DPS Mit - P2 Transition",
+				timeRange = true,
+				timelineIndex = 39,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "bbd9b610-3482-1b33-b514-28084280e248",
+				version = 2,
+			},
+		},
 	},
 	[40] = 
 	{
@@ -4736,7 +5877,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobOpeningSpreads\nif not s or now-s.started>20000 then s={started=now,resolved={},shapes={}} data.ucobOpeningSpreads=s end\nlocal slots={\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}\nfor _,slot in ipairs(slots) do\n local e=R.entOf(slot)\n if e and not s.resolved[e.id] then\n  if s.shapes[e.id] then Argus.deleteTimedShape(s.shapes[e.id]) end\n  local safe=true\n  for _,otherSlot in ipairs(slots) do\n   local other=R.entOf(otherSlot)\n   if other and other.id~=e.id then\n    local dx,dz=e.pos.x-other.pos.x,e.pos.z-other.pos.z\n    if dx*dx+dz*dz<16 then safe=false break end\n   end\n  end\n  local color=safe and GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65) or GUI:ColorConvertFloat4ToU32(1,0.15,0.1,0.65)\n  local drawer=TensorCore.getStaticDrawer(color,2)\n  s.shapes[e.id]=drawer:addTimedCircleOnEnt(350,e.id,4,0,false,true,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n end\nend\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobOpeningSpreads\nif not s or now-s.started>20000 then s={started=now,resolved={},shapes={}} data.ucobOpeningSpreads=s end\nlocal slots={\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}\nfor _,slot in ipairs(slots) do\n local e=R.entOf(slot)\n if e and not s.resolved[e.id] then\n  local safe=true\n  for _,otherSlot in ipairs(slots) do\n   local other=R.entOf(otherSlot)\n   if other and other.id~=e.id then\n    local dx,dz=e.pos.x-other.pos.x,e.pos.z-other.pos.z\n    if dx*dx+dz*dz<16 then safe=false break end\n   end\n  end\n  local color=safe and GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65) or GUI:ColorConvertFloat4ToU32(1,0.15,0.1,0.65)\n  local drawer=TensorCore.getStaticDrawer(color,2)\n  -- Anti-blink (2026-12-02): keep one timed circle per player; only replace it (new one first, then delete the old) when\n  -- its colour changes or it is about to run out, so there is never a frame without a circle.\n  s.meta=s.meta or {}\n  local m=s.meta[e.id]\n  if not s.shapes[e.id] or not m or m.safe~=safe or now-m.at>700 then\n   local old=s.shapes[e.id]\n   s.shapes[e.id]=drawer:addTimedCircleOnEnt(1000,e.id,4,0,false,true,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n   if old then Argus.deleteTimedShape(old) end\n   s.meta[e.id]={safe=safe,at=now}\n  end\n end\nend\nself.used=true",
 							name = "P2 opener Meteor Stream spacing circles",
 							uuid = "4d1c93d4-0595-d9ed-887d-fadf80334c31",
 							version = 2.1,
@@ -4934,7 +6075,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local cones=data.ucobTransitionSlices\nif cones and Now()<cones.expires then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobP2LandingRegroup\nif not R or not R.current() or not R.isReady() or not p or not s or Now()>=s.expires then self.used=true return end\nlocal slot=R.mySlot()\nif not slot or slot==\"T1\" or slot==\"T2\" then self.used=true return end\nlocal b=TensorCore.mGetEntity(s.boss)\nif not b or b.contentid~=2612 then self.used=true return end\nlocal dest={x=b.pos.x-math.sin(b.pos.h)*3,y=b.pos.y,z=b.pos.z-math.cos(b.pos.h)*3}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal cones=data.ucobTransitionSlices\nif cones and Now()<cones.expires then self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobP2LandingRegroup\nif not R or not R.current() or not R.isReady() or not p or not s or Now()>=s.expires then self.used=true return end\nlocal slot=R.mySlot()\nif not slot or slot==\"T1\" or slot==\"T2\" then self.used=true return end\nlocal b=TensorCore.mGetEntity(s.boss)\nif not b or b.contentid~=2612 then self.used=true return end\nlocal dest={x=b.pos.x-math.sin(b.pos.h)*3,y=b.pos.y,z=b.pos.z-math.cos(b.pos.h)*3}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Regroup Behind Boss - Non Tanks",
 							uuid = "b5621ea9-a979-4ece-bdda-652698e4bd09",
 							version = 2.1,
@@ -5083,7 +6224,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif R and R.current() then\n local targets={}\n for _,id in ipairs(eventArgs.hitTargets) do if R.slotOf(id) then targets[#targets+1]=id end end\n local order={T1=1,H1=2,M1=3,R1=4,T2=5,H2=6,M2=7,R2=8}\n table.sort(targets,function(a,b) return order[R.slotOf(a)]<order[R.slotOf(b)] end)\n data.ucobThunderTargets=targets\nend\nself.used=true",
+							actionLua = "-- Chain Lightning (9927) finished: its hitTargets list arrives empty here (debug 2026-11-23: hits=0), so the targets\n-- are resolved by \"P2 Thunder target resolver\" from who gains Thunderstruck (466) right after this cast.\ndata.ucobThunderPending={t=Now()}\ndata.ucobThunderTargets=nil\ndata.ucobThunderTargetsParty=nil\nself.used=true\n",
 							conditions = 
 							{
 								
@@ -5141,7 +6282,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal targets=data.ucobThunderTargets\nif not R or not R.current() or not targets then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,0.15,0.15,0.5),2)\nfor _,id in ipairs(targets) do\n local e=TensorCore.mGetEntity(id)\n if e and id~=R.idOf(R.mySlot()) then d:addCircle(e.pos.x,e.pos.y,e.pos.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nif not R.isReady() then self.used=true return end\nlocal rank=nil\nfor i,id in ipairs(targets) do if id==R.idOf(R.mySlot()) then rank=i end end\nlocal s=data.ucobThunderMode\nlocal n=data.ucobThunderNael and TensorCore.mGetEntity(data.ucobThunderNael)\nif not rank or not s or not n then self.used=true return end\nlocal radius=s.mode==\"out\" and 11 or 5\nlocal side=rank==1 and -1 or 1\n-- NAUR: thunders make a Mickey Mouse shape on the side of Nael opposite the party.\nlocal cx,cz,cn=0,0,0\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n local thunder=false\n if e then for _,id in ipairs(targets) do if id==e.id then thunder=true end end end\n if e and not thunder and e.hp and e.hp.current>0 then cx=cx+e.pos.x cz=cz+e.pos.z cn=cn+1 end\nend\nlocal ux,uz=0,-1\nif cn>0 then local ax,az=n.pos.x-cx/cn,n.pos.z-cz/cn local l=math.sqrt(ax*ax+az*az) if l>0.5 then ux,uz=ax/l,az/l end end\nlocal rx,rz=-uz,ux\nlocal dest={x=n.pos.x+(ux+side*rx)*radius*0.70710678,y=n.pos.y,z=n.pos.z+(uz+side*rz)*radius*0.70710678}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal targets=data.ucobThunderTargets\nif not R or not R.current() or not targets then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,0.15,0.15,0.5),2)\nfor _,id in ipairs(targets) do\n local e=TensorCore.mGetEntity(id)\n if e and id~=R.idOf(R.mySlot()) then d:addCircle(e.pos.x,e.pos.y,e.pos.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nif not R.isReady() then self.used=true return end\nlocal rank=nil\nfor i,id in ipairs(targets) do if id==R.idOf(R.mySlot()) then rank=i end end\nlocal s=data.ucobThunderMode\nlocal n=data.ucobThunderNael and TensorCore.mGetEntity(data.ucobThunderNael)\nif not rank or not s or not n then self.used=true return end\nlocal radius=s.mode==\"out\" and 11 or 5\nlocal side=rank==1 and -1 or 1\n-- NAUR: thunders make a Mickey Mouse shape on the side of Nael opposite the party.\nlocal cx,cz,cn=0,0,0\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n local thunder=false\n if e then for _,id in ipairs(targets) do if id==e.id then thunder=true end end end\n if e and not thunder and e.hp and e.hp.current>0 then cx=cx+e.pos.x cz=cz+e.pos.z cn=cn+1 end\nend\nlocal ux,uz=0,-1\nif cn>0 then local ax,az=n.pos.x-cx/cn,n.pos.z-cz/cn local l=math.sqrt(ax*ax+az*az) if l>0.5 then ux,uz=ax/l,az/l end end\nlocal rx,rz=-uz,ux\nlocal dest={x=n.pos.x+(ux+side*rx)*radius*0.70710678,y=n.pos.y,z=n.pos.z+(uz+side*rz)*radius*0.70710678}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P2 Thunder circles and north personal arrows",
 							uuid = "8895186c-bacf-e694-89bf-e2f46419f059",
 							version = 2.1,
@@ -5374,7 +6515,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobDoomWave\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not s or not R or not R.current() then self.used=true return end\nlocal slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\nlocal first=nil\nlocal remaining=math.huge\nfor _,slot in ipairs(slots) do\n local id=R.idOf(slot)\n if id then\n local b=TensorCore.getBuff(id,210)\n if b and b.duration>0 and b.duration<remaining then first=id;remaining=b.duration end\n end\nend\ns.first=first;s.remaining=remaining\nif first then s.seen=true\nelseif s.seen or Now()-s.started>2500 then data.ucobDoomWave=nil end\nself.used=true",
+							actionLua = "local s=data.ucobDoomWave\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not s or not R or not R.current() then self.used=true return end\nlocal slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\nlocal first=nil\nlocal remaining=math.huge\nfor _,slot in ipairs(slots) do\n local id=R.idOf(slot)\n if id then\n local b=TensorCore.getBuff(id,210)\n if b and b.duration>0 and b.duration<remaining then first=id;remaining=b.duration end\n end\nend\ns.first=first;s.remaining=remaining\nif first then s.seen=true\nelseif s.seen or Now()-s.started>2500 then data.ucobDoomWave=nil end\nself.used=true",
 							name = "Doom priority tracking",
 							uuid = "f126103b-6394-bbb6-9836-b500ec2a3d0c",
 							version = 2.1,
@@ -5485,7 +6626,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local wave=data.ucobDoomWave\nlocal s=data.ucobCleansePatches\nif not wave or wave.warned or not s then return false end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or wave.first~=p.id or s.owner~=p.id or not TensorCore.getBuff(p,210) then return false end\nlocal q=s.patches[1]\nreturn q~=nil and Now()<q.expires",
+							conditionLua = "local wave=data.ucobDoomWave\nlocal s=data.ucobCleansePatches\nif not wave or wave.warned or not s then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or wave.first~=p.id or s.owner~=p.id or not TensorCore.getBuff(p,210) then return false end\nlocal q=s.patches[1]\nreturn q~=nil and Now()<q.expires",
 							dequeueIfLuaFalse = true,
 							name = "Own turn and blue cleanse patch",
 							uuid = "3079025d-870a-13e0-8352-44365c2a0d32",
@@ -5643,7 +6784,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobCleansePatches\nlocal wave=data.ucobDoomWave\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or not wave or not p or not R or not R.current() or not R.isReady() or wave.first~=p.id or s.owner~=p.id or not TensorCore.getBuff(p,210) then self.used=true return end\nlocal q=s.patches[1]\nif q and Now()<q.expires then\n local d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.1,0.85,1,0.7),2)\n d:addCircle(q.x,q.y,q.z,1,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n local dest={x=q.x,y=q.y,z=q.z}\n local dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\n local distance=math.sqrt(dx*dx+dz*dz)\n if distance>0.8 then\n  local tip=math.min(1.5,distance*0.35)\n  local arrow=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\n   do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \n end\nend\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal s=data.ucobCleansePatches\nlocal wave=data.ucobDoomWave\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or not wave or not p or not R or not R.current() or not R.isReady() or wave.first~=p.id or s.owner~=p.id or not TensorCore.getBuff(p,210) then self.used=true return end\nlocal q=s.patches[1]\nif q and Now()<q.expires then\n local d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.1,0.85,1,0.7),2)\n d:addCircle(q.x,q.y,q.z,1,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n local dest={x=q.x,y=q.y,z=q.z}\n local dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\n local distance=math.sqrt(dx*dx+dz*dz)\n if distance>0.8 then\n  local tip=math.min(1.5,distance*0.35)\n  local arrow=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\n   do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \n end\nend\nself.used=true",
 							name = "P2 Doom Cleanse - Shortest Doom Personal Patch",
 							uuid = "0bbb9009-6544-b9d9-b1a0-bd5caaf95c29",
 							version = 2.1,
@@ -5918,6 +7059,73 @@ local tbl =
 				timerEndOffset = 200,
 				timerStartOffset = -25,
 				uuid = "8065baef-0720-efba-8cb9-06024b8747e0",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- [NAUR] P2 Thunder Automarker (2026-11-22; v3 2026-12-02 rebuilt like the TOP [AM] Writer). Rule from Lemegeton (UltUcob.cs\n-- ChainLightningAm): the two Chain Lightning targets get a mark each in party-list order; the marks are cleared when\n-- Thunderstruck (466) drops.\n-- Marking (as in top_testdraw): the game's own marker action, ActionList:Get(12, marker):Cast(id). No targeting, no chat\n-- commands. All marks go out one per frame; a mark that isn't there 0.6s later is sent again (up to 6 tries). A mark\n-- anyone else placed on the party stops the set. Only marks this writer placed are ever cleared.\nlocal store = _G.NAUR_UCOB_SettingsStore\nlocal values = store and store.values\nif values == nil then self.used = true return end\n\nlocal AM = data.ucobAM\nif AM ~= nil and AM.version ~= 3 then AM = nil end\nif AM == nil then\n    AM = { version = 3, owned = {}, status = \"Idle\" }\n    data.ucobAM = AM\n    AM.SLOTS = { \"T1\", \"T2\", \"H1\", \"H2\", \"M1\", \"M2\", \"R1\", \"R2\" }\n    -- Sign name -> the game's marker number (ActionList type 12; also what entity.marker reads).\n    AM.MARKER = {\n        [\"Attack 1\"] = 1, [\"Attack 2\"] = 2, [\"Attack 3\"] = 3, [\"Attack 4\"] = 4, [\"Attack 5\"] = 5,\n        [\"Attack 6\"] = 15, [\"Attack 7\"] = 16, [\"Attack 8\"] = 17,\n        [\"Bind 1\"] = 6, [\"Bind 2\"] = 7, [\"Bind 3\"] = 8, [\"Ignore 1\"] = 9, [\"Ignore 2\"] = 10,\n        Square = 11, Circle = 12, Cross = 13, Triangle = 14,\n    }\n    function AM.say(text)\n        AM.status = text\n        d(\"[UCOB Automarkers] \" .. text)\n        TensorCore.timelineLogToFile(\"[UCOB Automarkers] \" .. text .. \"\\n\")\n    end\n    function AM.party()\n        local R = NAUR_Roster or (AnyoneCore and AnyoneCore.Roster)\n        if R == nil or R.current() == nil then return nil end\n        local party = {}\n        for rank, slot in ipairs(AM.SLOTS) do\n            local e = R.entOf(slot)\n            if e and e.id then party[#party + 1] = { slot = slot, rank = rank, id = e.id } end\n        end\n        return party\n    end\n    function AM.slotName(id)\n        for _, p in ipairs(AM.party() or {}) do if p.id == id then return p.slot end end\n        return \"?\"\n    end\n    -- Put a sign on a player. Sending the sign a player already wears takes it off (used by clearTick).\n    function AM.send(marker, id)\n        local ok, result = pcall(function()\n            local action = ActionList:Get(12, marker)\n            return action ~= nil and action:Cast(id)\n        end)\n        AM.lastSend = (ok and \"\" or \"error \") .. tostring(result)\n    end\n    function AM.tick(key, queue)\n        local now = Now()\n        local w = AM.writer\n        if w == nil or w.key ~= key then\n            w = { key = key, start = now, sent = {} }\n            AM.writer = w\n        end\n        if w.done or w.blocked or now - w.start < 200 then return end\n        -- A foreign mark on anyone in the party aborts the whole set.\n        for _, p in ipairs(AM.party() or {}) do\n            local e = TensorCore.mGetEntity(p.id)\n            local s = w.sent[p.id]\n            if e and e.marker and e.marker ~= 0 and AM.owned[p.id] ~= e.marker and not (s and s.marker == e.marker) then\n                w.blocked = true\n                AM.say(key .. \": stopped, someone already has a mark\")\n                return\n            end\n        end\n        local missing = false\n        for _, a in ipairs(queue) do\n            local e = TensorCore.mGetEntity(a.id)\n            local s0 = w.sent[a.id]\n            -- Placed: the sign we asked for, or (Attack 6-8 may read back under another number) any new mark after our send.\n            -- Never resend in that case: sending a worn sign again takes it off.\n            if e and e.marker and e.marker ~= 0 and (e.marker == a.marker or (s0 and e.marker ~= s0.before)) then\n                AM.owned[a.id] = e.marker\n                if s0 then s0.marker = e.marker end\n            else\n                missing = true\n                local s = w.sent[a.id]\n                if e == nil then\n                    if now - w.start > 6000 then\n                        w.blocked = true\n                        AM.say(key .. \": stopped, \" .. AM.slotName(a.id) .. \" isn't visible\")\n                        return\n                    end\n                elseif s == nil then\n                    AM.send(a.marker, a.id)\n                    w.sent[a.id] = { marker = a.marker, before = e.marker or 0, at = now, tries = 1 }\n                    return\n                elseif now - s.at > 600 then\n                    if s.tries >= 6 then\n                        w.blocked = true\n                        AM.say(string.format(\"%s: stopped, mark %d on %s didn't land (%s)\", key, a.marker, AM.slotName(a.id), tostring(AM.lastSend)))\n                        return\n                    end\n                    AM.send(a.marker, a.id)\n                    s.at, s.tries = now, s.tries + 1\n                    return\n                end\n            end\n        end\n        if not missing then\n            w.done = true\n            AM.say(string.format(\"%s: marks placed (%.1fs)\", key, (now - w.start) / 1000))\n        end\n    end\n    -- Clear the marks this writer placed on `ids`, one per frame. Returns true when none of ours is left.\n    function AM.clearTick(key, ids)\n        local now = Now()\n        local c = AM.clearer\n        if c == nil or c.key ~= key then\n            c = { key = key, sent = {} }\n            AM.clearer = c\n        end\n        if c.done then return true end\n        if c.blocked then return false end\n        local left = false\n        for _, id in ipairs(ids) do\n            local e = TensorCore.mGetEntity(id)\n            if e and (e.marker == nil or e.marker == 0) then\n                AM.owned[id] = nil\n            elseif e and AM.owned[id] == e.marker then\n                left = true\n                local s = c.sent[id]\n                if s == nil then\n                    AM.send(e.marker, id)\n                    c.sent[id] = { at = now, tries = 1 }\n                    return false\n                elseif now - s.at > 600 then\n                    if s.tries >= 6 then\n                        c.blocked = true\n                        AM.say(key .. \": a mark didn't clear (\" .. tostring(AM.lastSend) .. \")\")\n                        return false\n                    end\n                    AM.send(e.marker, id)\n                    s.at, s.tries = now, s.tries + 1\n                    return false\n                end\n            end\n        end\n        if left then return false end\n        c.done = true\n        AM.say(key .. \": marks cleared\")\n        return true\n    end\nend\n\n-- A new pull (the timer drops): forget the last pull, but clear any of our marks still up first.\nlocal t = TensorReactions_CurrentTimer or 0\nif AM.lastTime and t < AM.lastTime - 5 then\n    local left = {}\n    for id in pairs(AM.owned) do left[#left + 1] = id end\n    AM.leftover = #left > 0 and left or nil\n    AM.writer, AM.clearer = nil, nil\nend\nAM.lastTime = t\nif AM.leftover then\n    if values.NAUR_UCOB_AMClear == false or AM.clearTick(\"leftover\", AM.leftover) then AM.leftover = nil end\n    self.used = true\n    return\nend\n\nif values.NAUR_UCOB_AMThunder ~= true then self.used = true return end\nlocal wave = data.ucobThunderWave\nlocal targets = data.ucobThunderTargetsParty or data.ucobThunderTargets\n_G.UCOB_AMDebug = { t = Now(), wave = wave, n = targets and #targets or -1, status = AM.status, lastSend = AM.lastSend }\nif wave == nil or targets == nil or #targets < 2 then self.used = true return end\nlocal key = \"Thunder \" .. wave\nlocal m1 = AM.MARKER[values.NAUR_UCOB_AMThunder1 or \"Attack 6\"]\nlocal m2 = AM.MARKER[values.NAUR_UCOB_AMThunder2 or \"Attack 7\"]\nif m1 == nil or m2 == nil or m1 == m2 then\n    local why = key .. \": the two Thunder signs must be different\"\n    if AM.status ~= why then AM.say(why) end\n    self.used = true\n    return\nend\n\n-- Thunderstruck gone from either target: this wave is over, clear our marks.\nlocal ended = not TensorCore.hasBuff(targets[1], 466) or not TensorCore.hasBuff(targets[2], 466)\nlocal w = AM.writer\nif ended then\n    if (w and w.key == key) or (AM.clearer and AM.clearer.key == key) then\n        if w and not w.done and not w.blocked then w.blocked = true end\n        if values.NAUR_UCOB_AMClear ~= false then AM.clearTick(key, { targets[1], targets[2] }) end\n    end\n    self.used = true\n    return\nend\nAM.tick(key, { { id = targets[1], marker = m1 }, { id = targets[2], marker = m2 } })\nself.used = true\n",
+							name = "P2 Thunder Automarker",
+							uuid = "e90bf676-b635-ebfb-bec0-de11a9fee076",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				loop = true,
+				mechanicTime = 222.1,
+				name = "[NAUR] P2 Thunder Automarker",
+				timeRange = true,
+				timelineIndex = 47,
+				timerEndOffset = 95,
+				timerStartOffset = -2,
+				uuid = "61498735-45cf-a302-b9e1-05837677cdfe",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Resolves the two Chain Lightning targets from Thunderstruck (466) on the Party Roster, then draws the telegraph and\n-- countdown once and starts a new automarker wave. Only runs while a Chain Lightning is pending (<= 2s).\nlocal pend=data.ucobThunderPending\nif not pend then self.used=true return end\nif Now()-pend.t>2000 then data.ucobThunderPending=nil;self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then self.used=true return end\nlocal targets={}\nfor _,sl in ipairs({\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}) do\n local e=R.entOf(sl)\n if e and TensorCore.hasBuff(e.id,466) then targets[#targets+1]=e.id end\nend\nif #targets<2 and Now()-pend.t<1500 then self.used=true return end\ndata.ucobThunderPending=nil\nif #targets==0 then self.used=true return end\ndata.ucobThunderTargets=targets\ndata.ucobThunderTargetsParty=targets\ndata.ucobThunderWave=(data.ucobThunderWave or 0)+1\n_G.UCOB_ThunderDebug={t=Now(),targets=#targets,wave=data.ucobThunderWave,stage='resolved'}\nlocal fill=TensorCore.getCachedDrawer(0x400000FF,0x500000FF,0x700000FF,0xFF0000FF,2)\nfor _,id in ipairs(targets) do\n local b=TensorCore.getBuff(id,466)\n local ms=math.floor(((b and b.duration and b.duration>0) and b.duration or 6.0)*1000)\n fill:addTimedCircleOnEnt(ms,id,5,0,false,true,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n AnyoneCore.addWorldTextCountdown(ms,setmetatable({entityID=id},{__index=function(t,k)\n  local e=TensorCore.mGetEntity(t.entityID)\n  if not e then return 0 end\n  if k=='x' then return e.pos.x elseif k=='y' then return e.pos.y+1 elseif k=='z' then return e.pos.z end\n end}),0xFFFFFFFF,true,1.2)\nend\nself.used=true\n",
+							name = "P2 Thunder target resolver",
+							uuid = "a10d2708-86b6-f44b-99ac-ad0d2021b9e7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 222.1,
+				name = "P2 Thunder target resolver",
+				timeRange = true,
+				timelineIndex = 47,
+				timerEndOffset = 200,
+				timerStartOffset = -25,
+				uuid = "084cda32-3ff7-419e-8530-c9574e693e2f",
 				version = 2,
 			},
 		},
@@ -6719,6 +7927,34 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				name = "Draw Thunder",
+				uuid = "6923233b-9fe6-938d-8480-0a7094fda3f0",
+				version = 2,
+			},
+			inheritedObjectUUID = "1252000d-b07d-ccce-82fb-d610fea88d0a",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Automark Thunder Debuffs",
+				uuid = "fb7c763a-7913-d4a8-b087-1fe2b3e54723",
+				version = 2,
+			},
+			inheritedObjectUUID = "a77bc066-b670-64ef-9407-2b54af531698",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
+		},
 	},
 	[51] = 
 	{
@@ -6776,7 +8012,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
 							dequeueIfLuaFalse = true,
 							name = "Fire tether on party",
 							uuid = "3304c236-49cc-23d5-8358-a98e961f98ba",
@@ -6831,7 +8067,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide51\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=1==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide51\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=1==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "32d4555f-68eb-7855-bd57-a978295415a9",
@@ -6886,7 +8122,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide51\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=1==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide51\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=1==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "40270b26-04a2-6e75-8ab3-a80d068901e0",
@@ -6941,7 +8177,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide51\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=1==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide51\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=1==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "6d9738cf-361a-aa85-839a-b4ff36c007f3",
@@ -7020,6 +8256,433 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "self.used=true",
+							conditions = 
+							{
+								
+								{
+									"64bf0c3f-d03f-e9d0-946b-9d8387d136a8",
+									true,
+								},
+							},
+							name = "No-op",
+							uuid = "190c7de5-c59c-5a34-a340-30d2012421ec",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide51'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							name = "Fill missing fire target",
+							uuid = "64bf0c3f-d03f-e9d0-946b-9d8387d136a8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR Personal Guidance",
+				loop = true,
+				mechanicTime = 241.1,
+				name = "[NAUR] Nael Fire Tether - Live tether fallback (51)",
+				timeRange = true,
+				timelineIndex = 51,
+				timerEndOffset = -0.5,
+				timerStartOffset = -9,
+				uuid = "a955d83b-5da1-185d-981e-89a204bc7ac4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "80d4926d-dcb9-7b6d-8d10-16a1cc36af95",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3cb4a346-ddd7-52c9-8d07-0b868d2a90cd",
+									true,
+								},
+								
+								{
+									"4a0f1270-63d7-0145-9f4c-244b03c1049a",
+									true,
+								},
+								
+								{
+									"978f9cd2-6fd1-b181-961f-28525f45c376",
+									true,
+								},
+								
+								{
+									"81b8f26f-57e9-d83a-9696-5378a6ac7cef",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "0b4b417d-4b87-8da3-901c-c8856c0ca6c7",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1dc992c0-851e-2e97-9f85-277f6c676e5c",
+									true,
+								},
+								
+								{
+									"3cb4a346-ddd7-52c9-8d07-0b868d2a90cd",
+									true,
+								},
+								
+								{
+									"8fe5dea3-1780-b303-8af3-142996eac910",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "28de360d-63d6-36ea-9cc4-63ea541fc952",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3cb4a346-ddd7-52c9-8d07-0b868d2a90cd",
+									true,
+								},
+								
+								{
+									"4a0f1270-63d7-0145-9f4c-244b03c1049a",
+									true,
+								},
+								
+								{
+									"978f9cd2-6fd1-b181-961f-28525f45c376",
+									true,
+								},
+								
+								{
+									"81b8f26f-57e9-d83a-9696-5378a6ac7cef",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "cea1edcd-f22c-3c58-a467-cf31d2c766b2",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"3cb4a346-ddd7-52c9-8d07-0b868d2a90cd",
+									true,
+								},
+								
+								{
+									"4a0f1270-63d7-0145-9f4c-244b03c1049a",
+									true,
+								},
+								
+								{
+									"978f9cd2-6fd1-b181-961f-28525f45c376",
+									true,
+								},
+								
+								{
+									"81b8f26f-57e9-d83a-9696-5378a6ac7cef",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "47441eb4-12ef-de1c-9e37-ce1bac61eb4b",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "3cb4a346-ddd7-52c9-8d07-0b868d2a90cd",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "8fe5dea3-1780-b303-8af3-142996eac910",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "4a0f1270-63d7-0145-9f4c-244b03c1049a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "978f9cd2-6fd1-b181-961f-28525f45c376",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "81b8f26f-57e9-d83a-9696-5378a6ac7cef",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Menu toggle: DPS Mitigation > Use optional mitigation (sheet's optional / if-LB2 entries).\nlocal s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_OptionalMit~=false",
+							name = "Optional Mit On",
+							uuid = "1dc992c0-851e-2e97-9f85-277f6c676e5c",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 241.1,
+				name = "[NAUR] DPS Mit - P2 Quote 1",
+				timeRange = true,
+				timelineIndex = 51,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "a02c250c-23c3-87ec-a104-8d6fb1abfac0",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"79268f14-c0aa-7504-b8ee-59a1a5e7b1d1",
+									true,
+								},
+								
+								{
+									"def31387-0d3a-aa49-8919-20c6238ebb7b",
+									true,
+								},
+								
+								{
+									"de145744-fb40-8864-bd89-587bfce7bec0",
+									true,
+								},
+								
+								{
+									"f6a46974-7a85-3086-9e1f-f247a76fcb79",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "7ac8b0cd-6d5c-13a3-9515-8b845548272f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"79268f14-c0aa-7504-b8ee-59a1a5e7b1d1",
+									true,
+								},
+								
+								{
+									"def31387-0d3a-aa49-8919-20c6238ebb7b",
+									true,
+								},
+								
+								{
+									"de145744-fb40-8864-bd89-587bfce7bec0",
+									true,
+								},
+								
+								{
+									"8e01a954-ca02-78fa-90a1-d96adaedfef3",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "7a05855b-ca2b-a4e0-872f-bcc7e789025f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "def31387-0d3a-aa49-8919-20c6238ebb7b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "de145744-fb40-8864-bd89-587bfce7bec0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "f6a46974-7a85-3086-9e1f-f247a76fcb79",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "8e01a954-ca02-78fa-90a1-d96adaedfef3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Menu toggle: DPS Mitigation > Use optional mitigation (sheet's optional / if-LB2 entries).\nlocal s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_OptionalMit~=false",
+							name = "Optional Mit On",
+							uuid = "79268f14-c0aa-7504-b8ee-59a1a5e7b1d1",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 241.1,
+				name = "[NAUR] DPS Mit - P2 Quote 1 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 51,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "e3250375-4d65-654d-bf77-6c8165e4cdfa",
+				version = 2,
+			},
+		},
 	},
 	[54] = 
 	{
@@ -7077,7 +8740,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
 							dequeueIfLuaFalse = true,
 							name = "Fire tether on party",
 							uuid = "b1aaab11-db4f-9422-a97c-2e4ca764d862",
@@ -7132,7 +8795,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide54\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=2==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide54\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=2==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "3079816a-91d7-c471-a767-1a5f16c829cd",
@@ -7187,7 +8850,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide54\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=2==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide54\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=2==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "60e427b5-a876-4f22-9fc5-db1a6c4a95ba",
@@ -7242,7 +8905,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide54\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=2==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide54\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=2==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "7844947b-7f6e-8758-9dc3-ffdf69d8552b",
@@ -7321,6 +8984,258 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "self.used=true",
+							conditions = 
+							{
+								
+								{
+									"887ca70d-7051-58a1-bea8-a6cd7f175a67",
+									true,
+								},
+							},
+							name = "No-op",
+							uuid = "f5b5d9ab-a2ad-7f8e-ad4a-cf3b6b6f99a6",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide54'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							name = "Fill missing fire target",
+							uuid = "887ca70d-7051-58a1-bea8-a6cd7f175a67",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR Personal Guidance",
+				loop = true,
+				mechanicTime = 256,
+				name = "[NAUR] Nael Fire Tether - Live tether fallback (54)",
+				timeRange = true,
+				timelineIndex = 54,
+				timerEndOffset = -0.5,
+				timerStartOffset = -9,
+				uuid = "b96f8437-914b-3ff5-8afb-6c57f4a8f3fa",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "db4ed0e6-0584-5e31-bd5a-6572177dfc05",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a0643557-49a7-398c-9a23-730d9d849bd9",
+									true,
+								},
+								
+								{
+									"e94dcadc-b71c-2c54-906f-81f8fbc73eb8",
+									false,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "0da5d75f-a4c8-9b3e-9747-71303250f811",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "a0643557-49a7-398c-9a23-730d9d849bd9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "e94dcadc-b71c-2c54-906f-81f8fbc73eb8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 256,
+				name = "[NAUR] DPS Mit - P2 Quote 2",
+				timeRange = true,
+				timelineIndex = 54,
+				timerEndOffset = -1,
+				timerStartOffset = -10,
+				uuid = "3768623a-b448-eb5f-9f3c-ed50308e22d7",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"b6aff681-b27f-344e-982b-da313db55da1",
+									true,
+								},
+								
+								{
+									"c5918754-6d54-84b9-858d-dc15c3677808",
+									false,
+								},
+								
+								{
+									"71d360e9-061a-71f8-912f-6ae47043da7e",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "608b0ef5-3cce-8a36-9d29-9cc0d0e67076",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"b6aff681-b27f-344e-982b-da313db55da1",
+									true,
+								},
+								
+								{
+									"c5918754-6d54-84b9-858d-dc15c3677808",
+									false,
+								},
+								
+								{
+									"e70eb731-57d5-b11f-a6ba-efb187c02993",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "3321565b-bba1-100c-8a4f-59c5497ada01",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "b6aff681-b27f-344e-982b-da313db55da1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "c5918754-6d54-84b9-858d-dc15c3677808",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "71d360e9-061a-71f8-912f-6ae47043da7e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "e70eb731-57d5-b11f-a6ba-efb187c02993",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 256,
+				name = "[NAUR] DPS Mit - P2 Quote 2 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 54,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "14c635bb-1aea-c945-95da-03db3fe07177",
+				version = 2,
+			},
+		},
 	},
 	[55] = 
 	{
@@ -7349,6 +9264,20 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				name = "Draw Thunder",
+				uuid = "f390db3f-ce86-4bc0-8b0a-ab00d6d01405",
+				version = 2,
+			},
+			inheritedObjectUUID = "56fe82fb-fd3e-a083-9046-f7374aa30cb5",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
+		},
 	},
 	[59] = 
 	{
@@ -7362,6 +9291,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Thunder",
+				uuid = "7779b960-8f99-9ce4-8d0e-8880d2dacaee",
+				version = 2,
+			},
+			inheritedObjectUUID = "440cfaa7-c98b-df5c-b73f-272a7f19201c",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 	},
 	[60] = 
@@ -7420,7 +9363,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
 							dequeueIfLuaFalse = true,
 							name = "Fire tether on party",
 							uuid = "c464d3f2-b7e7-bff2-8ba8-d27c104143bd",
@@ -7475,7 +9418,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide60\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=3==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide60\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=3==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "a57b7dd7-84f3-2306-b7f9-a659243d6dcb",
@@ -7530,7 +9473,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide60\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=3==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide60\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=3==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "949ca82d-422e-2ac6-b0ef-ac78d2ad1470",
@@ -7585,7 +9528,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide60\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=3==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide60\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=3==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "cd3dd76f-19f8-4d9b-b010-3f0cfb7b23e8",
@@ -7661,6 +9604,58 @@ local tbl =
 				timerEndOffset = 2,
 				timerStartOffset = -2,
 				uuid = "455e1f93-ce5e-3904-96e6-cec3a97fb128",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "self.used=true",
+							conditions = 
+							{
+								
+								{
+									"ea9fc1a5-27d3-9b80-a8a2-70abe9de854c",
+									true,
+								},
+							},
+							name = "No-op",
+							uuid = "91b8adca-8a30-711f-9ce1-a4223aa2ba0d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide60'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							name = "Fill missing fire target",
+							uuid = "ea9fc1a5-27d3-9b80-a8a2-70abe9de854c",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR Personal Guidance",
+				loop = true,
+				mechanicTime = 281.9,
+				name = "[NAUR] Nael Fire Tether - Live tether fallback (60)",
+				timeRange = true,
+				timelineIndex = 60,
+				timerEndOffset = -0.5,
+				timerStartOffset = -9,
+				uuid = "bc3045b3-7fc9-491a-bfab-7436dab7380f",
 				version = 2,
 			},
 		},
@@ -8047,7 +10042,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nreturn R and R.current() and eventArgs.newTetherID==5 and R.slotOf(eventArgs.newTargetID)~=nil",
 							dequeueIfLuaFalse = true,
 							name = "Fire tether on party",
 							uuid = "57c1639f-b6ba-5f91-9740-e928498a965a",
@@ -8102,7 +10097,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide63\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=4==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide63\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=4==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"stack\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "8ec258b0-99f6-3fdd-87cf-de765ee5b10d",
@@ -8157,7 +10152,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide63\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=4==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide63\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=4==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"out\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "2d5193c7-aefc-1da7-bf1b-5c5211cb26c7",
@@ -8212,7 +10207,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobFireGuide63\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=4==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
+							conditionLua = "local s=data.ucobFireGuide63\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or s.warned or Now()>=s.expires or not R or not R.current() or not p then return false end\nlocal ice=TensorCore.getBuff(p,465)~=nil\nlocal burned=TensorCore.getBuff(p,464)~=nil\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then return false end\nlocal fireOut=4==2 and TensorCore.getBuff(target,465)==nil\nlocal decision\nif p.id==s.target and (fireOut or burned) then decision=\"out\"\nelseif burned or (fireOut and not ice) then decision=\"avoid\"\nelse decision=\"stack\" end\nif decision==\"avoid\" then s.warned=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Personal fire eligibility",
 							uuid = "272f2721-6f8f-cb32-aceb-0a35a67b2806",
@@ -8291,6 +10286,58 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "self.used=true",
+							conditions = 
+							{
+								
+								{
+									"c2232eb7-632d-ddac-a912-40544e984c0e",
+									true,
+								},
+							},
+							name = "No-op",
+							uuid = "19e17698-4e4c-151e-bfb5-2b652f4ce15c",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide63'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							name = "Fill missing fire target",
+							uuid = "c2232eb7-632d-ddac-a912-40544e984c0e",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR Personal Guidance",
+				loop = true,
+				mechanicTime = 302.9,
+				name = "[NAUR] Nael Fire Tether - Live tether fallback (63)",
+				timeRange = true,
+				timelineIndex = 63,
+				timerEndOffset = -0.5,
+				timerStartOffset = -9,
+				uuid = "64bb7ba6-eafc-85cf-acbb-b2b2d07d99b7",
+				version = 2,
+			},
+		},
 	},
 	[65] = 
 	{
@@ -8305,9 +10352,34 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				name = "Draw Thunder",
+				uuid = "db30c7f6-ff0d-c780-9c54-f6adb1059244",
+				version = 2,
+			},
+			inheritedObjectUUID = "68a7f451-45b8-fb31-bfb8-0b2e134df788",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
+		},
 	},
 	[68] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\ucob\\universal",
+				uuid = "44cacd3e-6fcf-2682-d629-50ec0e8604ce",
+			},
+			inheritanceRoot = "store\\anyone\\ucob\\universal",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -8371,17 +10443,6 @@ local tbl =
 				uuid = "b85217ad-a5ef-443e-b301-e6e31d323562",
 				version = 2,
 			},
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "44cacd3e-6fcf-2682-d629-50ec0e8604ce",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
 		
 		{
@@ -8459,7 +10520,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobNaelDiveBaits\nif not R or not R.current() or not R.isReady() or not s or not p or s.target~=p.id or Now()>=s.expires then self.used=true return end\nlocal dest={x=18.149,y=0,z=-9.531}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobNaelDiveBaits\nif not R or not R.current() or not R.isReady() or not s or not p or s.target~=p.id or Now()>=s.expires then self.used=true return end\nlocal dest={x=18.149,y=0,z=-9.531}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Nael first overhead personal dive bait arrow",
 							uuid = "7ad64196-674f-32d5-8e91-e10ebbd4d90c",
 							version = 2.1,
@@ -8668,7 +10729,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobNAURDives\nif not R or not R.current() or not R.isReady() or not p or not s or Now()>=s.expires then self.used=true return end\nlocal order=s.order[p.id]\nif not order then self.used=true return end\nlocal returning=order<=s.locked\nif returning then\n local untilTime=s.returnUntil and s.returnUntil[order]\n if not untilTime or Now()>=untilTime or s.returnSpread or s.returnDone then self.used=true return end\n local slot=R.mySlot()\n if s.returnBuster and (slot==\"T1\" or slot==\"T2\") then self.used=true return end\nend\n-- Estimated NAUR coordinates, independent of replay waymarks.\nlocal dest\nif returning then\n dest={x=0,y=0,z=0}\nelseif order==1 then\n dest={x=18.149,y=0,z=-9.531}\n if s.nova>=1 then\n  local a=math.atan2(dest.x,-dest.z)+math.pi/12\n  dest={x=math.sin(a)*20.5,y=0,z=-math.cos(a)*20.5}\n end\nelseif order==2 then\n -- Suppress the second arrow if the full dragon pattern was not captured.\n if not s.patternComplete then self.used=true return end\n dest={x=s.adjusted and -8 or 8,y=0,z=18.874}\n if s.nova<3 then\n  local a=math.atan2(dest.x,-dest.z)-math.pi/12\n  dest={x=math.sin(a)*20.5,y=0,z=-math.cos(a)*20.5}\n end\nelse\n dest={x=-17.667,y=0,z=10.398}\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobNAURDives\nif not R or not R.current() or not R.isReady() or not p or not s or Now()>=s.expires then self.used=true return end\nlocal order=s.order[p.id]\nif not order then self.used=true return end\nlocal returning=order<=s.locked\nif returning then\n local untilTime=s.returnUntil and s.returnUntil[order]\n if not untilTime or Now()>=untilTime or s.returnSpread or s.returnDone then self.used=true return end\n local slot=R.mySlot()\n if s.returnBuster and (slot==\"T1\" or slot==\"T2\") then self.used=true return end\nend\n-- Estimated NAUR coordinates, independent of replay waymarks.\nlocal dest\nif returning then\n dest={x=0,y=0,z=0}\nelseif order==1 then\n dest={x=18.149,y=0,z=-9.531}\n if s.nova>=1 then\n  local a=math.atan2(dest.x,-dest.z)+math.pi/12\n  dest={x=math.sin(a)*20.5,y=0,z=-math.cos(a)*20.5}\n end\nelseif order==2 then\n -- Suppress the second arrow if the full dragon pattern was not captured.\n if not s.patternComplete then self.used=true return end\n dest={x=s.adjusted and -8 or 8,y=0,z=18.874}\n if s.nova<3 then\n  local a=math.atan2(dest.x,-dest.z)-math.pi/12\n  dest={x=math.sin(a)*20.5,y=0,z=-math.cos(a)*20.5}\n end\nelse\n dest={x=-17.667,y=0,z=10.398}\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Personal PF Route Arrow",
 							uuid = "28e48c5a-839c-6b87-bf63-e72115a24e83",
 							version = 2.1,
@@ -8846,6 +10907,20 @@ local tbl =
 			},
 		},
 	},
+	[72] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UCOB\\ACR3 optimization UCOB",
+				uuid = "7308f9e8-8f5b-eabc-82e3-332298bc3a58",
+			},
+			inheritanceRoot = "UCOB\\ACR3 optimization UCOB",
+			objectType = "folder",
+		},
+	},
 	[73] = 
 	{
 		
@@ -8871,6 +10946,20 @@ local tbl =
 				uuid = "3a3ccf6a-a8d6-70a6-a0aa-049cc834893a",
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
+			objectType = "folder",
+		},
+	},
+	[79] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UCOB\\ACR3 optimization UCOB",
+				uuid = "e9ee0a35-aa9a-9fe9-33b4-4a237f9fa525",
+			},
+			inheritanceRoot = "UCOB\\ACR3 optimization UCOB",
 			objectType = "folder",
 		},
 	},
@@ -8942,7 +11031,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobEraTransition\nif not p or not s or s.knockbackAt or Now()>=s.expires then self.used=true return end\n-- Point at the most clustered group of party members (not me): the member with the most others\n-- within 6y, then the average position of that group.\nlocal pts={}\nif R and R.current() and R.isReady() then\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nelse\n for _,e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nend\nif #pts==0 then self.used=true return end\nlocal best,bestN=nil,-1\nfor i=1,#pts do\n local n=0\n for j=1,#pts do\n  local dx,dz=pts[i].x-pts[j].x,pts[i].z-pts[j].z\n  if dx*dx+dz*dz<=36 then n=n+1 end\n end\n if n>bestN then best,bestN=pts[i],n end\nend\nlocal sx,sz,c=0,0,0\nfor j=1,#pts do\n local dx,dz=best.x-pts[j].x,best.z-pts[j].z\n if dx*dx+dz*dz<=36 then sx,sz,c=sx+pts[j].x,sz+pts[j].z,c+1 end\nend\nlocal dest={x=sx/c,y=p.pos.y,z=sz/c}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance>0.8 then\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end\nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true\n",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobEraTransition\nif not p or not s or s.knockbackAt or Now()>=s.expires then self.used=true return end\n-- Point at the most clustered group of party members (not me): the member with the most others\n-- within 6y, then the average position of that group.\nlocal pts={}\nif R and R.current() and R.isReady() then\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nelse\n for _,e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n  if e and e.pos and e.id~=p.id and (not e.hp or e.hp.current>0) then pts[#pts+1]=e.pos end\n end\nend\nif #pts==0 then self.used=true return end\nlocal best,bestN=nil,-1\nfor i=1,#pts do\n local n=0\n for j=1,#pts do\n  local dx,dz=pts[i].x-pts[j].x,pts[i].z-pts[j].z\n  if dx*dx+dz*dz<=36 then n=n+1 end\n end\n if n>bestN then best,bestN=pts[i],n end\nend\nlocal sx,sz,c=0,0,0\nfor j=1,#pts do\n local dx,dz=best.x-pts[j].x,best.z-pts[j].z\n if dx*dx+dz*dz<=36 then sx,sz,c=sx+pts[j].x,sz+pts[j].z,c+1 end\nend\nlocal dest={x=sx/c,y=p.pos.y,z=sz/c}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance>0.8 then\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end\nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true\n",
 							name = "Party Knockback Position Arrow",
 							uuid = "e2a5a8ea-19d9-f502-bb68-b29ff1f40d56",
 							version = 2.1,
@@ -8999,7 +11088,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobEraTransition\nif not R or not R.current() or not s or s.alerted or Now()>=s.expires or not s.knockbackAt or Now()<s.knockbackAt+1000 then return false end\nlocal slot=R.mySlot()\nif slot~=\"T1\" and slot~=\"T2\" then return false end\ns.alerted=true\nreturn true",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobEraTransition\nif not R or not R.current() or not s or s.alerted or Now()>=s.expires or not s.knockbackAt or Now()<s.knockbackAt+1000 then return false end\nlocal slot=R.mySlot()\nif slot~=\"T1\" and slot~=\"T2\" then return false end\ns.alerted=true\nreturn true",
 							name = "Tank transition once",
 							uuid = "e2146de3-b716-f994-a86d-201e1fdb5f7a",
 							version = 3,
@@ -9077,6 +11166,19 @@ local tbl =
 			},
 		},
 	},
+	[83] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "53303c20-f059-9b01-b2aa-243342cc923b",
+			},
+			objectType = "folder",
+		},
+	},
 	[84] = 
 	{
 		
@@ -9089,6 +11191,295 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "c4724ff1-d6ef-3830-ba94-82b9f7a3da8d",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6e74c312-36bd-9d93-bc53-476ef12648c2",
+									true,
+								},
+								
+								{
+									"3dd07a5a-df9d-9d19-a33a-21f6b147e72d",
+									true,
+								},
+								
+								{
+									"ebadf2fb-45eb-e934-ac48-c9fee947dd0f",
+									true,
+								},
+								
+								{
+									"354f5e7e-3973-aabc-9c24-86d0206d11c2",
+									true,
+								},
+								
+								{
+									"6b4cef89-8584-ca1e-8e54-673d1dcbda44",
+									true,
+								},
+								
+								{
+									"9ffeee6b-d3e1-a8f1-929a-e229b598d5f3",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "9f14839b-2056-b0b9-9de5-9daed89004fc",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6e74c312-36bd-9d93-bc53-476ef12648c2",
+									true,
+								},
+								
+								{
+									"3dd07a5a-df9d-9d19-a33a-21f6b147e72d",
+									true,
+								},
+								
+								{
+									"ebadf2fb-45eb-e934-ac48-c9fee947dd0f",
+									true,
+								},
+								
+								{
+									"354f5e7e-3973-aabc-9c24-86d0206d11c2",
+									true,
+								},
+								
+								{
+									"6b4cef89-8584-ca1e-8e54-673d1dcbda44",
+									true,
+								},
+								
+								{
+									"9ffeee6b-d3e1-a8f1-929a-e229b598d5f3",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "a8fb8bb3-f6c1-49a7-a915-f148467325ae",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6e74c312-36bd-9d93-bc53-476ef12648c2",
+									true,
+								},
+								
+								{
+									"3dd07a5a-df9d-9d19-a33a-21f6b147e72d",
+									true,
+								},
+								
+								{
+									"ebadf2fb-45eb-e934-ac48-c9fee947dd0f",
+									true,
+								},
+								
+								{
+									"354f5e7e-3973-aabc-9c24-86d0206d11c2",
+									true,
+								},
+								
+								{
+									"6b4cef89-8584-ca1e-8e54-673d1dcbda44",
+									true,
+								},
+								
+								{
+									"9ffeee6b-d3e1-a8f1-929a-e229b598d5f3",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "652551f2-f3f8-27df-8614-f6563a8e32fa",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6e74c312-36bd-9d93-bc53-476ef12648c2",
+									true,
+								},
+								
+								{
+									"3dd07a5a-df9d-9d19-a33a-21f6b147e72d",
+									true,
+								},
+								
+								{
+									"ebadf2fb-45eb-e934-ac48-c9fee947dd0f",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_NaturesMinne",
+							uuid = "c86562e6-560a-6480-a47d-650aec4fcd27",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"6e74c312-36bd-9d93-bc53-476ef12648c2",
+									true,
+								},
+								
+								{
+									"3dd07a5a-df9d-9d19-a33a-21f6b147e72d",
+									true,
+								},
+								
+								{
+									"ebadf2fb-45eb-e934-ac48-c9fee947dd0f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Mantra",
+							uuid = "963f8665-0985-ba40-881e-adee028b9acf",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "3dd07a5a-df9d-9d19-a33a-21f6b147e72d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "ebadf2fb-45eb-e934-ac48-c9fee947dd0f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "354f5e7e-3973-aabc-9c24-86d0206d11c2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "6b4cef89-8584-ca1e-8e54-673d1dcbda44",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "9ffeee6b-d3e1-a8f1-929a-e229b598d5f3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Menu toggle: DPS Mitigation > Use optional mitigation (sheet's optional / if-LB2 entries).\nlocal s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_OptionalMit~=false",
+							name = "Optional Mit On",
+							uuid = "6e74c312-36bd-9d93-bc53-476ef12648c2",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 500,
+				name = "[NAUR] DPS Mit - P3 Transition",
+				timeRange = true,
+				timelineIndex = 84,
+				timerEndOffset = 3,
+				uuid = "300df64e-b644-3786-a81f-da2eb82264ac",
+				version = 2,
+			},
 		},
 	},
 	[85] = 
@@ -9118,6 +11509,17 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UCOB\\ACR3 optimization UCOB",
+				uuid = "316b92d0-fef7-03e4-1695-298e84f1a300",
+			},
+			inheritanceRoot = "UCOB\\ACR3 optimization UCOB",
+			objectType = "folder",
+		},
 	},
 	[88] = 
 	{
@@ -9131,6 +11533,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Flare Breath",
+				uuid = "0057d2a3-35f9-a15b-81d0-3b4b1d58b0de",
+				version = 2,
+			},
+			inheritedObjectUUID = "e96b8ee0-2a83-37cc-b2ee-95334cb12487",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 		
 		{
@@ -9248,6 +11664,69 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "04683af3-d619-ae2d-8583-71b1192f6c9e",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local cast = eventArgs\nlocal target = TensorCore.mGetEntity(cast.targetID)\nlocal duration = math.floor((cast.channelTimeMax or 0) * 1000)\nif duration <= 0 or not target or not target.alive then return end\n\n-- Flatten hits one target. This small ring marks the tank.\nlocal drawer = TensorCore.getStaticDrawer(0xFF4040FF, 3)\ndrawer:addTimedCircleOnEnt(duration, target.id, 1.25, 0, false, false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nAnyoneCore.addWorldTextCountdownOnEnt(duration, target.id, 0xFFFFFFFF, true, 1.35, 2.3, 0, \"Flatten \")\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"4cd33d3a-4855-baff-949c-8ac35a4ae58a",
+									true,
+								},
+							},
+							name = "Mark the Flatten target",
+							uuid = "66b0b486-949f-a88b-880d-335a2e241530",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 3210 and eventArgs.spellID == 9941",
+							dequeueIfLuaFalse = true,
+							name = "Bahamut Prime Flatten cast",
+							uuid = "4cd33d3a-4855-baff-949c-8ac35a4ae58a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				mechanicTime = 525,
+				name = "[NAUR] Flatten - Tank target and countdown",
+				timeRange = true,
+				timelineIndex = 89,
+				timerEndOffset = 1,
+				timerStartOffset = -6,
+				uuid = "ff8dfff7-8b1b-85ee-a035-1ead688e5377",
+				version = 2,
+			},
+		},
 	},
 	[90] = 
 	{
@@ -9330,7 +11809,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dest={x=0,y=p.pos.y,z=0}\nif not data.ucobQuickmarchMiddleCalled then AnyoneCore.Shotcall('Stack middle', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobQuickmarchMiddleCalled=true end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dest={x=0,y=p.pos.y,z=0}\nif not data.ucobQuickmarchMiddleCalled then AnyoneCore.Shotcall('Stack middle', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);data.ucobQuickmarchMiddleCalled=true end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P3 Quickmarch - Regroup middle before dive",
 							uuid = "d22a883a-9b79-fff1-87ff-6e2eda0852ea",
 							version = 2.1,
@@ -9402,7 +11881,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal angle=math.rad(60+order[slot]*20)\nlocal side=left and -1 or 1\nlocal dest={x=20*(n.x*math.cos(angle)+side*rx*math.sin(angle)),y=0,z=20*(n.z*math.cos(angle)+side*rz*math.sin(angle))}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal angle=math.rad(60+order[slot]*20)\nlocal side=left and -1 or 1\nlocal dest={x=20*(n.x*math.cos(angle)+side*rx*math.sin(angle)),y=0,z=20*(n.z*math.cos(angle)+side*rz*math.sin(angle))}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Quickmarch personal dive and Twister bait",
 							uuid = "6e33f7c5-3808-be16-bd68-bdf4dedbcc50",
 							version = 2.1,
@@ -9543,7 +12022,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal angle=math.rad(22.5+order[slot]*45)\nlocal side=left and -1 or 1\nlocal dest={x=12*(n.x*math.cos(angle)+side*rx*math.sin(angle)),y=0,z=12*(n.z*math.cos(angle)+side*rz*math.sin(angle))}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal angle=math.rad(22.5+order[slot]*45)\nlocal side=left and -1 or 1\nlocal dest={x=12*(n.x*math.cos(angle)+side*rx*math.sin(angle)),y=0,z=12*(n.z*math.cos(angle)+side*rz*math.sin(angle))}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Quickmarch personal spread positions",
 							uuid = "297b6429-8f37-3670-afc9-778fd9a11983",
 							version = 2.1,
@@ -9604,7 +12083,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal p=TensorCore.mGetPlayer()\nif string.sub(slot,1,1)==\"T\" or string.sub(slot,1,1)==\"H\" or s.shakers[p.id] then self.used=true return end\n-- NAUR: the DPS stack goes SW.\nlocal dest={x=(-n.x-rx)*0.70710678*8,y=0,z=(-n.z-rz)*0.70710678*8}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal p=TensorCore.mGetPlayer()\nif string.sub(slot,1,1)==\"T\" or string.sub(slot,1,1)==\"H\" or s.shakers[p.id] then self.used=true return end\n-- NAUR: the DPS stack goes SW.\nlocal dest={x=(-n.x-rx)*0.70710678*8,y=0,z=(-n.z-rz)*0.70710678*8}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Quickmarch DPS south stack arrow",
 							uuid = "af32b593-a170-fb12-bc47-2cf15e32b7da",
 							version = 2.1,
@@ -9621,7 +12100,7 @@ local tbl =
 				name = "Quickmarch DPS SW stack arrow",
 				timeRange = true,
 				timelineIndex = 96,
-				timerEndOffset = 0.1,
+				timerEndOffset = 2.4,
 				timerStartOffset = -3,
 				uuid = "d670a8df-b85b-174e-a782-088390421662",
 				version = 2,
@@ -9740,7 +12219,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() then return false end\nlocal s=R.mySlot()\nreturn s==\"T1\" or s==\"T2\"",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nlocal s=R.mySlot()\nreturn s==\"T1\" or s==\"T2\"",
 							dequeueIfLuaFalse = true,
 							name = "Tank only",
 							uuid = "d0e78f1a-fcb5-b3b0-8665-0bad64b6a851",
@@ -9850,7 +12329,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal p=TensorCore.mGetPlayer()\nif not s.shakers[p.id] then self.used=true return end\nlocal dest\n-- NAUR: H1 takes it NW, H2 NE (far out), a DPS takes it SE.\nif slot==\"H1\" then dest={x=(n.x-rx)*0.70710678*13,y=0,z=(n.z-rz)*0.70710678*13}\nelseif slot==\"H2\" then dest={x=(n.x+rx)*0.70710678*13,y=0,z=(n.z+rz)*0.70710678*13}\nelse dest={x=(rx-n.x)*0.70710678*8,y=0,z=(rz-n.z)*0.70710678*8} end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif not s or Now()-s.started>35000 then self.used=true return end\nif not s.north then\n local boss=TensorCore.mGetEntity(s.boss)\n if boss then\n  local length=math.sqrt(boss.pos.x*boss.pos.x+boss.pos.z*boss.pos.z)\n  if length>20 then s.north={x=boss.pos.x/length,z=boss.pos.z/length} end\n end\nend\nif not s.north then self.used=true return end\nlocal n=s.north\nlocal rx,rz=-n.z,n.x\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal p=TensorCore.mGetPlayer()\nif not s.shakers[p.id] then self.used=true return end\nlocal dest\n-- NAUR: H1 takes it NW, H2 NE (far out), a DPS takes it SE.\nif slot==\"H1\" then dest={x=(n.x-rx)*0.70710678*15,y=0,z=(n.z-rz)*0.70710678*15}\nelseif slot==\"H2\" then dest={x=(n.x+rx)*0.70710678*15,y=0,z=(n.z+rz)*0.70710678*15}\nelse dest={x=(rx-n.x)*0.70710678*12,y=0,z=(rz-n.z)*0.70710678*12} end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Quickmarch personal Earthshaker arrow",
 							uuid = "eb391bc5-5ddd-e165-889a-8dd4f3dc1ab4",
 							version = 2.1,
@@ -9867,9 +12346,140 @@ local tbl =
 				name = "Quickmarch personal Earthshaker arrow",
 				timeRange = true,
 				timelineIndex = 97,
-				timerEndOffset = 0.1,
-				timerStartOffset = -3,
+				timerEndOffset = 0.4,
+				timerStartOffset = -5,
 				uuid = "48e8dd46-7cb2-839a-8767-4a07f490fe86",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "if eventArgs.spellID==9945 or eventArgs.spellID==9946 then\n local s=data.ucobQuickmarch\n if s then s.shakeDone=true end\nend\nself.used=true",
+							name = "P3 Quickmarch - Earth Shaker Resolved",
+							uuid = "6916e13f-508e-33e4-98b6-a7dc0f371821",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 550,
+				name = "[NAUR] P3 Quickmarch - Earth Shaker Resolved",
+				timeRange = true,
+				timelineIndex = 97,
+				timerEndOffset = 2,
+				timerStartOffset = -3,
+				uuid = "55a68ff9-01d4-8f67-9920-6f44a70b4247",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "74556553-e48c-2ed5-84b2-2e749ce3717e",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.alive or not player.pos then return end\nlocal state=data.ucobQuickmarch\nif not state or state.shakersDone or not next(state.shakers) then return end\nlocal now=Now()\nlocal source=state.coneSource and TensorCore.mGetEntity(state.coneSource)\nif not source and now>=(state.nextConeSourceCheck or 0) then\n state.nextConeSourceCheck=now+150\n for _,entity in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=3210}) or {}) do\n  if entity.pos and Argus.getEntityModel(entity)==8168 then\n   source=entity\n   state.coneSource=entity.id\n   break\n  end\n end\nend\nif not source or not source.pos then return end\nlocal origin=source.pos\nlocal targets=state.shakers\nlocal flags=Argus2.RenderFlags.FLAG_WARP_TERRAIN+Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal danger=TensorCore.getStaticDrawer(0x660000FF,2)\nfor id in pairs(targets) do\n if id~=player.id then\n  local target=TensorCore.mGetEntity(id)\n  if target and target.alive and target.pos and TensorCore.getDistance2d(origin,target.pos)>=0.1 then\n   danger:addCone(origin.x,origin.y,origin.z,60,math.pi/2,TensorCore.getHeadingToTarget(origin,target.pos),false,flags)\n  end\n end\nend\nif not targets[player.id] then self.used=true return end\nlocal roster=AnyoneCore and AnyoneCore.Roster\nif not roster or not roster.current() or not roster.isReady() then\n danger:addCone(origin.x,origin.y,origin.z,60,math.pi/2,TensorCore.getHeadingToTarget(origin,player.pos),false,flags)\n self.used=true\n return\nend\nlocal dx,dz=player.pos.x-origin.x,player.pos.z-origin.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance<0.1 then return end\nlocal fx,fz=dx/distance,dz/distance\nlocal clips=false\nfor _,slot in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local member=roster.entOf(slot)\n if member and member.id~=player.id and member.alive and member.pos then\n  local x,z=member.pos.x-origin.x,member.pos.z-origin.z\n  local lengthSquared=x*x+z*z\n  local forward=x*fx+z*fz\n  if lengthSquared<=60^2 and forward>=0 and forward*forward>=lengthSquared*0.5 then\n   clips=true\n   break\n  end\n end\nend\nlocal color=clips and 0x660000FF or 0x6600FF00\nlocal drawer=TensorCore.getStaticDrawer(color,2)\ndrawer:addCone(origin.x,origin.y,origin.z,60,math.pi/2,TensorCore.getHeadingToTarget(origin,player.pos),false,flags)\nself.used=true",
+							name = "Color own cone by party overlap",
+							uuid = "0696406c-da47-c2a9-b798-c124b637c0b5",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 550,
+				name = "[NAUR] Quickmarch - Personal Earthshaker cone",
+				timeRange = true,
+				timelineIndex = 97,
+				timerEndOffset = 1.5,
+				timerStartOffset = -6,
+				uuid = "b8fd7cf3-605a-ee3a-99d1-5e185614e196",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobQuickmarch\nif s then s.shakersDone=true end\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"b813f994-04a9-da1a-b105-0784285a8aef",
+									true,
+								},
+							},
+							name = "Clear Earthshaker arrow",
+							uuid = "624950cb-cea3-2f73-81c5-f4d528cd3a35",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 3210 and eventArgs.spellID == 9945",
+							dequeueIfLuaFalse = true,
+							name = "Quickmarch Earthshaker execution",
+							uuid = "b813f994-04a9-da1a-b105-0784285a8aef",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 2,
+				mechanicTime = 550,
+				name = "[NAUR] Quickmarch Earthshaker - Hit cleanup",
+				timeRange = true,
+				timelineIndex = 97,
+				timerEndOffset = 1.5,
+				timerStartOffset = -2,
+				uuid = "e50f7228-dd5e-f4b2-8347-8e6007c85b54",
 				version = 2,
 			},
 		},
@@ -9908,7 +12518,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif (slot~=\"T1\" and slot~=\"T2\") or not s or not s.stackDone or not s.north or s.wingsDone then self.used=true return end\nlocal n=s.north\nlocal side=slot==\"T1\" and -1 or 1\n-- NAUR: T1 takes the tether NW-ish, T2 NE-ish.\nlocal dest={x=(n.x-n.z*side)*0.70710678*6,y=0,z=(n.z+n.x*side)*0.70710678*6}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif (slot~=\"T1\" and slot~=\"T2\") or not s or not s.stackDone or not s.north or s.wingsDone then self.used=true return end\nlocal n=s.north\nlocal side=slot==\"T1\" and -1 or 1\n-- After the DPS stack, wait with the DPS (SW) until the Earth Shakers go off, then take the tether spot.\nlocal dest0=nil\nif not s.shakeDone then\n local rx,rz=-n.z,n.x\n dest0={x=(-n.x-rx)*0.70710678*8,y=0,z=(-n.z-rz)*0.70710678*8}\nend\n-- NAUR: T1 takes the tether NW-ish, T2 NE-ish.\nlocal dest=dest0 or {x=(n.x-n.z*side)*0.70710678*6,y=0,z=(n.z+n.x*side)*0.70710678*6}\n-- LJ-style live tether check (Argus.getTethersOnEnt, 2026-11-23): while I don't hold a Tempest Wing tether (type 4),\n-- go to the non-tank holding the one on my side (T1 the left one, T2 the right one, relative to the dive north) and\n-- draw a line to them. Once I hold one, the timing-based spots above apply unchanged.\nlocal function tether4(id)\n for _,t in pairs(Argus.getTethersOnEnt(id) or {}) do if tonumber(t.type)==4 then return true end end\n return false\nend\nlocal grab=nil\nif not tether4(p.id) then\n local rx,rz=-n.z,n.x\n local holders={}\n for _,sl in ipairs({\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n  local e=R.entOf(sl)\n  if e and tether4(e.id) then holders[#holders+1]={e=e,side=e.pos.x*rx+e.pos.z*rz} end\n end\n table.sort(holders,function(a,b) return a.side<b.side end)\n if #holders>=2 then grab=holders[slot==\"T1\" and 1 or 2].e\n elseif #holders==1 then\n  local other=R.entOf(slot==\"T1\" and \"T2\" or \"T1\")\n  local mine=(holders[1].side<0)==(slot==\"T1\")\n  if mine or (other and tether4(other.id)) then grab=holders[1].e end\n end\nend\nif grab then\n dest={x=grab.pos.x,y=grab.pos.y,z=grab.pos.z}\n TensorCore.getCachedDrawer(0xFFFF00FF,0xFFFF00FF,0xFFFF00FF,0xFFFF00FF,2):addLine(p.pos.x,p.pos.y,p.pos.z,grab.pos.x,grab.pos.y,grab.pos.z,8,3)\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Quickmarch - Tank Tether Position",
 							uuid = "65a45039-02a2-b1cb-a9bb-377686b685c3",
 							version = 2.1,
@@ -9989,6 +12599,161 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Alert",
+							alertDuration = 3000,
+							alertPriority = 2,
+							alertText = "Tether still on you: get close to a tank",
+							conditions = 
+							{
+								
+								{
+									"0770b377-aad9-9b7a-84bf-e4a5c1370026",
+									true,
+								},
+							},
+							uuid = "005b1993-7357-32cb-b5fb-6924f03526f1",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not p then return false end\nlocal slot=R.mySlot()\nif not slot or slot==\"T1\" or slot==\"T2\" then return false end\nfor _,t in pairs(Argus.getTethersOnEnt(p.id) or {}) do if tonumber(t.type)==4 then return true end end\nreturn false",
+							name = "I hold a Tempest Wing tether (not a tank)",
+							uuid = "0770b377-aad9-9b7a-84bf-e4a5c1370026",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR Personal Guidance",
+				mechanicTime = 552,
+				name = "[NAUR] P3 Quickmarch - DPS Pass Tether Warning",
+				timeRange = true,
+				timelineIndex = 98,
+				timerEndOffset = -1.8,
+				timerStartOffset = -3,
+				uuid = "352eae1b-7693-ffce-829f-9b65ead29c20",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "7511b22b-c8c5-b032-98cb-266fbb0137a2",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"7f0b7002-0852-9079-897c-0c47b8d5cd72",
+									true,
+								},
+								
+								{
+									"f241dcfd-9c72-0230-b5c7-2f457d23b8c7",
+									true,
+								},
+								
+								{
+									"cf5beca9-776c-1649-9697-64e0500e3212",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "42979708-77d4-6e96-8b35-69831eb56169",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "7f0b7002-0852-9079-897c-0c47b8d5cd72",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "f241dcfd-9c72-0230-b5c7-2f457d23b8c7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "cf5beca9-776c-1649-9697-64e0500e3212",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "16af8055-9cb0-ea7b-84d3-53d4fc3ab660",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 552,
+				name = "[NAUR] DPS Mit - P3 Quickmarch (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 98,
+				timerEndOffset = 3,
+				uuid = "af529450-133c-c7ec-83d7-4732a4a898b8",
+				version = 2,
+			},
+		},
 	},
 	[99] = 
 	{
@@ -10002,6 +12767,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Flare Breath",
+				uuid = "8816ba05-f8d0-f7b4-8810-a420a7d3b140",
+				version = 2,
+			},
+			inheritedObjectUUID = "69f8189c-fb29-296c-a1f1-c56a5fa5721d",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 		
 		{
@@ -10119,6 +12898,171 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "a8ffae55-ae71-eed8-b1e9-6fc91bd53a6d",
+				version = 2,
+			},
+			inheritedObjectUUID = "e80413de-3430-1f51-81ef-d5624e92d8f4",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "5416d923-aa3a-2d38-9fe0-422252d18ce5",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "e3b16082-04ea-ad0c-8396-aae424ec9a5d",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"4352d1da-00a4-cff3-b1a1-0c7f05ba06c0",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"d134d66c-c872-817c-81cc-b00c5485ef9d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"0125d6f3-4e46-78b4-9453-969a0967a4bc",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"4352d1da-00a4-cff3-b1a1-0c7f05ba06c0",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"d134d66c-c872-817c-81cc-b00c5485ef9d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "0125d6f3-4e46-78b4-9453-969a0967a4bc",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "b491c0e4-7bdb-ff41-a59d-4a9b399699d5",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local cast = eventArgs\nlocal target = TensorCore.mGetEntity(cast.targetID)\nlocal duration = math.floor((cast.channelTimeMax or 0) * 1000)\nif duration <= 0 or not target or not target.alive then return end\n\n-- Flatten hits one target. This small ring marks the tank.\nlocal drawer = TensorCore.getStaticDrawer(0xFF4040FF, 3)\ndrawer:addTimedCircleOnEnt(duration, target.id, 1.25, 0, false, false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nAnyoneCore.addWorldTextCountdownOnEnt(duration, target.id, 0xFFFFFFFF, true, 1.35, 2.3, 0, \"Flatten \")\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"e91b861e-93bc-3028-907c-d2a10b8b43c2",
+									true,
+								},
+							},
+							name = "Mark the Flatten target",
+							uuid = "68093938-64d6-c5ed-8184-77ce37c21756",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 3210 and eventArgs.spellID == 9941",
+							dequeueIfLuaFalse = true,
+							name = "Bahamut Prime Flatten cast",
+							uuid = "e91b861e-93bc-3028-907c-d2a10b8b43c2",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				mechanicTime = 563.9,
+				name = "[NAUR] Flatten - Tank target and countdown",
+				timeRange = true,
+				timelineIndex = 100,
+				timerEndOffset = 1,
+				timerStartOffset = -5,
+				uuid = "014342ce-a505-f14e-9270-15aa9c28b2db",
+				version = 2,
+			},
+		},
 	},
 	[101] = 
 	{
@@ -10201,7 +13145,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobBlackfireGuide\nif not s or Now()>=s.expires then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nif s.hits>0 then\n if not s.dest then self.used=true return end\n dest=s.dest\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal s=data.ucobBlackfireGuide\nif not s or Now()>=s.expires then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nif s.hits>0 then\n if not s.dest then self.used=true return end\n dest=s.dest\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Blackfire Trio - Center then Nael",
 							uuid = "09ae2e79-ebbc-d480-9e7a-42f93bcab335",
 							version = 2.1,
@@ -10407,6 +13351,104 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "ce3da0ce-39c2-40c8-bac1-83e9167a6098",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local event = eventArgs\nif not event.x or not event.y or not event.z then return end\nlocal puddles = data.ucobBlackfirePuddles or {}\ndata.ucobBlackfirePuddles = puddles\npuddles[event.entityID] = {x=event.x, y=event.y, z=event.z}\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"1a778675-c750-164a-ac6f-ca08046c767e",
+									true,
+								},
+							},
+							name = "[LPDU] Blackfire - Capture Hypernova puddles",
+							uuid = "81e523a7-1fef-32da-8fa9-951d0c106394",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e = eventArgs\nreturn e.entityContentID == 2003393 and e.keyID == 2003393 and e.type == 7 and e.flags == 5 and e.state == 0",
+							dequeueIfLuaFalse = true,
+							name = "Actual Hypernova ground effect",
+							uuid = "1a778675-c750-164a-ac6f-ca08046c767e",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 29,
+				loop = true,
+				mechanicTime = 586.1,
+				name = "[NAUR] Blackfire - Capture Hypernova puddles",
+				timeRange = true,
+				timelineIndex = 106,
+				timerEndOffset = 9,
+				timerStartOffset = -2,
+				uuid = "2a29d7c9-2e84-3087-b7a7-1c7e59211c38",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local puddles = data.ucobBlackfirePuddles\nif not puddles then return end\nlocal drawer = TensorCore.getStaticDrawer(0x604040FF, 2)\nlocal flags = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nfor _, puddle in pairs(puddles) do\n drawer:addCircle(puddle.x, puddle.y, puddle.z, 5, false, flags)\nend\nself.used = true",
+							name = "[LPDU] Blackfire - Hypernova puddle hazards",
+							uuid = "84eccf96-ef22-c171-9342-5e0e15650bb6",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 586.1,
+				name = "[NAUR] Blackfire - Hypernova puddle hazards",
+				timeRange = true,
+				timelineIndex = 106,
+				timerEndOffset = 16,
+				timerStartOffset = -2,
+				uuid = "ce207bb5-0c9b-9ed9-a993-9f4b5c5f1114",
+				version = 2,
+			},
 		},
 	},
 	[108] = 
@@ -10727,7 +13769,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return end\nlocal s=data.ucobBlackfireTowerChoice\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not s or Now()>=s.expires or not s.nx or s.markerCount~=4 or not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif slot~=\"M1\" and slot~=\"M2\" and slot~=\"R1\" and slot~=\"R2\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal choice=ucobSettings.NAUR_UCOB_BlackfireTower\nlocal dest=nil\nif s.marked[p.id] then\n if s.stackDone and not s.stackRetreat then self.used=true return end\n s.stackDest=s.stackDest or {x=-s.nx*8,y=0,z=-s.nz*8}\n dest=s.stackDest\nelse\n if choice~=\"Close\" and choice~=\"Far\" then\n  -- NAUR: any priority for DPS towers, so mark both DPS-side (CCW) towers.\n  if s.hyper>=2 then\n   local ring=TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,0xFF00FF00,2)\n   for _,t in pairs(s.towers) do if t.x*s.nz-t.z*s.nx>0 then ring:addCircle(t.x,t.y,t.z,1,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end\n  end\n  self.used=true return\n end\n if s.choice~=choice then\n  local selected=nil local score=nil local count=0\n  -- Facing Nael: NAUR DPS left, supports right.\n  for _,t in pairs(s.towers) do\n   if t.x*s.nz-t.z*s.nx>0 then\n    count=count+1\n    local n=t.x*s.nx+t.z*s.nz\n    if not score or (choice==\"Close\" and n>score) or (choice==\"Far\" and n<score) then selected=t score=n end\n   end\n  end\n  if count~=2 or not selected then self.used=true return end\n  s.choice=choice s.selected=selected\n  local r=math.sqrt(selected.x^2+selected.z^2)\n  s.stage={x=selected.x/r*(r+4),y=selected.y,z=selected.z/r*(r+4)}\n end\n dest=s.hyper>=2 and s.selected or s.stage\n local phase=s.hyper>=2 and 'Soak tower' or 'Wait outside'\n if s.stageLabel~=phase then\n  AnyoneCore.addTimedWorldText(math.max(1,s.expires-Now()),phase,{x=dest.x,y=dest.y+1,z=dest.z},0xFFFFFFFF,true,1)\n  AnyoneCore.Shotcall(phase, not (NAUR_TTS and NAUR_TTS.enabled==false),2,false)\n  s.stageLabel=phase\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\n-- Profile-owned preferences; no dependency on Minion's settings subsystem.\nlocal profileStore=_G.NAUR_UCOB_SettingsStore\nif not profileStore or profileStore.fileApiVersion~=1 then\n local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n local path=folder..[[UCOB-NAUR.lua]]\n local values=profileStore and profileStore.values or {}\n if not profileStore and FileExists(path) then\n  local saved=FileLoad(path)\n  if type(saved)==\"table\" then values=saved end\n end\n profileStore=profileStore or {values=values}\n profileStore.path=path\n function profileStore.encode()\n  local lines={}\n  local function encode(s)return (s:gsub('[%%\\t\\r\\n]',function(c)return string.format('%%%02X',string.byte(c))end))end\n  local function visit(values,path)\n   local keys={};for key in pairs(values)do if type(key)=='string' and key:match('^[%w_]+$')then keys[#keys+1]=key end end;table.sort(keys)\n   for _,key in ipairs(keys)do\n    local value=values[key];local full=path=='' and key or path..'.'..key;local kind=type(value)\n    if kind=='table' then visit(value,full)\n    elseif kind=='string' then lines[#lines+1]=full..'\\ts\\t'..encode(value)\n    elseif kind=='number' then lines[#lines+1]=full..'\\tn\\t'..tostring(value)\n    elseif kind=='boolean' then lines[#lines+1]=full..'\\tb\\t'..tostring(value)end\n   end\n  end\n  visit(profileStore.values,'');return table.concat(lines,'\\n')..'\\n'\n end\n function profileStore.save()\n  local text=profileStore.encode()\n  if text==profileStore.saved then return true end\n  if text==profileStore.failedContent then return false end\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local ok,why=pcall(FileSave,path,profileStore.values)\n  if not ok then profileStore.error=tostring(why);profileStore.failedContent=text;return false end\n  profileStore.saved=text;profileStore.error=nil;profileStore.failedContent=nil;return true\n end\n profileStore.fileApiVersion=1\n _G.NAUR_UCOB_SettingsStore=profileStore\nend\n\nlocal rootSettings=profileStore or (_G and profileStore)\nlocal ucobSettings=rootSettings and rootSettings.values\nif not ucobSettings then return end\nlocal s=data.ucobBlackfireTowerChoice\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not s or Now()>=s.expires or not s.nx or s.markerCount~=4 or not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif slot~=\"M1\" and slot~=\"M2\" and slot~=\"R1\" and slot~=\"R2\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal choice=ucobSettings.NAUR_UCOB_BlackfireTower\nlocal dest=nil\nif s.marked[p.id] then\n if s.stackDone and not s.stackRetreat then self.used=true return end\n s.stackDest=s.stackDest or {x=-s.nx*8,y=0,z=-s.nz*8}\n dest=s.stackDest\nelse\n if choice~=\"Close\" and choice~=\"Far\" then\n  -- NAUR: any priority for DPS towers, so mark both DPS-side (CCW) towers.\n  if s.hyper>=2 then\n   local ring=TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,0xFF00FF00,2)\n   for _,t in pairs(s.towers) do if t.x*s.nz-t.z*s.nx>0 then ring:addCircle(t.x,t.y,t.z,1,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end\n  end\n  self.used=true return\n end\n if s.choice~=choice then\n  local selected=nil local score=nil local count=0\n  -- Facing Nael: NAUR DPS left, supports right.\n  for _,t in pairs(s.towers) do\n   if t.x*s.nz-t.z*s.nx>0 then\n    count=count+1\n    local n=t.x*s.nx+t.z*s.nz\n    if not score or (choice==\"Close\" and n>score) or (choice==\"Far\" and n<score) then selected=t score=n end\n   end\n  end\n  if count~=2 or not selected then self.used=true return end\n  s.choice=choice s.selected=selected\n  local r=math.sqrt(selected.x^2+selected.z^2)\n  s.stage={x=selected.x/r*(r+4),y=selected.y,z=selected.z/r*(r+4)}\n end\n dest=s.hyper>=2 and s.selected or s.stage\n local phase=s.hyper>=2 and 'Soak tower' or 'Wait outside'\n if s.stageLabel~=phase then\n  AnyoneCore.addTimedWorldText(math.max(1,s.expires-Now()),phase,{x=dest.x,y=dest.y+1,z=dest.z},0xFFFFFFFF,true,1)\n  AnyoneCore.Shotcall(phase, not (NAUR_TTS and NAUR_TTS.enabled==false),2,false)\n  s.stageLabel=phase\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Close-Far Personal Arrow",
 							uuid = "6d1dfcec-1baa-eedf-97ef-c38a75752e92",
 							version = 2.1,
@@ -10761,7 +13803,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobBlackfireTowerChoice\nif not s or Now()>=s.expires or not s.nx or s.markerCount~=4 or (slot~=\"T1\" and slot~=\"T2\" and slot~=\"H1\" and slot~=\"H2\") then self.used=true return end\nlocal dest\nif s.marked[p.id] then\n if s.stackDone and not s.stackRetreat then self.used=true return end\n dest=s.stackDest or {x=-s.nx*8,y=0,z=-s.nz*8}\nelse\n local count=0\n local score=nil\n local selected=nil\n local close=slot==\"T1\" or slot==\"T2\"\n for _,t in pairs(s.towers) do\n  if t.x*s.nz-t.z*s.nx<0 then\n   count=count+1\n   local n=t.x*s.nx+t.z*s.nz\n   if not score or (close and n>score) or (not close and n<score) then selected=t;score=n end\n  end\n end\n if count~=2 or not selected then self.used=true return end\n dest=selected\n if s.hyper<2 then\n  local r=math.sqrt(dest.x^2+dest.z^2)\n  if r<1 then self.used=true return end\n  dest={x=dest.x/r*(r+4),y=dest.y,z=dest.z/r*(r+4)}\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobBlackfireTowerChoice\nif not s or Now()>=s.expires or not s.nx or s.markerCount~=4 or (slot~=\"T1\" and slot~=\"T2\" and slot~=\"H1\" and slot~=\"H2\") then self.used=true return end\nlocal dest\nif s.marked[p.id] then\n if s.stackDone and not s.stackRetreat then self.used=true return end\n dest=s.stackDest or {x=-s.nx*8,y=0,z=-s.nz*8}\nelse\n local count=0\n local score=nil\n local selected=nil\n local close=slot==\"T1\" or slot==\"T2\"\n for _,t in pairs(s.towers) do\n  if t.x*s.nz-t.z*s.nx<0 then\n   count=count+1\n   local n=t.x*s.nx+t.z*s.nz\n   if not score or (close and n>score) or (not close and n<score) then selected=t;score=n end\n  end\n end\n if count~=2 or not selected then self.used=true return end\n dest=selected\n if s.hyper<2 then\n  local r=math.sqrt(dest.x^2+dest.z^2)\n  if r<1 then self.used=true return end\n  dest={x=dest.x/r*(r+4),y=dest.y,z=dest.z/r*(r+4)}\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Blackfire - Support Tower and Stack Arrow",
 							uuid = "c29ce067-c5f1-2921-915a-209aa5146193",
 							version = 2.1,
@@ -10798,6 +13840,17 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UCOB\\ACR3 optimization UCOB",
+				uuid = "dd774e5b-a938-ffcf-5761-df71c21fc88b",
+			},
+			inheritanceRoot = "UCOB\\ACR3 optimization UCOB",
+			objectType = "folder",
+		},
 	},
 	[110] = 
 	{
@@ -10811,6 +13864,730 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "rDPS Mitigation",
+				uuid = "1d18c8c9-3982-1dab-b651-a800c9b6812e",
+				version = 2,
+			},
+			inheritedObjectUUID = "a1ff3d2a-8dbc-8e9d-afd8-decd60a2d325",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "a2660df4-a204-c6b1-b708-a78086c7d7e9",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "1a3b5855-9029-4521-9ec7-c97d859add1a",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"80d45fe1-d868-e290-b4fa-cb862bc2dd38",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "86b12894-c661-c644-ac36-d2ec3321633d",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "b73161d9-bc4d-d789-8e28-e7fb9dc40ae2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"80d45fe1-d868-e290-b4fa-cb862bc2dd38",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "71bb39df-d0c8-f7a7-aa34-9c172bc8be01",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "ae225451-aaee-4910-af2a-0b262159c1ca",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"80d45fe1-d868-e290-b4fa-cb862bc2dd38",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+								name = "NAUR DPS Mit On",
+								uuid = "80d45fe1-d868-e290-b4fa-cb862bc2dd38",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "d34ab4d1-0206-64cb-b978-29355272b918",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"386a2079-d365-12b7-ad09-bcc435c47338",
+									true,
+								},
+								
+								{
+									"a11bb333-9cb4-2b01-b338-41db6e052305",
+									false,
+								},
+								
+								{
+									"c61c5aa2-7d64-2dce-ac31-ecaf26463ef6",
+									true,
+								},
+								
+								{
+									"fa29d952-75bd-6e52-932b-13bd031e0c2a",
+									true,
+								},
+								
+								{
+									"098856b7-2010-fec3-84ae-5b36be14d0c6",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "06bf3f5f-20ea-3fba-8eea-23dfe042363e",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"386a2079-d365-12b7-ad09-bcc435c47338",
+									true,
+								},
+								
+								{
+									"a11bb333-9cb4-2b01-b338-41db6e052305",
+									false,
+								},
+								
+								{
+									"c61c5aa2-7d64-2dce-ac31-ecaf26463ef6",
+									true,
+								},
+								
+								{
+									"fa29d952-75bd-6e52-932b-13bd031e0c2a",
+									true,
+								},
+								
+								{
+									"098856b7-2010-fec3-84ae-5b36be14d0c6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "711dc387-500b-6288-8338-1bccf1a6c12d",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"386a2079-d365-12b7-ad09-bcc435c47338",
+									true,
+								},
+								
+								{
+									"a11bb333-9cb4-2b01-b338-41db6e052305",
+									false,
+								},
+								
+								{
+									"c61c5aa2-7d64-2dce-ac31-ecaf26463ef6",
+									true,
+								},
+								
+								{
+									"fa29d952-75bd-6e52-932b-13bd031e0c2a",
+									true,
+								},
+								
+								{
+									"098856b7-2010-fec3-84ae-5b36be14d0c6",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "8c6cf2fb-79b5-546a-8b79-4da417649d86",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"386a2079-d365-12b7-ad09-bcc435c47338",
+									true,
+								},
+								
+								{
+									"a11bb333-9cb4-2b01-b338-41db6e052305",
+									false,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_NaturesMinne",
+							uuid = "ad84f3d8-16be-0887-a6da-2c27e54370dc",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"386a2079-d365-12b7-ad09-bcc435c47338",
+									true,
+								},
+								
+								{
+									"a11bb333-9cb4-2b01-b338-41db6e052305",
+									false,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Mantra",
+							uuid = "24b71158-5c30-9043-a414-695cbff085bf",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "386a2079-d365-12b7-ad09-bcc435c47338",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "a11bb333-9cb4-2b01-b338-41db6e052305",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "c61c5aa2-7d64-2dce-ac31-ecaf26463ef6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "fa29d952-75bd-6e52-932b-13bd031e0c2a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "098856b7-2010-fec3-84ae-5b36be14d0c6",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 596,
+				name = "[NAUR] DPS Mit - P3 Blackfire",
+				timeRange = true,
+				timelineIndex = 110,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "14f0df5f-972f-66b5-97d0-7f5a93b9de30",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"55df08ee-6395-a896-bcb4-d7f4e62c0e5a",
+									true,
+								},
+								
+								{
+									"264cff45-394f-c025-ac63-a7830ad69f59",
+									false,
+								},
+								
+								{
+									"92f391d3-6099-5b81-86f2-f815c2d67ac5",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "7e600c57-1bf0-001d-9a20-9d2f4e10130f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"55df08ee-6395-a896-bcb4-d7f4e62c0e5a",
+									true,
+								},
+								
+								{
+									"199ef1ba-0505-e7fa-8db6-974cd6913a6a",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "0c2df642-f0b9-0ae1-951c-7478969aca75",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "55df08ee-6395-a896-bcb4-d7f4e62c0e5a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "264cff45-394f-c025-ac63-a7830ad69f59",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "92f391d3-6099-5b81-86f2-f815c2d67ac5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "199ef1ba-0505-e7fa-8db6-974cd6913a6a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 596,
+				name = "[NAUR] DPS Mit - P3 Blackfire (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 110,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "10ca7ab5-b1d2-b58d-bad1-53ab5424d311",
+				version = 2,
+			},
 		},
 	},
 	[111] = 
@@ -11035,6 +14812,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Flare Breath",
+				uuid = "eb856b5c-c043-de47-a64a-3d3b4efd1f2f",
+				version = 2,
+			},
+			inheritedObjectUUID = "d68ae422-6216-396b-8246-416424a43dda",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 		
 		{
@@ -11282,7 +15073,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobFellruinGuide\nif not R or not R.current() or not R.isReady() or not p or not s or Now()>=s.expires or not s.nael then self.used=true return end\nlocal slot=R.mySlot()\nlocal nael=TensorCore.mGetEntity(s.nael)\nif not slot or (not nael and not s.profDone) then self.used=true return end\nlocal nextSpell=s.seq[s.step]\nlocal spread=nextSpell==9918 or s.profDone\nlocal links=data.ucobFellruinLinks\nif links and Now()<links.expires and not (nextSpell==9918 and not s.profDone) then self.used=true return end\nif spread then\n local radius=s.profDone and 4 or 3\n local clear=true\n for _,other in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(other)\n  if e and e.id~=p.id and e.hp.current>0 and (p.pos.x-e.pos.x)^2+(p.pos.z-e.pos.z)^2<radius^2 then clear=false;break end\n end\n local color=clear and GUI:ColorConvertFloat4ToU32(.15,1,.2,.7) or GUI:ColorConvertFloat4ToU32(1,.15,.15,.7)\n local d=TensorCore.getStaticDrawer(color,2)\n d:addCircle(p.pos.x,p.pos.y,p.pos.z,radius,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n if s.nextAt and Now()<s.nextAt and s.timerStep~=s.step then\n  AnyoneCore.addWorldTextCountdown(s.nextAt-Now(),setmetatable({entityID=p.id},{__index=function(t,k) local e=TensorCore.mGetEntity(t.entityID);if not e then return 0 end;if k=='x' then return e.pos.x elseif k=='y' then return e.pos.y+1.8 elseif k=='z' then return e.pos.z end end}),0xFFFFFFFF,true,.9)\n  s.timerStep=s.step\n end\n local call=s.profDone and 'Out of link, spread!' or 'Spread for dive'\n if s.lastCall~=call then AnyoneCore.Shotcall(call, not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);s.lastCall=call end\n self.used=true return\nend\nif nextSpell~=9916 then self.used=true return end\nlocal np=nael.pos\nlocal dest=nil\nif slot=='T1' or slot=='T2' then\n local b=nil\n for _,e in pairs(TensorCore.entityList('')) do if e.contentid==3210 and Argus.getEntityModel(e)==8168 then b=e.pos;break end end\n if not b then self.used=true return end\n local dx,dz=b.x-np.x,b.z-np.z;local r=math.sqrt(dx*dx+dz*dz)\n if r<1 then self.used=true return end\n dest={x=np.x+dx/r*2,y=np.y,z=np.z+dz/r*2}\nelse\n local best,score=nil,math.huge\n for _,e in pairs(TensorCore.entityList('')) do\n  if e.contentid==2001151 then\n   local r=(e.pos.x-np.x)^2+(e.pos.z-np.z)^2\n   if r<score then best=e.pos;score=r end\n  end\n end\n if not best or score>36 then self.used=true return end\n dest={x=best.x,y=best.y,z=best.z}\nend\nif s.lastCall~='Under Nael' then AnyoneCore.Shotcall('Under Nael', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);s.lastCall='Under Nael' end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nlocal s=data.ucobFellruinGuide\nif not R or not R.current() or not R.isReady() or not p or not s or Now()>=s.expires or not s.nael then self.used=true return end\nlocal slot=R.mySlot()\nlocal nael=TensorCore.mGetEntity(s.nael)\nif not slot or (not nael and not s.profDone) then self.used=true return end\nlocal nextSpell=s.seq[s.step]\nlocal spread=nextSpell==9918 or s.profDone\nlocal links=data.ucobFellruinLinks\nif links and Now()<links.expires and not (nextSpell==9918 and not s.profDone) then self.used=true return end\nif spread then\n local radius=s.profDone and 4 or 3\n local clear=true\n for _,other in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(other)\n  if e and e.id~=p.id and e.hp.current>0 and (p.pos.x-e.pos.x)^2+(p.pos.z-e.pos.z)^2<radius^2 then clear=false;break end\n end\n local color=clear and GUI:ColorConvertFloat4ToU32(.15,1,.2,.7) or GUI:ColorConvertFloat4ToU32(1,.15,.15,.7)\n local d=TensorCore.getStaticDrawer(color,2)\n d:addCircle(p.pos.x,p.pos.y,p.pos.z,radius,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n if s.nextAt and Now()<s.nextAt and s.timerStep~=s.step then\n  AnyoneCore.addWorldTextCountdown(s.nextAt-Now(),setmetatable({entityID=p.id},{__index=function(t,k) local e=TensorCore.mGetEntity(t.entityID);if not e then return 0 end;if k=='x' then return e.pos.x elseif k=='y' then return e.pos.y+1.8 elseif k=='z' then return e.pos.z end end}),0xFFFFFFFF,true,.9)\n  s.timerStep=s.step\n end\n local call=s.profDone and 'Out of link, spread!' or 'Spread for dive'\n if s.lastCall~=call then AnyoneCore.Shotcall(call, not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);s.lastCall=call end\n self.used=true return\nend\nif nextSpell~=9916 then self.used=true return end\nlocal np=nael.pos\nlocal dest=nil\nif slot=='T1' or slot=='T2' then\n local b=nil\n for _,e in pairs(TensorCore.entityList('')) do if e.contentid==3210 and Argus.getEntityModel(e)==8168 then b=e.pos;break end end\n if not b then self.used=true return end\n local dx,dz=b.x-np.x,b.z-np.z;local r=math.sqrt(dx*dx+dz*dz)\n if r<1 then self.used=true return end\n dest={x=np.x+dx/r*2,y=np.y,z=np.z+dz/r*2}\nelse\n local best,score=nil,math.huge\n for _,e in pairs(TensorCore.entityList('')) do\n  if e.contentid==2001151 then\n   local r=(e.pos.x-np.x)^2+(e.pos.z-np.z)^2\n   if r<score then best=e.pos;score=r end\n  end\n end\n if not best or score>36 then self.used=true return end\n dest={x=best.x,y=best.y,z=best.z}\nend\nif s.lastCall~='Under Nael' then AnyoneCore.Shotcall('Under Nael', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);s.lastCall='Under Nael' end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Fellruin - Quickmarch Spread and Dynamo",
 							uuid = "c5660c77-9c28-4d54-b0a1-5e1a54686e7f",
 							version = 2.1,
@@ -11340,7 +15131,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local links={}\n-- NAUR: the party takes the Neurolink opposite Bahamut; facing Bahamut, T1 takes the left one, T2 the right one.\n-- Bahamut (3210/8168) sits mid-arena until about 3.7s into Aetheric Profusion (log 2026-08-27 15:18), so when it is\n-- not out yet, use the Nael+Twin midpoint: the bosses are 120 degrees apart, so Bahamut is opposite that midpoint.\nlocal baha,nael,twin=nil,nil,nil\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==3210 and Argus.getEntityModel(e)==8168 then baha=e.pos\n elseif e.contentid==2612 then nael=e.pos\n elseif e.contentid==1482 then twin=e.pos end\n if e.contentid==2001151 then links[#links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nlocal fx,fz=nil,nil\nif baha and baha.x^2+baha.z^2>9 then fx,fz=baha.x,baha.z\nelseif nael and twin then fx,fz=-(nael.x+twin.x),-(nael.z+twin.z) end\nlocal r=fx and math.sqrt(fx*fx+fz*fz) or 0\nif r>1 and #links==3 then\n fx,fz=fx/r,fz/r\n table.sort(links,function(a,b) return a.x*fx+a.z*fz<b.x*fx+b.z*fz end)\n do\n  local lx,lz=fz,-fx\n  if links[2].x*lx+links[2].z*lz<links[3].x*lx+links[3].z*lz then links[2],links[3]=links[3],links[2] end\n  data.ucobFellruinLinks={party=links[1],T1=links[2],T2=links[3],expires=Now()+eventArgs.channelTimeMax*1000+1000}\n local R=AnyoneCore and AnyoneCore.Roster\n if R and R.current() then\n  local slot=R.mySlot()\n  local guide=data.ucobFellruinGuide\n  if slot=='T1' or slot=='T2' then\n   AnyoneCore.Shotcall(slot=='T1' and 'Left Neurolink, face Bahamut' or 'Right Neurolink, face Bahamut', not (NAUR_TTS and NAUR_TTS.enabled==false),4,false)\n  elseif not guide or guide.seq[guide.step]~=9918 then\n   if not guide or guide.lastCall~='Under Nael' then AnyoneCore.Shotcall('Under Nael', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false) end\n   if guide then guide.lastCall='Under Nael' end\n  end\n end\n end\nend\nself.used=true",
+							actionLua = "local links={}\n-- NAUR: the party takes the Neurolink opposite Bahamut; facing Bahamut, T1 takes the left one, T2 the right one.\n-- Bahamut (3210/8168) sits mid-arena until about 3.7s into Aetheric Profusion (log 2026-08-27 15:18), so when it is\n-- not out yet, use the Nael+Twin midpoint: the bosses are 120 degrees apart, so Bahamut is opposite that midpoint.\nlocal baha,nael,twin=nil,nil,nil\nfor _,e in pairs(EntityList(\"\")) do\n if e.contentid==3210 and Argus.getEntityModel(e)==8168 then baha=e.pos\n elseif e.contentid==2612 then nael=e.pos\n elseif e.contentid==1482 then twin=e.pos end\n if e.contentid==2001151 then links[#links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\nend\nlocal fx,fz=nil,nil\nif baha and baha.x^2+baha.z^2>9 then fx,fz=baha.x,baha.z\nelseif nael and twin then fx,fz=-(nael.x+twin.x),-(nael.z+twin.z) end\nlocal r=fx and math.sqrt(fx*fx+fz*fz) or 0\nif r>1 and #links==3 then\n fx,fz=fx/r,fz/r\n table.sort(links,function(a,b) return a.x*fx+a.z*fz<b.x*fx+b.z*fz end)\n do\n  local lx,lz=fz,-fx\n  if links[2].x*lx+links[2].z*lz<links[3].x*lx+links[3].z*lz then links[2],links[3]=links[3],links[2] end\n  data.ucobFellruinLinks={party=links[1],T1=links[2],T2=links[3],expires=Now()+eventArgs.channelTimeMax*1000+1000}\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n if R and R.current() then\n  local slot=R.mySlot()\n  local guide=data.ucobFellruinGuide\n  if slot=='T1' or slot=='T2' then\n   AnyoneCore.Shotcall(slot=='T1' and 'Left Neurolink, face Bahamut' or 'Right Neurolink, face Bahamut', not (NAUR_TTS and NAUR_TTS.enabled==false),4,false)\n  elseif not guide or guide.seq[guide.step]~=9918 then\n   if not guide or guide.lastCall~='Under Nael' then AnyoneCore.Shotcall('Under Nael', not (NAUR_TTS and NAUR_TTS.enabled==false),3,false) end\n   if guide then guide.lastCall='Under Nael' end\n  end\n end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -11398,7 +15189,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal guide=data.ucobFellruinGuide\nif guide and (guide.profDone or guide.seq[guide.step]==9918) then self.used=true return end\nlocal s=data.ucobFellruinLinks\nif not s or Now()>s.expires then self.used=true return end\nlocal dest=s[slot] or s.party\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nif guide and not guide.profDone then\n local nextSpell=guide.seq[guide.step]\n local call=nil\n if nextSpell==9916 and slot~='T1' and slot~='T2' then call='Under Nael'\n elseif not nextSpell then call='Stay in your link' end\n if call and guide.lastCall~=call then AnyoneCore.Shotcall(call, not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);guide.lastCall=call end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal guide=data.ucobFellruinGuide\nif guide and (guide.profDone or guide.seq[guide.step]==9918) then self.used=true return end\nlocal s=data.ucobFellruinLinks\nif not s or Now()>s.expires then self.used=true return end\nlocal dest=s[slot] or s.party\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nif guide and not guide.profDone then\n local nextSpell=guide.seq[guide.step]\n local call=nil\n if nextSpell==9916 and slot~='T1' and slot~='T2' then call='Under Nael'\n elseif not nextSpell then call='Stay in your link' end\n if call and guide.lastCall~=call then AnyoneCore.Shotcall(call, not (NAUR_TTS and NAUR_TTS.enabled==false),3,false);guide.lastCall=call end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Fellruin Aetheric Profusion - Assigned Neurolink",
 							uuid = "fb3b20b0-c8e6-f7e1-a67d-d0e59699e9ad",
 							version = 2.1,
@@ -11494,6 +15285,113 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[121] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "836bae2d-41af-7896-b733-ae702830bc62",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"11cb650b-41a7-c2e2-9a4e-32fedf6a398b",
+									true,
+								},
+								
+								{
+									"dc535332-e5dd-80fc-8f67-131d4fb9746f",
+									true,
+								},
+								
+								{
+									"c49eadf5-5c05-0779-b54d-e4a7c3c1e5a6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "8e4dfa57-1d7a-eeb9-8ecf-98a8f2b5f86c",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "11cb650b-41a7-c2e2-9a4e-32fedf6a398b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "dc535332-e5dd-80fc-8f67-131d4fb9746f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "c49eadf5-5c05-0779-b54d-e4a7c3c1e5a6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "db1c0132-daee-0a87-bfb3-eae50d521aec",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 646.1,
+				name = "[NAUR] DPS Mit - P3 Fellruin (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 121,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "bb36d5c0-342c-d389-9837-355aade091f9",
+				version = 2,
+			},
+		},
+	},
 	[122] = 
 	{
 		
@@ -11506,6 +15404,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Flare Breath",
+				uuid = "a5ff14cb-e275-c2a6-89ad-0224d9c74250",
+				version = 2,
+			},
+			inheritedObjectUUID = "fb839f4c-3829-c315-ba02-dc7547b618d0",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 		
 		{
@@ -11623,6 +15535,171 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "c2a2dd63-bff2-e4ec-a595-37d23f6f96ca",
+				version = 2,
+			},
+			inheritedObjectUUID = "9a3f3041-5ac9-e14a-a8f8-d5b75161b048",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "2825cba9-c84c-939b-8a97-6064d91a3328",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "49a8a62d-cbc1-c548-9e4a-05478afe81c2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"1c207e79-7b81-d2b1-aad8-608f632edaff",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"aaa69b81-f281-177b-8b52-2c4031d3047e",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"a7e44fe7-575b-ef9a-a305-0601cb9dd154",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"1c207e79-7b81-d2b1-aad8-608f632edaff",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"aaa69b81-f281-177b-8b52-2c4031d3047e",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "a7e44fe7-575b-ef9a-a305-0601cb9dd154",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "a85db2f2-affb-ea73-9c88-d1c9dfb061f4",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local cast = eventArgs\nlocal target = TensorCore.mGetEntity(cast.targetID)\nlocal duration = math.floor((cast.channelTimeMax or 0) * 1000)\nif duration <= 0 or not target or not target.alive then return end\n\n-- Flatten hits one target. This small ring marks the tank.\nlocal drawer = TensorCore.getStaticDrawer(0xFF4040FF, 3)\ndrawer:addTimedCircleOnEnt(duration, target.id, 1.25, 0, false, false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nAnyoneCore.addWorldTextCountdownOnEnt(duration, target.id, 0xFFFFFFFF, true, 1.35, 2.3, 0, \"Flatten \")\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"2cf788de-104f-a036-9a93-5a583bb1ee51",
+									true,
+								},
+							},
+							name = "Mark the Flatten target",
+							uuid = "c0f420df-5509-1ada-b376-4a786c6dcac8",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 3210 and eventArgs.spellID == 9941",
+							dequeueIfLuaFalse = true,
+							name = "Bahamut Prime Flatten cast",
+							uuid = "2cf788de-104f-a036-9a93-5a583bb1ee51",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				mechanicTime = 660.4,
+				name = "[NAUR] Flatten - Tank target and countdown",
+				timeRange = true,
+				timelineIndex = 123,
+				timerEndOffset = 1,
+				timerStartOffset = -5,
+				uuid = "9a3c5e43-26f9-5f1e-ad43-18168d978278",
+				version = 2,
+			},
+		},
 	},
 	[124] = 
 	{
@@ -11636,6 +15713,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Flare Breath",
+				uuid = "cff762b7-b485-8235-a9b3-edca91f252db",
+				version = 2,
+			},
+			inheritedObjectUUID = "a61cff86-6b0f-72a2-9dc7-fe0a3a904dfe",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 		
 		{
@@ -11879,7 +15970,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nif not s or s.divesLocked or Now()>=s.expires then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nif not s or s.divesLocked or Now()>=s.expires then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Heavensfall - Center Bait Arrow",
 							uuid = "d9724d57-3c47-4340-afe8-16ef4cf8c947",
 							version = 2.1,
@@ -11913,7 +16004,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobHeavensfallTowers\nif not s or not s.reference or not s.ordered or #s.ordered~=8 or Now()-s.started>25000 then self.used=true return end\nlocal R=AnyoneCore.Roster\nif not R.current() or not R.isReady() then self.used=true return end\nlocal rank={T2=1,H2=2,M2=3,R2=4,R1=5,M1=6,H1=7,T1=8}\nlocal index=rank[R.mySlot()]\nlocal t=index and s.ordered[index]\nif not t or Now()>=t.expires then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.65),2)\nd:addCircle(t.x,t.y,t.z,3,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local s=data.ucobHeavensfallTowers\nif not s or not s.reference or not s.ordered or #s.ordered~=8 or Now()-s.started>25000 then self.used=true return end\nlocal R=(NAUR_Roster or AnyoneCore.Roster)\nif not R.current() or not R.isReady() then self.used=true return end\nlocal rank={T2=1,H2=2,M2=3,R2=4,R1=5,M1=6,H1=7,T1=8}\nlocal index=rank[R.mySlot()]\nlocal t=index and s.ordered[index]\nif not t or Now()>=t.expires then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.65),2)\nd:addCircle(t.x,t.y,t.z,3,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Heavensfall assigned tower green circle",
 							uuid = "0343b067-787c-6012-819b-d7cb2e5ecf92",
 							version = 2.1,
@@ -12014,6 +16105,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Tower",
+				uuid = "bc138366-eb1d-4a7a-943c-361e3ec00c5c",
+				version = 2,
+			},
+			inheritedObjectUUID = "8809dde0-bf27-b929-93c5-bedb48d987d2",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 		
 		{
@@ -12144,7 +16249,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nif not s or not s.divesLocked or not s.geometry or s.diveDone or Now()>=s.expires then self.used=true return end\nlocal rank={T1=1,H1=2,M1=3,R1=4,T2=1,H2=2,M2=3,R2=4}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal g=s.geometry\nlocal axis=(rank[slot]==2 or rank[slot]==3) and (g.mid or g.axis) or (g.nael or g.axis)\nlocal a=axis+(left and -1 or 1)*math.rad(g.angles[rank[slot]])\nlocal dest={x=math.sin(a)*20,y=0,z=-math.cos(a)*20}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nif not s or not s.divesLocked or not s.geometry or s.diveDone or Now()>=s.expires then self.used=true return end\nlocal rank={T1=1,H1=2,M1=3,R1=4,T2=1,H2=2,M2=3,R2=4}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal g=s.geometry\nlocal axis=(rank[slot]==2 or rank[slot]==3) and (g.mid or g.axis) or (g.nael or g.axis)\nlocal a=axis+(left and -1 or 1)*math.rad(g.angles[rank[slot]])\nlocal dest={x=math.sin(a)*20,y=0,z=-math.cos(a)*20}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Heavensfall - Quickmarch Dive Safespot",
 							uuid = "daa2032a-181e-9752-a1b4-7de53e46f9be",
 							version = 2.1,
@@ -12259,6 +16364,104 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "180fe08a-6405-ea5a-87bd-a4f9e5299dcf",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobHFGuide\nlocal e=eventArgs\nif not s or s.diveDone then return end\nlocal caster=TensorCore.mGetEntity(e.entityID)\nlocal p=caster and caster.pos\nif not p or type(p.h)~=\"number\" then return end\ns.diveLanes=s.diveLanes or {}\ns.diveLanes[e.spellID]={x=p.x,z=p.z,fx=math.sin(p.h),fz=math.cos(p.h),width=e.spellID==9906 and 4.8 or 6.8}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"55f405a6-8f47-037a-91e3-451d5bb60eda",
+									true,
+								},
+							},
+							name = "Record fixed dive heading",
+							uuid = "6371da6a-699a-12ba-9ba5-a957e89f9009",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return (eventArgs.entityContentID==1482 and eventArgs.spellID==9906) or (eventArgs.entityContentID==3210 and eventArgs.spellID==9953)",
+							dequeueIfLuaFalse = true,
+							name = "Bahamut or Twintania dive",
+							uuid = "55f405a6-8f47-037a-91e3-451d5bb60eda",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 681.4,
+				name = "[NAUR] Heavensfall - Capture live dive lanes",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = 1,
+				timerStartOffset = -5,
+				uuid = "d005ccbc-5a9a-b2e2-8ce9-96affcba90e1",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Draws the locked Heavensfall dive lanes (Twintania 9906, Bahamut 9953) captured by \"Heavensfall - Capture live dive lanes\".\nlocal s=data.ucobHFGuide\nif not s or s.diveDone or not s.diveLanes or Now()>=(s.expires or 0) then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(0x500000FF,2)\nlocal flags=Argus2.RenderFlags.FLAG_WARP_TERRAIN+Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nfor _,lane in pairs(s.diveLanes) do\n d:addRect(lane.x,0,lane.z,65,lane.width,math.atan2(lane.fx,lane.fz),false,flags)\nend\nself.used=true",
+							name = "Dive lane hazards",
+							uuid = "8bc42747-7b28-9dd5-9fee-7093c5791ffa",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 681.4,
+				name = "[NAUR] Heavensfall - Dive lane hazards",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = 8,
+				timerStartOffset = -5,
+				uuid = "15007833-0ea0-abaa-bf25-222fc1985f1c",
+				version = 2,
+			},
+		},
 	},
 	[128] = 
 	{
@@ -12352,7 +16555,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHeavensfallTowers\nif not s or not s.reference or Now()-s.started>15000 then self.used=true return end\nlocal towers=s.ordered\nif not towers or #towers~=8 then self.used=true return end\nlocal rank={T2=1,H2=2,M2=3,R2=4,R1=5,M1=6,H1=7,T1=8}\nlocal tower=towers[rank[slot]]\nlocal dest=tower\nif tower and not s.kb then\n local radius=math.sqrt(tower.x^2+tower.z^2)\n if radius<1 then self.used=true return end\n -- Stage along the assigned tower's radial line for the outward knockback.\n dest={x=tower.x/radius*8,y=tower.y,z=tower.z/radius*8,expires=tower.expires}\nend\nif not dest or Now()>=dest.expires then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nif not s.kb then TensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHeavensfallTowers\nif not s or not s.reference or Now()-s.started>15000 then self.used=true return end\nlocal towers=s.ordered\nif not towers or #towers~=8 then self.used=true return end\nlocal rank={T2=1,H2=2,M2=3,R2=4,R1=5,M1=6,H1=7,T1=8}\nlocal tower=towers[rank[slot]]\nlocal dest=tower\nif tower and not s.kb then\n local radius=math.sqrt(tower.x^2+tower.z^2)\n if radius<1 then self.used=true return end\n -- Stage along the assigned tower's radial line for the outward knockback.\n dest={x=tower.x/radius*8,y=tower.y,z=tower.z/radius*8,expires=tower.expires}\nend\nif not dest or Now()>=dest.expires then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nif not s.kb then TensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nself.used=true",
 							name = "Heavensfall personal assigned tower arrow",
 							uuid = "739699fe-2510-c477-b5c4-7049749b1967",
 							version = 2.1,
@@ -12632,7 +16835,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nlocal r=s and s.rotation\nif not r or not r.direction or s.conesDone or Now()>=r.expires then self.used=true return end\nlocal function wrap(a) return (a+math.pi)%(2*math.pi)-math.pi end\nlocal pa=math.atan2(p.pos.x,-p.pos.z)\nif not r.gap then\n local a,b=r.first+math.pi/2,r.first-math.pi/2\n r.gap=math.abs(wrap(a-pa))<math.abs(wrap(b-pa)) and a or b\nend\nlocal desired=r.gap\nlocal radius=20\nif r.direction then\n local lead=r.gap+r.direction*math.pi/2\n if r.resolved<0 then desired=lead-r.direction*math.rad(16)\n else\n  desired=lead+r.direction*(r.resolved*math.pi/8+math.rad(5))\n  radius=20-4.5*math.min(1,(r.resolved+1)/8)\n end\nend\nlocal progress=wrap(desired-pa)*r.direction\n-- Never reverse against the observed cone rotation to catch an old waypoint.\nif progress<=0 then self.used=true return end\nlocal step=r.direction*math.min(math.pi/15,progress)\nlocal angle=pa+step\nlocal function safe(x,z)\n local dx,dz=x-p.pos.x,z-p.pos.z\n local len=dx*dx+dz*dz\n local function circleClear(cx,cz,rad)\n  local px,pz=p.pos.x-cx,p.pos.z-cz\n  if px*px+pz*pz<rad*rad then return (px*dx+pz*dz)>=0 and (x-cx)^2+(z-cz)^2>px*px+pz*pz end\n  local t=len>0 and math.max(0,math.min(1,-(px*dx+pz*dz)/len)) or 0\n  return (px+t*dx)^2+(pz+t*dz)^2>=rad*rad\n end\n if not circleClear(0,0,14.5) then return false end\n for _,list in ipairs({s.earlyPuddles or {},r.puddles}) do\n  for _,v in ipairs(list) do if not circleClear(v.x,v.z,5.4) then return false end end\n end\n -- Don't point into telegraphed cones, even before their deadlines.\n for _,v in pairs(r.active) do\n  if Now()<v.expires then\n   local startBad=math.abs(wrap(pa-v.phi))<math.rad(13.25)\n   if not startBad then\n    for i=1,4 do\n     local t=i/4\n     local a=math.atan2(p.pos.x+dx*t,-(p.pos.z+dz*t))\n     if math.abs(wrap(a-v.phi))<math.rad(13.25) then return false end\n    end\n   elseif math.abs(wrap(angle-v.phi))<=math.abs(wrap(pa-v.phi)) then return false end\n  end\n end\n return true\nend\nlocal dest=nil\nfor _,rad in ipairs({radius,20,18,16,15.5}) do\n local x,z=math.sin(angle)*rad,-math.cos(angle)*rad\n if safe(x,z) then dest={x=x,y=0,z=z};break end\nend\nif not dest then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nlocal r=s and s.rotation\nif not r or not r.direction or s.conesDone or Now()>=r.expires then self.used=true return end\nlocal function wrap(a) return (a+math.pi)%(2*math.pi)-math.pi end\nlocal pa=math.atan2(p.pos.x,-p.pos.z)\nif not r.gap then\n local a,b=r.first+math.pi/2,r.first-math.pi/2\n r.gap=math.abs(wrap(a-pa))<math.abs(wrap(b-pa)) and a or b\nend\nlocal desired=r.gap\nlocal radius=20\nif r.direction then\n local lead=r.gap+r.direction*math.pi/2\n if r.resolved<0 then desired=lead-r.direction*math.rad(16)\n else\n  desired=lead+r.direction*(r.resolved*math.pi/8+math.rad(5))\n  radius=20-4.5*math.min(1,(r.resolved+1)/8)\n end\nend\nlocal progress=wrap(desired-pa)*r.direction\n-- Never reverse against the observed cone rotation to catch an old waypoint.\nif progress<=0 then self.used=true return end\nlocal step=r.direction*math.min(math.pi/15,progress)\nlocal angle=pa+step\nlocal function safe(x,z)\n local dx,dz=x-p.pos.x,z-p.pos.z\n local len=dx*dx+dz*dz\n local function circleClear(cx,cz,rad)\n  local px,pz=p.pos.x-cx,p.pos.z-cz\n  if px*px+pz*pz<rad*rad then return (px*dx+pz*dz)>=0 and (x-cx)^2+(z-cz)^2>px*px+pz*pz end\n  local t=len>0 and math.max(0,math.min(1,-(px*dx+pz*dz)/len)) or 0\n  return (px+t*dx)^2+(pz+t*dz)^2>=rad*rad\n end\n if not circleClear(0,0,14.5) then return false end\n for _,list in ipairs({s.earlyPuddles or {},r.puddles}) do\n  for _,v in ipairs(list) do if not circleClear(v.x,v.z,5.4) then return false end end\n end\n -- Don't point into telegraphed cones, even before their deadlines.\n for _,v in pairs(r.active) do\n  if Now()<v.expires then\n   local startBad=math.abs(wrap(pa-v.phi))<math.rad(13.25)\n   if not startBad then\n    for i=1,4 do\n     local t=i/4\n     local a=math.atan2(p.pos.x+dx*t,-(p.pos.z+dz*t))\n     if math.abs(wrap(a-v.phi))<math.rad(13.25) then return false end\n    end\n   elseif math.abs(wrap(angle-v.phi))<=math.abs(wrap(pa-v.phi)) then return false end\n  end\n end\n return true\nend\nlocal dest=nil\nfor _,rad in ipairs({radius,20,18,16,15.5}) do\n local x,z=math.sin(angle)*rad,-math.cos(angle)*rad\n if safe(x,z) then dest={x=x,y=0,z=z};break end\nend\nif not dest then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Heavensfall - Follow Cones Inward Arrow",
 							uuid = "9dff9337-cfc4-388e-9282-928bec37e8c9",
 							version = 2.1,
@@ -12652,6 +16855,50 @@ local tbl =
 				timerEndOffset = 8,
 				timerStartOffset = -6,
 				uuid = "fb95fc3a-27b3-663d-a460-3fb6bbd58cb4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "5f201bbf-fe62-5e57-8cc3-ff620757dbb6",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local guide=data.ucobHFGuide\nlocal rotation=guide and guide.rotation\nif not rotation or not rotation.direction or guide.conesDone or Now()>=rotation.expires then return end\n\n-- Preview the first pair beyond the live telegraphs, where it is visible.\nlocal latest=rotation.resolved\nfor _,cone in pairs(rotation.active) do\n local delta=((cone.phi-rotation.first)*rotation.direction)%math.pi\n local pair=math.floor(delta/(math.pi/8)+0.5)%8\n latest=math.max(latest,pair)\nend\nlocal nextPair=latest+1\nif nextPair>=8 then return end\nlocal angle=rotation.first+rotation.direction*nextPair*math.pi/8\nlocal heading=math.pi-angle\nlocal flags=Argus2.RenderFlags.FLAG_WARP_TERRAIN+Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal preview=TensorCore.getStaticDrawer(0x8870B8FF,3)\npreview:addCone(0,0,0,24.5,math.pi/8,heading,false,flags)\npreview:addCone(0,0,0,24.5,math.pi/8,heading+math.pi,false,flags)\nself.used=true",
+							name = "Preview one cone pair ahead",
+							uuid = "2545d28e-9626-acfb-b213-7bad3415159e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 696,
+				name = "[NAUR] Heavensfall - Preview next cone pair",
+				timeRange = true,
+				timelineIndex = 133,
+				timerEndOffset = 8,
+				timerStartOffset = -5,
+				uuid = "fc541725-2621-c146-8618-5e29146b1602",
 				version = 2,
 			},
 		},
@@ -12687,6 +16934,358 @@ local tbl =
 		{
 			data = 
 			{
+				name = "rDPS Mitigation",
+				uuid = "de67327d-51df-5dc1-9d3e-253b71150369",
+				version = 2,
+			},
+			inheritedObjectUUID = "b96ba83f-f1dd-6c57-8cdf-137c5b0e4010",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "fde7a7bd-8133-f81b-b66f-c9bf83e238ef",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "1a3b5855-9029-4521-9ec7-c97d859add1a",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"77280e49-339f-f784-8259-8dc555b5689b",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "8ef272d7-4f16-0d30-a13d-bc0f74a6bc63",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "b73161d9-bc4d-d789-8e28-e7fb9dc40ae2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"77280e49-339f-f784-8259-8dc555b5689b",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "be51fc33-8080-5eff-8b7a-2b09244f9e5d",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "ae225451-aaee-4910-af2a-0b262159c1ca",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"77280e49-339f-f784-8259-8dc555b5689b",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"958d91b9-e1cb-c44d-a7d1-784a5e6a4292",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+								name = "NAUR DPS Mit On",
+								uuid = "77280e49-339f-f784-8259-8dc555b5689b",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "",
 				name = "NAUR Personal Guidance",
 				uuid = "ec2b0e4c-e604-201a-aa84-de010488db2c",
@@ -12704,7 +17303,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nif not s or not s.conesDone or s.done or Now()>=s.expires then self.used=true return end\nlocal boss=nil\nfor _,e in pairs(TensorCore.entityList('')) do\n if e.contentid==3210 and Argus.getEntityModel(e)==8168 and Argus.isEntityVisible(e) then boss=e;break end\nend\nif not boss then self.used=true return end\nlocal dest={x=boss.pos.x-math.sin(boss.pos.h)*3,y=boss.pos.y,z=boss.pos.z-math.cos(boss.pos.h)*3}\nif not s.fireballCall then AnyoneCore.Shotcall('Stack behind Bahamut', not (NAUR_TTS and NAUR_TTS.enabled==false),4,false);s.fireballCall=true end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobHFGuide\nif not s or not s.conesDone or s.done or Now()>=s.expires then self.used=true return end\nlocal boss=nil\nfor _,e in pairs(TensorCore.entityList('')) do\n if e.contentid==3210 and Argus.getEntityModel(e)==8168 and Argus.isEntityVisible(e) then boss=e;break end\nend\nif not boss then self.used=true return end\nlocal dest={x=boss.pos.x-math.sin(boss.pos.h)*3,y=boss.pos.y,z=boss.pos.z-math.cos(boss.pos.h)*3}\nif not s.fireballCall then AnyoneCore.Shotcall('Stack behind Bahamut', not (NAUR_TTS and NAUR_TTS.enabled==false),4,false);s.fireballCall=true end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Heavensfall - Middle Fireball Regroup",
 							uuid = "7b41c570-91f4-79ee-b0ff-9793b2265418",
 							version = 2.1,
@@ -12782,6 +17381,297 @@ local tbl =
 				timerEndOffset = 2,
 				timerStartOffset = -2,
 				uuid = "e651d1a8-8363-b190-924f-59735d255ba2",
+				version = 2,
+			},
+		},
+	},
+	[136] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "36643ecc-47fc-5b1a-85c0-44d43805d09d",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a57c8022-9f5e-c160-8d8d-c53760af9635",
+									true,
+								},
+								
+								{
+									"c484e4a7-c3df-32ff-9817-8d4b506df17b",
+									true,
+								},
+								
+								{
+									"9f33185c-a82b-90f6-97ba-858ab7ebbd4e",
+									true,
+								},
+								
+								{
+									"1f8084ae-1fe2-e386-9e10-15ac37b591d5",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "0ce177ca-af7b-3339-84ea-92ec5ef773d3",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a57c8022-9f5e-c160-8d8d-c53760af9635",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "c1977f56-424f-476d-9393-12c43addab07",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a57c8022-9f5e-c160-8d8d-c53760af9635",
+									true,
+								},
+								
+								{
+									"c484e4a7-c3df-32ff-9817-8d4b506df17b",
+									true,
+								},
+								
+								{
+									"9f33185c-a82b-90f6-97ba-858ab7ebbd4e",
+									true,
+								},
+								
+								{
+									"1f8084ae-1fe2-e386-9e10-15ac37b591d5",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "2894cfe3-051c-d465-a0da-5effb994ae06",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a57c8022-9f5e-c160-8d8d-c53760af9635",
+									true,
+								},
+								
+								{
+									"c484e4a7-c3df-32ff-9817-8d4b506df17b",
+									true,
+								},
+								
+								{
+									"9f33185c-a82b-90f6-97ba-858ab7ebbd4e",
+									true,
+								},
+								
+								{
+									"1f8084ae-1fe2-e386-9e10-15ac37b591d5",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "d4f65335-0367-c6c3-9b72-60d5cfe75cf8",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "a57c8022-9f5e-c160-8d8d-c53760af9635",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "c484e4a7-c3df-32ff-9817-8d4b506df17b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "9f33185c-a82b-90f6-97ba-858ab7ebbd4e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "1f8084ae-1fe2-e386-9e10-15ac37b591d5",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 708.5,
+				name = "[NAUR] DPS Mit - P3 Heavensfall",
+				timeRange = true,
+				timelineIndex = 136,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "3eb236eb-1962-802f-949d-fe5b3c38ce03",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"8cc19abd-0473-3415-932a-63b761df0570",
+									true,
+								},
+								
+								{
+									"c3790666-70c3-0c82-a761-9d86db55a8cd",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "b6b10c56-96b4-d98b-9c69-6ec8aced5480",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "8cc19abd-0473-3415-932a-63b761df0570",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "38714fdc-783f-3bce-8184-d33db6336123",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "02c69917-a781-6f16-ae8e-51d204981903",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "c3790666-70c3-0c82-a761-9d86db55a8cd",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 708.5,
+				name = "[NAUR] DPS Mit - P3 Heavensfall (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 136,
+				timerEndOffset = -1.5,
+				timerStartOffset = -10,
+				uuid = "d9a1c0c9-9e4a-6700-bbad-6c9ec95000b2",
 				version = 2,
 			},
 		},
@@ -13013,6 +17903,20 @@ local tbl =
 		{
 			data = 
 			{
+				name = "Draw Flare Breath",
+				uuid = "bcdba903-29ed-3ba2-b315-9fe075858c96",
+				version = 2,
+			},
+			inheritedObjectUUID = "4e6f366f-931f-3657-8f4b-2b2997afcd4b",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "",
 				name = "NAUR Personal Guidance",
 				uuid = "f4154289-5286-fbfa-a2a2-4f1ec1ffbf1a",
@@ -13160,7 +18064,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nif data.ucobTenstrikeSpreadHit and now-data.ucobTenstrikeSpreadHit<20000 then self.used=true return end\nlocal s=data.ucobMultiHatch142\nlocal p=TensorCore.mGetPlayer()\nif s and now-s.started<25000 and s.ready and s.assignments and p and s.assignments[p.id] then self.used=true return end\nlocal slot=R.mySlot()\nif not slot or slot==\"T1\" or slot==\"T2\" or slot==\"H1\" or slot==\"H2\" then self.used=true return end\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal angle=math.rad(22.5+order[slot]*45)\nlocal dest={x=(left and -1 or 1)*math.sin(angle)*12,y=0,z=-math.cos(angle)*12}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nif data.ucobTenstrikeSpreadHit and now-data.ucobTenstrikeSpreadHit<20000 then self.used=true return end\nlocal s=data.ucobMultiHatch142\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nif s and now-s.started<25000 and s.ready and s.assignments and s.assignments[p.id] then self.used=true return end\nlocal slot=R.mySlot()\nlocal GROUP={T1=true,T2=true,H1=true,H2=true}\nif not slot or GROUP[slot] then self.used=true return end\n-- Tenstrike trio raidplan step 1 (raidplan.io/plan/2wu2LOy8wKhG29Tr, measured 2026-12-02): \"Party spreads in QM spots\n-- from north\". Left of 1: T1=L1, H1=L2, M1=L3, R1=L4; right of 1: T2=R1, H2=R2, M2=R3, R2=R4.\n-- Spot n = {degrees from 1, yalms from centre}; the right side mirrors the left.\nlocal SPOT={{22,12.4},{51,10.1},{92,7.8},{148,8.7}}\nlocal order={T1=1,H1=2,M1=3,R1=4,T2=1,H2=2,M2=3,R2=4}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal n=order[slot]\nlocal label=(left and \"L\" or \"R\")..n\nlocal wx,wy,wz,active=Argus.getWaymarkInfo(5)\nlocal north=0\nif active and (wx*wx+wz*wz)>1 then north=math.atan2(wx,-wz) end\nlocal a=north+(left and -1 or 1)*math.rad(SPOT[n][1])\nlocal r=SPOT[n][2]\nlocal dest={x=math.sin(a)*r,y=p.pos.y,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal there=distance<=1.0\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>1.0 then\n local sc=math.min(1,distance/15) local tl=math.max(2,3*sc)\n if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,flags) end\nend\n-- Spot ring: yellow while walking, green once I'm standing in it.\nlocal ring=there and 0xFF00FF00 or 0xFF00FFFF\nTensorCore.getCachedDrawer(nil,nil,0x3000FF00,ring,3):addCircle(dest.x,dest.y,dest.z,1.0,false,flags)\n-- Words for the guide overlay (\"[NAUR] Simple guide text\").\ndata.ucobGuide={t=now,x=dest.x,y=dest.y,z=dest.z,label=label,\n text=there and (\"You're on \"..label..\". Stay here and wait for Hatch markers\") or (\"Go to your spot: \"..label..\" (follow the arrow)\"),\n good=there}\nself.used=true\n",
 							name = "Tenstrike initial Quickmarch position arrows",
 							uuid = "37069428-cc4f-91b2-b4fb-5ab51c72af4a",
 							version = 2.1,
@@ -13193,7 +18097,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch142\nif not s or now-s.started>25000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=true}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch142=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
+							actionLua = "-- Shared Tenstrike Hatch solver (v2, 2026-11-22): runs as soon as all three Hatch markers are in, from the\n-- capture event or the per-frame fallback. Returns true once assignments exist.\nif not data.ucobMultiHatch142Solve or data.ucobMultiHatch142SolveVersion~=5 then\n data.ucobMultiHatch142SolveVersion=5\n data.ucobMultiHatch142Solve=function(s,R)\n  if s.assignments then return true end\n  if #s.links<3 then\n   local now=Now()\n   if s.linkScan and now-s.linkScan<250 then return false end\n   s.linkScan=now\n   local links={}\n   for _,e in pairs(EntityList(\"\")) do\n    if e.contentid==2001151 then links[#links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n   end\n   table.sort(links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n   if #links>=2 and links[1].x>links[2].x then links[1],links[2]=links[2],links[1] end\n   s.links=links\n   if #links<3 then return false end\n  end\n  local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n  local marked,unmarked={},{}\n  for _,slot in ipairs(slots) do\n   local e=R.entOf(slot)\n   if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n   local id=R.idOf(slot)\n   if id and s.positions[id] then\n    if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n   end\n  end\n  if #marked~=3 then return false end\n  -- v3 (2026-12-07): match from each player's planned spread spot (raidplan QM spots off waymark 1, same table as the\n  -- spread arrow), not from where they happen to stand, and pick the pairing with the least total distance so\n  -- nobody is sent across the arena because someone else took their nearest link.\n  local SPOT={{22,12.4},{51,10.1},{92,7.8},{148,8.7}}\n  local ORD={T1=1,H1=2,M1=3,R1=4,T2=1,H2=2,M2=3,R2=4}\n  local LEFT={T1=true,H1=true,M1=true,R1=true}\n  local wx,wy,wz,wact=Argus.getWaymarkInfo(5)\n  local north=nil\n  if wact and (wx*wx+wz*wz)>1 then north=math.atan2(wx,-wz) end\n  local plan={}\n  for _,slot in ipairs(slots) do\n   local id=R.idOf(slot)\n   if id and north then\n    local sp=SPOT[ORD[slot]]\n    local a=north+(LEFT[slot] and -1 or 1)*math.rad(sp[1])\n    plan[id]={x=math.sin(a)*sp[2],z=-math.cos(a)*sp[2]}\n   end\n  end\n  local function match(ids,links)\n   local best,bestCost={},math.huge\n   local cur,used={},{}\n   local function rec(i,cost)\n    if cost>=bestCost then return end\n    if i>#links then bestCost=cost for k=1,#links do best[k]=cur[k] end return end\n    for _,id in ipairs(ids) do\n     if not used[id] then\n      -- Where they stand now wins (players are already in their link when Hatch marks go out); planned spot only if not visible.\n      local ent=TensorCore.mGetEntity(id)\n      local pos=(ent and ent.pos) or plan[id] or s.positions[id]\n      local d=math.sqrt((pos.x-links[i].x)^2+(pos.z-links[i].z)^2)\n      used[id]=true cur[i]=id\n      rec(i+1,cost+d)\n      used[id]=nil cur[i]=nil\n     end\n    end\n    -- allow a link without a player only when there are fewer players than links\n    if #ids<#links then rec(i+1,cost+1000) end\n   end\n   rec(1,0)\n   return best\n  end\n  local links={}\n  for i=1,3 do links[i]=s.links[i] end\n  local assigned=match(marked,links)\n  local backups=match(unmarked,links)\n  local assignments,pre={},{}\n  for i,link in ipairs(links) do\n   local pair={target=assigned[i],link=link,phase=0,backup=backups[i]}\n   if pair.target then assignments[pair.target]=pair; pre[pair.target]=TensorCore.hasBuff(pair.target,1434) end\n   if pair.backup then assignments[pair.backup]=pair; pre[pair.backup]=TensorCore.hasBuff(pair.backup,1434) end\n  end\n  -- A Neurolink buff already present at assignment time is ignored by the per-frame phase check.\n  s.preBuff=pre\n  s.assignments=assignments\n  s.rematch=function(ids)\n   table.sort(ids)\n   local b=match(ids,links)\n   for i,link in ipairs(links) do\n    for id,pair in pairs(s.assignments) do if pair.link==link and pair.backup and pair.backup~=pair.target and id==pair.backup then s.assignments[id]=nil end end\n   end\n   for i,link in ipairs(links) do\n    local pair\n    for _,pr in pairs(s.assignments) do if pr.link==link then pair=pr break end end\n    if pair and b[i] then pair.backup=b[i] s.assignments[b[i]]=pair s.preBuff[b[i]]=TensorCore.hasBuff(b[i],1434) end\n   end\n  end\n  return true\n end\nend\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch142\nif not s or now-s.started>25000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=true}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch142=s\nend\nif not s.assignments then\n s.targets[eventArgs.entityID]=true s.lastMarker=now\n local n=0 for _ in pairs(s.targets) do n=n+1 end\n if n>=3 then data.ucobMultiHatch142Solve(s,R) end\nelseif not s.targets[eventArgs.entityID] and s.rematch then\n -- Second Hatch set (2026-12-07): the second soaker of each link is whoever gets the next Hatch marker,\n -- not a guess from the unmarked players. Re-pair once all three are known.\n s.second=s.second or {}\n s.second[eventArgs.entityID]=true\n local ids={} for id in pairs(s.second) do ids[#ids+1]=id end\n if #ids>=3 and not s.secondDone then s.secondDone=true s.rematch(ids) end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -13247,7 +18151,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch142\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\nif not s.assignments then\n if Now()-s.lastMarker<450 then self.used=true return end\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=3 or #s.links<3 then self.used=true return end\n -- Each target chooses its nearest unclaimed link in Quickmarch priority.\n -- IDs are already ordered L1,L2,L3,L4,R1,R2,R3,R4.\n local function match(ids,links)\n  -- Reserve the closest remaining player/link pair globally, rather than\n  -- allowing an earlier roster slot to consume somebody else's near link.\n  local result,usedIDs,usedLinks={},{},{}\n  for n=1,#links do\n   local bestID,bestLink,cost=nil,nil,math.huge\n   for _,id in ipairs(ids) do\n    if not usedIDs[id] then\n     local pos=s.positions[id]\n     for i,link in ipairs(links) do\n      if not usedLinks[i] then\n       local d=(pos.x-link.x)^2+(pos.z-link.z)^2\n       if d<cost-.001 then bestID=id;bestLink=i;cost=d end\n      end\n     end\n    end\n   end\n   if bestID then result[bestLink]=bestID;usedIDs[bestID]=true;usedLinks[bestLink]=true end\n  end\n  return result\n end\n local links={}\n for i=1,3 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n \n s.assignments={}\n local backups=true and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\nif not pair or pair.phase>=2 or not s.ready then self.used=true return end\nlocal link=pair.link\n-- First owner is done after phase0; the backup takes phase1.\nlocal ownTurn=(p.id==pair.target and pair.phase==0) or (p.id==pair.backup and pair.phase==1)\nlocal waiting=p.id==pair.backup and pair.phase==0\nif ownTurn or waiting then\n local color=ownTurn and GUI:ColorConvertFloat4ToU32(.15,1,.2,.55) or GUI:ColorConvertFloat4ToU32(1,.65,.1,.45)\n local linkDrawer=TensorCore.getStaticDrawer(color,2)\n linkDrawer:addCircle(link.x,link.y,link.z,2.5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nlocal dest=link\nif true then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch142\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\n-- 2026-12-07: until the first Hatch resolves, re-pair every 0.25s from where people stand now, so a pairing made while\n-- people were still walking into their links never sticks.\nif s.assignments and not s.secondDone and Now()-(s.resolvedAt or 0)>250 then\n local any=false for _,pr in pairs(s.assignments) do if pr.phase>0 then any=true break end end\n if not any then s.assignments=nil end\nend\nif not s.assignments then\n if not data.ucobMultiHatch142Solve or not data.ucobMultiHatch142Solve(s,R) then self.used=true return end\n s.resolvedAt=Now()\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\n-- Advance phases on the frame the Neurolink buff (1434) appears instead of waiting for OnNewBuffEntry.\nif pair then\n local pre=s.preBuff or {}\n if pair.phase==0 and pair.target and not pre[pair.target] and TensorCore.hasBuff(pair.target,1434) then pair.phase=1 end\n if pair.phase==1 and pair.backup and not pre[pair.backup] and TensorCore.hasBuff(pair.backup,1434) then pair.phase=2 end\nend\nif not pair or pair.phase>=2 or not s.ready then self.used=true return end\nlocal link=pair.link\n-- First owner is done after phase0; the backup takes phase1.\nlocal ownTurn=(p.id==pair.target and pair.phase==0) or (p.id==pair.backup and pair.phase==1)\nlocal waiting=p.id==pair.backup and pair.phase==0\nif ownTurn or waiting then\n local color=ownTurn and GUI:ColorConvertFloat4ToU32(.15,1,.2,.55) or GUI:ColorConvertFloat4ToU32(1,.65,.1,.45)\n local linkDrawer=TensorCore.getStaticDrawer(color,2)\n linkDrawer:addCircle(link.x,link.y,link.z,2.5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nlocal dest=link\nif true then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  -- Second soaker waits BESIDE the link (raidplan: \"come in from the side\", never from behind), 5y off to the side at the\n  -- same distance from the centre, on the side I am already on; the side is locked once chosen.\n  if not pair.side then\n   local tx,tz=-link.z/r,link.x/r\n   pair.side=((p.pos.x-link.x)*tx+(p.pos.z-link.z)*tz)>=0 and 1 or -1\n  end\n  local tx,tz=-link.z/r*pair.side,link.x/r*pair.side\n  dest={x=link.x+tx*5,y=link.y,z=link.z+tz*5}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Tenstrike Hatch deterministic personal arrows",
 							uuid = "8e7fa717-e534-7225-8187-9cdfdbf751b3",
 							version = 2.1,
@@ -13435,7 +18339,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch142\nif not s or not s.ready or Now()-s.started>25000 or not R or not R.current() or not R.isReady() then return false end\nlocal wave=data.ucobTenShakerAlert\nif wave and Now()<wave.expires and #wave.waves>0 then return false end\nlocal p=TensorCore.mGetPlayer()\nlocal a=p and s.assignments and s.assignments[p.id]\nif not a or a.phase>=2 then return false end\nlocal key=(a.target==p.id and 'first' or 'backup')..a.phase\nreturn s.personalHatchCall~=key",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch142\nif not s or not s.ready or Now()-s.started>25000 or not R or not R.current() or not R.isReady() then return false end\nlocal wave=data.ucobTenShakerAlert\nif wave and Now()<wave.expires and #wave.waves>0 then return false end\nlocal p=TensorCore.mGetPlayer()\nlocal a=p and s.assignments and s.assignments[p.id]\nif not a or a.phase>=2 then return false end\nlocal key=(a.target==p.id and 'first' or 'backup')..a.phase\nreturn s.personalHatchCall~=key",
 							dequeueIfLuaFalse = true,
 							name = "Personal Hatch stage changed",
 							uuid = "55300f01-46ce-6973-a737-60805c660a41",
@@ -13587,7 +18491,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nif data.ucobTenstrikeSpreadHit and now-data.ucobTenstrikeSpreadHit<20000 then self.used=true return end\nlocal s=data.ucobMultiHatch142\nlocal p=TensorCore.mGetPlayer()\nif s and now-s.started<25000 and s.ready and s.assignments and p and s.assignments[p.id] then self.used=true return end\nlocal slot=R.mySlot()\nif slot~=\"T1\" and slot~=\"T2\" and slot~=\"H1\" and slot~=\"H2\" then self.used=true return end\nlocal order={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal angle=math.rad(22.5+order[slot]*45)\nlocal dest={x=(left and -1 or 1)*math.sin(angle)*12,y=0,z=-math.cos(angle)*12}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nif data.ucobTenstrikeSpreadHit and now-data.ucobTenstrikeSpreadHit<20000 then self.used=true return end\nlocal s=data.ucobMultiHatch142\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nif s and now-s.started<25000 and s.ready and s.assignments and s.assignments[p.id] then self.used=true return end\nlocal slot=R.mySlot()\nlocal GROUP={T1=true,T2=true,H1=true,H2=true}\nif not slot or not GROUP[slot] then self.used=true return end\n-- Tenstrike trio raidplan step 1 (raidplan.io/plan/2wu2LOy8wKhG29Tr, measured 2026-12-02): \"Party spreads in QM spots\n-- from north\". Left of 1: T1=L1, H1=L2, M1=L3, R1=L4; right of 1: T2=R1, H2=R2, M2=R3, R2=R4.\n-- Spot n = {degrees from 1, yalms from centre}; the right side mirrors the left.\nlocal SPOT={{22,12.4},{51,10.1},{92,7.8},{148,8.7}}\nlocal order={T1=1,H1=2,M1=3,R1=4,T2=1,H2=2,M2=3,R2=4}\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\nlocal n=order[slot]\nlocal label=(left and \"L\" or \"R\")..n\nlocal wx,wy,wz,active=Argus.getWaymarkInfo(5)\nlocal north=0\nif active and (wx*wx+wz*wz)>1 then north=math.atan2(wx,-wz) end\nlocal a=north+(left and -1 or 1)*math.rad(SPOT[n][1])\nlocal r=SPOT[n][2]\nlocal dest={x=math.sin(a)*r,y=p.pos.y,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal there=distance<=1.0\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>1.0 then\n local sc=math.min(1,distance/15) local tl=math.max(2,3*sc)\n if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,flags) end\nend\n-- Spot ring: yellow while walking, green once I'm standing in it.\nlocal ring=there and 0xFF00FF00 or 0xFF00FFFF\nTensorCore.getCachedDrawer(nil,nil,0x3000FF00,ring,3):addCircle(dest.x,dest.y,dest.z,1.0,false,flags)\n-- Words for the guide overlay (\"[NAUR] Simple guide text\").\ndata.ucobGuide={t=now,x=dest.x,y=dest.y,z=dest.z,label=label,\n text=there and (\"You're on \"..label..\". Stay here and wait for Hatch markers\") or (\"Go to your spot: \"..label..\" (follow the arrow)\"),\n good=there}\nself.used=true\n",
 							name = "Tank healer spread until one second before hit window",
 							uuid = "2b79418f-d268-85f6-af74-8783884a201a",
 							version = 2.1,
@@ -13663,7 +18567,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobMultiHatch142\nif not s or not s.ready or Now()-s.started>15000 or s.nonHatchSpreadCalled then return false end\nlocal count=0\nfor _ in pairs(s.targets)do count=count+1 end\nif count~=3 or Now()-s.lastMarker<450 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and not s.targets[p.id]",
+							conditionLua = "local s=data.ucobMultiHatch142\nif not s or not s.ready or Now()-s.started>15000 or s.nonHatchSpreadCalled then return false end\nlocal count=0\nfor _ in pairs(s.targets)do count=count+1 end\nif count~=3 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and not s.targets[p.id]",
 							dequeueIfLuaFalse = true,
 							name = "Three Hatch targets confirmed; own unmarked",
 							uuid = "d3e5554e-24c5-929d-80f9-67a6b8cb9ddd",
@@ -13785,7 +18689,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local wave=data.ucobTenShakerAlert\nif wave and Now()<wave.expires and #wave.waves>0 then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal s=data.ucobMultiHatch142\nif not s or not s.assignments then self.used=true return end\nlocal done=0\nfor id,pair in pairs(s.assignments) do\n if id==pair.target and pair.phase>=2 then done=done+1 end\nend\nif done~=3 then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal wave=data.ucobTenShakerAlert\nif wave and Now()<wave.expires and #wave.waves>0 then self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal s=data.ucobMultiHatch142\nif not s or not s.assignments then self.used=true return end\nlocal done=0\nfor id,pair in pairs(s.assignments) do\n if id==pair.target and pair.phase>=2 then done=done+1 end\nend\nif done~=3 then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Tenstrike - Regroup after Hatches",
 							uuid = "7007d13e-da4d-9e9d-9a02-932558162c7a",
 							version = 2.1,
@@ -14028,7 +18932,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobTenShakerAlert\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or Now()>=s.expires or not p or not R or not R.current() then return false end\nlocal w=s.waves[s.current]\nif not w or w.count~=4 or w.alerted then return false end\nlocal targeted=w.targets[p.id]==true\nif targeted~=true then return false end\nw.alerted=true\nreturn true",
+							conditionLua = "local s=data.ucobTenShakerAlert\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or Now()>=s.expires or not p or not R or not R.current() then return false end\nlocal w=s.waves[s.current]\nif not w or w.count~=4 or w.alerted then return false end\nlocal targeted=w.targets[p.id]==true\nif targeted~=true then return false end\nw.alerted=true\nreturn true",
 							name = "Personal wave once",
 							uuid = "7d49c4c8-1506-424f-b289-301234e8ced8",
 							version = 3,
@@ -14082,7 +18986,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.ucobTenShakerAlert\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not s or Now()>=s.expires or not p or not R or not R.current() then return false end\nlocal w=s.waves[s.current]\nif not w or w.count~=4 or w.alerted then return false end\nlocal targeted=w.targets[p.id]==true\nif targeted~=false then return false end\nw.alerted=true\nreturn true",
+							conditionLua = "local s=data.ucobTenShakerAlert\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not s or Now()>=s.expires or not p or not R or not R.current() then return false end\nlocal w=s.waves[s.current]\nif not w or w.count~=4 or w.alerted then return false end\nlocal targeted=w.targets[p.id]==true\nif targeted~=false then return false end\nw.alerted=true\nreturn true",
 							name = "Personal wave once",
 							uuid = "9e4bd0ec-da62-4d02-89be-cd6047ea330d",
 							version = 3,
@@ -14113,7 +19017,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobTenShakerAlert\nif not s or Now()>=s.expires then self.used=true return end\nlocal w=s.waves[s.current]\nif not w or w.count~=4 then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p or w.targets[p.id] then self.used=true return end\n-- NAUR: 1 marker is safe; wait there (NAUR spot 0,-8 if the waymark is not placed).\nlocal x,y,z,active=Argus.getWaymarkInfo(5)\nif not active then x,y,z=0,0,-8 end\nlocal dest={x=x,y=y,z=z}\nlocal dx,dz=x-p.pos.x,z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>.8 then\n local tip=math.min(1.5,distance*.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal s=data.ucobTenShakerAlert\nif not s or Now()>=s.expires then self.used=true return end\nlocal w=s.waves[s.current]\nif not w or w.count~=4 then self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p or w.targets[p.id] then self.used=true return end\n-- NAUR: 1 marker is safe; wait there (NAUR spot 0,-8 if the waymark is not placed).\nlocal x,y,z,active=Argus.getWaymarkInfo(5)\nif not active then x,y,z=0,0,-8 end\nlocal dest={x=x,y=y,z=z}\nlocal dx,dz=x-p.pos.x,z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>.8 then\n local tip=math.min(1.5,distance*.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Personal wait at waymark 1",
 							uuid = "ef3d83ed-da92-05f5-9ea7-3b065919f2c4",
 							version = 2.1,
@@ -14147,7 +19051,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobTenShakerAlert\nif not s or not s.finished or not s.regroupUntil or Now()>=s.regroupUntil then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>.8 then local tip=math.min(1.5,distance*.35); do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end end\nd:addCircle(0,0,0,.8,false,flags)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal s=data.ucobTenShakerAlert\nif not s or not s.finished or not s.regroupUntil or Now()>=s.regroupUntil then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dest={x=0,y=0,z=0}\nlocal distance=math.sqrt(p.pos.x*p.pos.x+p.pos.z*p.pos.z)\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>.8 then local tip=math.min(1.5,distance*.35); do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end end\nd:addCircle(0,0,0,.8,false,flags)\nself.used=true",
 							name = "Final hit center regroup arrow",
 							uuid = "5de24cab-eee0-1a4a-831b-28d41b2e7330",
 							version = 2.1,
@@ -14170,6 +19074,84 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal s=data.ucobTenShakerAlert\nif not s or Now()>=s.expires or s.finished then self.used=true return end\nlocal w=s.waves[s.current]\nif not w or w.count~=4 then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p or not w.targets[p.id] then self.used=true return end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then self.used=true return end\n-- Tenstrike trio raidplan (raidplan.io/plan/2wu2LOy8wKhG29Tr, 2026-12-02): the party stays at 1; the four shakers spread to\n-- the four spots away from 1 (about WNW / ENE / SW / SE relative to 1). Set 1: not all the way to the wall (~15y).\n-- Set 2: same four directions, just inside the set-1 puddles (~11y, close to Bahamut is fine).\n-- Each shaker takes the free spot nearest to where they stand when the set is known (role priority breaks ties);\n-- the choice is locked for the set. Non-targets (stacked at 1) are ignored, so the arrow never follows another player.\nlocal x,y,z,active=Argus.getWaymarkInfo(5)\nlocal north=0\nif active and (x*x+z*z)>1 then north=math.atan2(x,-z) end\nlocal radius=s.current==1 and 15 or 11\nlocal angles={290,70,225,135}\nlocal spots={}\nfor i,ang in ipairs(angles) do local a=north+math.rad(ang) spots[i]={x=math.sin(a)*radius,y=0,z=-math.cos(a)*radius} end\nw.spotOf=w.spotOf or {}\nif not w.spotOf[p.id] then\n local prio={T1=1,T2=2,H1=3,H2=4,M1=5,M2=6,R1=7,R2=8}\n local list={}\n for id in pairs(w.targets) do local e=TensorCore.mGetEntity(id) if e then list[#list+1]=e end end\n table.sort(list,function(a,b) return (prio[R.slotOf(a.id) or \"\"] or 99)<(prio[R.slotOf(b.id) or \"\"] or 99) end)\n -- Greedy: repeatedly take the closest (shaker, free spot) pair overall.\n local used,done={},{}\n for _=1,#list do\n  local bi,bs,bd=nil,nil,math.huge\n  for i,e in ipairs(list) do\n   if not done[i] then\n    for k,sp in ipairs(spots) do\n     if not used[k] then\n      local d=(e.pos.x-sp.x)^2+(e.pos.z-sp.z)^2+i*0.001\n      if d<bd then bi,bs,bd=i,k,d end\n     end\n    end\n   end\n  end\n  if not bi then break end\n  done[bi],used[bs]=true,true\n  w.spotOf[list[bi].id]=bs\n end\nend\nlocal k=w.spotOf[p.id]\nif not k then self.used=true return end\nlocal dest=spots[k]\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance>0.8 then\n local sc=math.min(1,distance/15) local tl=math.max(2,3*sc)\n if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							name = "Tenstrike Earthshaker - Personal Spread Spot",
+							uuid = "19773bd2-62e9-4963-a288-01efc7cd8b09",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 754.4,
+				name = "[NAUR] Tenstrike Earthshaker - Personal Spread Spot",
+				timeRange = true,
+				timelineIndex = 147,
+				timerEndOffset = 6,
+				timerStartOffset = -6,
+				uuid = "2bf1bef9-6958-46f7-8fb3-47f38dd05353",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "863ba568-5ec9-aa5c-bb59-002912210d57",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.alive or not player.pos then return end\nlocal state=data.ucobTenShakerAlert\nlocal wave=state and state.waves[state.current]\nif not wave or state.finished or Now()>=state.expires or not next(wave.targets) then return end\nlocal now=Now()\nlocal source=state.coneSource and TensorCore.mGetEntity(state.coneSource)\nif not source and now>=(state.nextConeSourceCheck or 0) then\n state.nextConeSourceCheck=now+150\n for _,entity in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=3210}) or {}) do\n  if entity.pos and Argus.getEntityModel(entity)==8168 then\n   source=entity\n   state.coneSource=entity.id\n   break\n  end\n end\nend\nif not source or not source.pos then return end\nlocal origin=source.pos\nlocal targets=wave.targets\nlocal flags=Argus2.RenderFlags.FLAG_WARP_TERRAIN+Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal danger=TensorCore.getStaticDrawer(0x660000FF,2)\nfor id in pairs(targets) do\n if id~=player.id then\n  local target=TensorCore.mGetEntity(id)\n  if target and target.alive and target.pos and TensorCore.getDistance2d(origin,target.pos)>=0.1 then\n   danger:addCone(origin.x,origin.y,origin.z,60,math.pi/2,TensorCore.getHeadingToTarget(origin,target.pos),false,flags)\n  end\n end\nend\nif not targets[player.id] then self.used=true return end\nlocal roster=AnyoneCore and AnyoneCore.Roster\nif not roster or not roster.current() or not roster.isReady() then\n danger:addCone(origin.x,origin.y,origin.z,60,math.pi/2,TensorCore.getHeadingToTarget(origin,player.pos),false,flags)\n self.used=true\n return\nend\nlocal dx,dz=player.pos.x-origin.x,player.pos.z-origin.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance<0.1 then return end\nlocal fx,fz=dx/distance,dz/distance\nlocal clips=false\nfor _,slot in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local member=roster.entOf(slot)\n if member and member.id~=player.id and member.alive and member.pos then\n  local x,z=member.pos.x-origin.x,member.pos.z-origin.z\n  local lengthSquared=x*x+z*z\n  local forward=x*fx+z*fz\n  if lengthSquared<=60^2 and forward>=0 and forward*forward>=lengthSquared*0.5 then\n   clips=true\n   break\n  end\n end\nend\nlocal color=clips and 0x660000FF or 0x6600FF00\nlocal drawer=TensorCore.getStaticDrawer(color,2)\ndrawer:addCone(origin.x,origin.y,origin.z,60,math.pi/2,TensorCore.getHeadingToTarget(origin,player.pos),false,flags)\nself.used=true",
+							name = "Color own cone by party overlap",
+							uuid = "5cb3bc10-e194-5503-969b-f25668af41b7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 754.4,
+				name = "[NAUR] Tenstrike - Personal Earthshaker cone",
+				timeRange = true,
+				timelineIndex = 147,
+				timerEndOffset = 8,
+				timerStartOffset = -7,
+				uuid = "45a602a1-71ef-c643-a880-6f6ae1933651",
+				version = 2,
+			},
+		},
 	},
 	[148] = 
 	{
@@ -14185,6 +19167,194 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[149] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "cf9dd397-8833-b0e9-b7b5-153185a5924e",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a695ea99-f65a-d166-bdf4-f093f414abe2",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_NaturesMinne",
+							uuid = "3463bfa2-ef40-8a62-8f5e-cdd8fe7953ca",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a695ea99-f65a-d166-bdf4-f093f414abe2",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Mantra",
+							uuid = "32bd3467-9e6d-ee92-beef-4f4f729738a4",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "a695ea99-f65a-d166-bdf4-f093f414abe2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "8cc54f8a-e87f-179a-9fde-e901715e68e9",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 767.4,
+				name = "[NAUR] DPS Mit - P3 Tenstrike",
+				timeRange = true,
+				timelineIndex = 149,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "fd30f01d-b5c5-2df3-b676-fec5d02c2c9b",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"572ebd30-9389-8383-b769-c080328c8720",
+									true,
+								},
+								
+								{
+									"f73a2d4e-7753-720d-a6b4-68c9dbfb6909",
+									false,
+								},
+								
+								{
+									"04178279-63ab-93b9-8127-dfca9f2fe7b6",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "bad226a7-a3d3-3649-ac8f-7dfd98d97c90",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "572ebd30-9389-8383-b769-c080328c8720",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "f73a2d4e-7753-720d-a6b4-68c9dbfb6909",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "04178279-63ab-93b9-8127-dfca9f2fe7b6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "e84e87b7-1eed-b9c7-95d4-8e92fdafbbba",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 767.4,
+				name = "[NAUR] DPS Mit - P3 Tenstrike (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 149,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "48e01f4b-11b7-69c6-b989-af96f1e375b7",
+				version = 2,
+			},
+		},
+	},
 	[150] = 
 	{
 		
@@ -14197,6 +19367,171 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "3a744c0a-ac58-1e9a-a1ab-a47931ae0670",
+				version = 2,
+			},
+			inheritedObjectUUID = "b337c130-e509-1039-aa31-193cdcf3834e",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "ae331cac-6c37-ab69-b150-567f5e429f24",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "679c4688-3603-eefe-9beb-b145ab7fdab9",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"ab37c546-a46a-a7fd-8e93-c898086b4055",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"68117eae-ddf4-9d28-8725-645224ffebd6",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"c3c54723-475c-cfe3-8fa2-2d94e10774d9",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"ab37c546-a46a-a7fd-8e93-c898086b4055",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"68117eae-ddf4-9d28-8725-645224ffebd6",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "c3c54723-475c-cfe3-8fa2-2d94e10774d9",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "c824fe39-d999-9994-be41-d43107a4a9d8",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local cast = eventArgs\nlocal target = TensorCore.mGetEntity(cast.targetID)\nlocal duration = math.floor((cast.channelTimeMax or 0) * 1000)\nif duration <= 0 or not target or not target.alive then return end\n\n-- Flatten hits one target. This small ring marks the tank.\nlocal drawer = TensorCore.getStaticDrawer(0xFF4040FF, 3)\ndrawer:addTimedCircleOnEnt(duration, target.id, 1.25, 0, false, false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nAnyoneCore.addWorldTextCountdownOnEnt(duration, target.id, 0xFFFFFFFF, true, 1.35, 2.3, 0, \"Flatten \")\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"c53ad4e3-4577-30da-af72-61497d86a293",
+									true,
+								},
+							},
+							name = "Mark the Flatten target",
+							uuid = "dba2df2b-7555-4bad-a039-b15e43b67585",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 3210 and eventArgs.spellID == 9941",
+							dequeueIfLuaFalse = true,
+							name = "Bahamut Prime Flatten cast",
+							uuid = "c53ad4e3-4577-30da-af72-61497d86a293",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				mechanicTime = 778.4,
+				name = "[NAUR] Flatten - Tank target and countdown",
+				timeRange = true,
+				timelineIndex = 150,
+				timerEndOffset = 1,
+				timerStartOffset = -5,
+				uuid = "38a29a3f-2ca3-87fb-a43d-bd052c7bcb8d",
+				version = 2,
+			},
 		},
 	},
 	[151] = 
@@ -14211,6 +19546,20 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Draw Flare Breath",
+				uuid = "b21c4fd1-045e-e9d2-9d88-fcf889cb12d2",
+				version = 2,
+			},
+			inheritedObjectUUID = "84dff798-890a-f3d0-adb3-1d4c30195899",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
 		},
 		
 		{
@@ -14434,7 +19783,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobOctetGuide\nif not s or Now()>=s.expires then self.used=true return end\nlocal id=eventArgs.markerID\nif not s.marked[eventArgs.entityID] then s.marked[eventArgs.entityID]=true;s.count=s.count+1 end\nif id==39 then\n s.nonTower=s.nonTower or {};s.nonTower[eventArgs.entityID]=true\n self.used=true return\nend\nif id==119 then\n s.naelMarkedAt=Now()\n local baha,nael=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.pos.x*e.pos.x+e.pos.z*e.pos.z>400 then\n   if e.contentid==3210 and Argus.getEntityModel(e)==8168 then baha=e.pos elseif e.contentid==2612 and Argus.getEntityModel(e)==8161 then nael=e.pos elseif e.contentid==1482 and Argus.getEntityModel(e)==8159 then s.twin={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  end\n end\n if baha and nael then\n  local r=math.sqrt(baha.x^2+baha.z^2)\n  if r>20 then\n   local a=math.atan2(baha.x,-baha.z)\n   local oct=math.floor(a/(math.pi/4)+0.5)%8\n   s.cw=oct%2==1\n   local opposite=a+math.pi\n   local nr=math.sqrt(nael.x^2+nael.z^2)\n   if nr>20 and (-baha.x*nael.x-baha.z*nael.z)/(r*nr)>0.9 then opposite=opposite+(s.cw and 1 or -1)*math.pi/4 end\n   s.start={x=math.sin(opposite)*20,y=0,z=-math.cos(opposite)*20}\n   s.startReached=nil;s.routeAngle=nil\n  end\n end\nelseif id==41 then s.center=true\nelseif id==42 then s.baiter=eventArgs.entityID;s.twinLocked=true end\nif s.count==7 and not s.baiter then\n local R=AnyoneCore and AnyoneCore.Roster\n if R and R.current() and R.isReady() then\n  for _,slot in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do local e=R.entOf(slot);if e and not s.marked[e.id] then s.baiter=e.id end end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobOctetGuide\nif not s or Now()>=s.expires then self.used=true return end\nlocal id=eventArgs.markerID\n-- From LPDU (2026-11-23): record who each dive is on, for \"Grand Octet - Capture dive snapshots\" (bait lock).\nif id==20 then\n s.dragonTargets=s.dragonTargets or {}\n if not s.marked[eventArgs.entityID] then s.dragonTargets[#s.dragonTargets+1]=eventArgs.entityID end\nelseif id==41 then s.bahamutTarget=eventArgs.entityID end\nif not s.marked[eventArgs.entityID] then s.marked[eventArgs.entityID]=true;s.count=s.count+1 end\nif id==39 then\n s.nonTower=s.nonTower or {};s.nonTower[eventArgs.entityID]=true\n self.used=true return\nend\n-- Nael's marker ID varies between pulls (119, 11): any first marker that isn't a known one is Nael's.\nif id==119 or (not s.naelMarkedAt and id~=20 and id~=39 and id~=41 and id~=42) then\n s.naelMarkedAt=Now()\n s.naelTarget=eventArgs.entityID\n local baha,nael=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.pos.x*e.pos.x+e.pos.z*e.pos.z>400 then\n   if e.contentid==3210 and Argus.getEntityModel(e)==8168 then baha=e.pos elseif e.contentid==2612 and Argus.getEntityModel(e)==8161 then nael=e.pos elseif e.contentid==1482 and Argus.getEntityModel(e)==8159 then s.twin={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n  end\n end\n if baha and nael then\n  local r=math.sqrt(baha.x^2+baha.z^2)\n  if r>20 then\n   local a=math.atan2(baha.x,-baha.z)\n   local oct=math.floor(a/(math.pi/4)+0.5)%8\n   s.cw=oct%2==1\n   local opposite=a+math.pi\n   local nr=math.sqrt(nael.x^2+nael.z^2)\n   if nr>20 and (-baha.x*nael.x-baha.z*nael.z)/(r*nr)>0.9 then opposite=opposite+(s.cw and 1 or -1)*math.pi/4 end\n   s.start={x=math.sin(opposite)*20,y=0,z=-math.cos(opposite)*20}\n   s.startReached=nil;s.routeAngle=nil\n  end\n end\nelseif id==41 then s.center=true\nelseif id==42 then s.baiter=eventArgs.entityID;s.twinLocked=true end\nif s.count==7 and not s.baiter then\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n if R and R.current() and R.isReady() then\n  for _,slot in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do local e=R.entOf(slot);if e and not s.marked[e.id] then s.baiter=e.id end end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -14456,7 +19805,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local id=eventArgs.markerID\nreturn id==119 or id==20 or id==41 or id==42 or id==39",
+							conditionLua = "return true",
 							dequeueIfLuaFalse = true,
 							name = "Relevant overhead",
 							uuid = "45879947-7fa7-0b61-99ba-5c992a5f99b9",
@@ -14488,7 +19837,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobOctetGuide\nif not s or Now()>=s.expires or s.finished then self.used=true return end\n-- Resolve the NAUR starting side as soon as all three bosses reach the rim.\nif not s.running and not s.naelMarkedAt and Now()>=(s.nextSpawnCheck or 0) then\n s.nextSpawnCheck=Now()+200\n local baha,nael,twin=nil,nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.pos.x*e.pos.x+e.pos.z*e.pos.z>400 then\n   local model=Argus.getEntityModel(e)\n   if e.contentid==3210 and model==8168 then baha=e.pos\n   elseif e.contentid==2612 and model==8161 then nael=e.pos\n   elseif e.contentid==1482 and model==8159 then twin=e.pos end\n  end\n end\n if baha and nael and twin then\n  local a=math.atan2(baha.x,-baha.z)\n  local oct=math.floor(a/(math.pi/4)+0.5)%8\n  local cw=oct%2==1\n  local opposite=a+math.pi\n  local br=math.sqrt(baha.x^2+baha.z^2)\n  local nr=math.sqrt(nael.x^2+nael.z^2)\n  if (-baha.x*nael.x-baha.z*nael.z)/(br*nr)>0.9 then opposite=opposite+(cw and 1 or -1)*math.pi/4 end\n  local start={x=math.sin(opposite)*20,y=0,z=-math.cos(opposite)*20}\n  if not s.start or (s.start.x-start.x)^2+(s.start.z-start.z)^2>0.01 then s.startReached=nil end\n  s.cw=cw;s.start=start;s.twin={x=twin.x,y=twin.y,z=twin.z}\n end\nend\n-- Preview the next route point 0.4s before the recorded 4s Nael dive impact.\nif not s.running and s.naelMarkedAt and Now()-s.naelMarkedAt>=3600 then\n s.running=true;s.startReached=nil\n if s.start and s.cw~=nil then s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12 end\nend\nlocal dest=nil\nif s.baiter==p.id and not s.twinLocked and s.twin then\n local t=s.twin;local r=math.sqrt(t.x^2+t.z^2)\n if r>20 then local a=math.atan2(t.x,-t.z)-math.pi/8;dest={x=math.sin(a)*20,y=0,z=-math.cos(a)*20} end\nelseif s.center and not s.towersSpawned then\n if p.pos.x*p.pos.x+p.pos.z*p.pos.z<=4 then self.used=true return end\n dest={x=0,y=0,z=0}\nelseif not s.running then\n if s.startReached then self.used=true return end\n dest=s.start\n if dest and (p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=2.25 then\n  s.startReached=true;self.used=true return\n end\nelseif s.cw~=nil and not s.center and not s.towersSpawned then\n if not s.routeAngle then\n  if not s.start then self.used=true return end\n  s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12\n end\n dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n local direction=s.cw and 1 or -1\n local playerAngle=math.atan2(p.pos.x,-p.pos.z)\n -- Skip waypoints already passed, including a delayed first handoff.\n for step=1,24 do\n  local delta=(playerAngle-s.routeAngle)*direction\n  delta=(delta+math.pi)%(2*math.pi)-math.pi\n  local close=(p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=4\n  if not close and delta<0 then break end\n  s.routeAngle=s.routeAngle+direction*math.pi/12\n  dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n end\nend\nif not dest then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobOctetGuide\nif not s or Now()>=s.expires or s.finished then self.used=true return end\n-- Resolve the NAUR starting side as soon as all three bosses reach the rim.\nif not s.running and not s.naelMarkedAt and Now()>=(s.nextSpawnCheck or 0) then\n s.nextSpawnCheck=Now()+200\n local baha,nael,twin=nil,nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.pos.x*e.pos.x+e.pos.z*e.pos.z>400 then\n   local model=Argus.getEntityModel(e)\n   if e.contentid==3210 and model==8168 then baha=e.pos\n   elseif e.contentid==2612 and model==8161 then nael=e.pos\n   elseif e.contentid==1482 and model==8159 then twin=e.pos end\n  end\n end\n if baha and nael and twin then\n  local a=math.atan2(baha.x,-baha.z)\n  local oct=math.floor(a/(math.pi/4)+0.5)%8\n  local cw=oct%2==1\n  local opposite=a+math.pi\n  local br=math.sqrt(baha.x^2+baha.z^2)\n  local nr=math.sqrt(nael.x^2+nael.z^2)\n  if (-baha.x*nael.x-baha.z*nael.z)/(br*nr)>0.9 then opposite=opposite+(cw and 1 or -1)*math.pi/4 end\n  local start={x=math.sin(opposite)*20,y=0,z=-math.cos(opposite)*20}\n  if not s.start or (s.start.x-start.x)^2+(s.start.z-start.z)^2>0.01 then s.startReached=nil end\n  s.cw=cw;s.start=start;s.twin={x=twin.x,y=twin.y,z=twin.z}\n end\nend\n-- Preview the next route point 0.4s before the recorded 4s Nael dive impact.\n-- From LPDU: start the rim route as soon as Nael's dive locks (cast start); the 3.6s marker timer stays as a fallback.\nif not s.running and (s.naelDiveLocked or (s.naelMarkedAt and Now()-s.naelMarkedAt>=3600)) then\n s.running=true;s.startReached=nil\n if s.start and s.cw~=nil then s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12 end\nend\nlocal dest=nil\nif s.baiter==p.id and not s.twinLocked and s.twin then\n local t=s.twin;local r=math.sqrt(t.x^2+t.z^2)\n if r>20 then local a=math.atan2(t.x,-t.z)-math.pi/8;dest={x=math.sin(a)*20,y=0,z=-math.cos(a)*20} end\n-- From LPDU: once my own dive has locked (not Nael's/Bahamut's target) go to the middle right away; after Bahamut's\n-- marker everyone goes middle except Bahamut's target until its dive locks.\nelseif not s.towersSpawned and (\n (s.baitLocked and s.baitLocked[p.id] and s.naelTarget~=p.id and s.bahamutTarget~=p.id)\n or (s.center and (s.bahamutTarget~=p.id or (s.baitLocked and s.baitLocked[p.id])))\n) then\n if p.pos.x*p.pos.x+p.pos.z*p.pos.z<=4 then self.used=true return end\n dest={x=0,y=0,z=0}\nelseif not s.running then\n if s.startReached then self.used=true return end\n dest=s.start\n if dest and (p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=2.25 then\n  s.startReached=true;self.used=true return\n end\nelseif s.cw~=nil and not s.center and not s.towersSpawned then\n if not s.routeAngle then\n  if not s.start then self.used=true return end\n  s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12\n end\n dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n local direction=s.cw and 1 or -1\n local playerAngle=math.atan2(p.pos.x,-p.pos.z)\n local onRim=p.pos.x*p.pos.x+p.pos.z*p.pos.z>=16*16\n -- Skip waypoints already passed, including a delayed first handoff.\n for step=1,24 do\n  local delta=(playerAngle-s.routeAngle)*direction\n  delta=(delta+math.pi)%(2*math.pi)-math.pi\n  local close=(p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=4\n  -- From LPDU: only skip waypoints while on the rim and within 45 degrees.\n  if not close and (not onRim or delta<0 or delta>math.pi/4) then break end\n  s.routeAngle=s.routeAngle+direction*math.pi/12\n  dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n end\nend\nif not dest then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Grand Octet - Start Middle and Twin Bait Arrows",
 							uuid = "2d4602dd-c0a0-5f89-8d75-2ac9b16a7a14",
 							version = 2.1,
@@ -14508,6 +19857,104 @@ local tbl =
 				timerEndOffset = 26,
 				timerStartOffset = -3,
 				uuid = "b6495281-1eb3-f602-9e1e-ec817d0aa919",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Lunar Dive (9923) cast start: a marker-ID-independent Nael timer for the route preview.\nif eventArgs.spellID==9923 then\n local s=data.ucobOctetGuide\n if s and not s.naelMarkedAt then s.naelMarkedAt=Now() end\nend\nself.used=true",
+							name = "P3 Grand Octet - Nael Lunar Dive Start",
+							uuid = "db4a3732-b410-2f36-a708-dbfecc84140b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 797.4,
+				name = "[NAUR] P3 Grand Octet - Nael Lunar Dive Start",
+				timeRange = true,
+				timelineIndex = 154,
+				timerEndOffset = 4,
+				timerStartOffset = -3,
+				uuid = "b356451f-48a6-9097-93ee-8fca2caa9146",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "312b6454-474d-9164-92ac-69d52859f7d8",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobOctetGuide\nif not s then return end\nlocal event=eventArgs\ns.baitLocked=s.baitLocked or {}\ns.seenDiveSources=s.seenDiveSources or {}\nif s.seenDiveSources[event.entityID] then self.used=true;return end\ns.seenDiveSources[event.entityID]=true\nlocal target\nif event.spellID==9923 then s.naelDiveLocked=true\nelseif event.spellID==9953 then target=s.bahamutTarget\nelse\n s.dragonLocks=(s.dragonLocks or 0)+1\n target=s.dragonTargets and s.dragonTargets[s.dragonLocks]\nend\nif target then s.baitLocked[target]=true end\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"4bc473d0-c46f-d8d6-8257-d4291e84401a",
+									true,
+								},
+							},
+							name = "Record the player whose bait locked",
+							uuid = "3b2e1aa8-4e64-cd87-a993-be0c842b2446",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e=eventArgs\nreturn e.spellID==9923 or e.spellID==9953 or (e.spellID>=9931 and e.spellID<=9935)",
+							dequeueIfLuaFalse = true,
+							name = "Grand Octet bait cast",
+							uuid = "4bc473d0-c46f-d8d6-8257-d4291e84401a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 797.4,
+				name = "[NAUR] Grand Octet - Capture dive snapshots",
+				timeRange = true,
+				timelineIndex = 154,
+				timerEndOffset = 22,
+				timerStartOffset = -3,
+				uuid = "1b8cdf94-ea6a-9b21-9530-e0c85008e337",
 				version = 2,
 			},
 		},
@@ -14610,6 +20057,211 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "b192863c-aeda-f303-9135-baaab0193ff2",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobOctetTwisterDraw\nlocal e=eventArgs\nif not s or not e.entityID or type(e.x)~=\"number\" or type(e.y)~=\"number\" or type(e.z)~=\"number\" then return end\ns.previewUntil=nil\ns.spots[e.entityID]={x=e.x,y=e.y,z=e.z,expires=Now()+4500}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"9ce2ba9d-4b35-13e3-942c-10bdb9f65d4a",
+									true,
+								},
+							},
+							name = "[LPDU] Grand Octet Twister - Actual ground positions",
+							uuid = "58ba622c-4ba8-dbca-9e8c-e0d93ea0f92d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e=eventArgs\nreturn e.entityContentID==2001168 and e.keyID==2001168 and e.type==7 and e.flags==5 and e.state==4",
+							dequeueIfLuaFalse = true,
+							name = "[LPDU] Grand Octet Twister - Actual ground positions",
+							uuid = "9ce2ba9d-4b35-13e3-942c-10bdb9f65d4a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 29,
+				loop = true,
+				mechanicTime = 827.6,
+				name = "[NAUR] Grand Octet Twister - Actual ground positions",
+				timeRange = true,
+				timelineIndex = 165,
+				timerEndOffset = 3,
+				timerStartOffset = -2,
+				uuid = "a1bef818-3cd3-4c3c-a5c5-3451116293a1",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobOctetTwisterDraw\nif not s then return end\nlocal now=Now()\nlocal flags=Argus2.RenderFlags.FLAG_WARP_TERRAIN\nif s.previewUntil and now<s.previewUntil then\n -- This is the current bait position, before the server confirms a spawn.\n local player=TensorCore.mGetPlayer()\n if player and player.alive and player.pos then\n  local p=player.pos\n  TensorCore.getStaticDrawer(0x507080FF,2):addCircle(p.x,p.y,p.z,1.25,false,flags)\n end\nend\nif next(s.spots) then\n local drawer=TensorCore.getStaticDrawer(0x750000FF,2)\n for id,spot in pairs(s.spots) do\n  if now<spot.expires then\n   drawer:addCircle(spot.x,spot.y,spot.z,1.25,false,flags)\n  else\n   s.spots[id]=nil\n  end\n end\nend\nself.used=true",
+							name = "[LPDU] Grand Octet Twister - Bait and locked circles",
+							uuid = "3953d41a-3a5e-8738-af39-e94312dafee4",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 827.6,
+				name = "[NAUR] Grand Octet Twister - Bait and locked circles",
+				timeRange = true,
+				timelineIndex = 165,
+				timerEndOffset = 7,
+				timerStartOffset = -6,
+				uuid = "409e57d7-afe3-c8dd-9e45-aa4081e7f595",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobOctetTwisterDraw\nlocal entity=TensorCore.mGetEntity(eventArgs.entityID)\nlocal pos=entity and entity.pos\nif not s or not pos then return end\nfor id,spot in pairs(s.spots) do\n if (spot.x-pos.x)^2+(spot.z-pos.z)^2<=0.25^2 then s.spots[id]=nil; break end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"06c1d9ed-1d98-ac64-b1fd-b0b7b0508013",
+									true,
+								},
+							},
+							name = "[LPDU] Grand Octet Twister - Remove triggered circle",
+							uuid = "aed98f53-5645-cc40-a59d-657a578e6d05",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 1482 and eventArgs.spellID == 9899",
+							dequeueIfLuaFalse = true,
+							name = "[LPDU] Grand Octet Twister - Remove triggered circle",
+							uuid = "06c1d9ed-1d98-ac64-b1fd-b0b7b0508013",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 827.6,
+				name = "[NAUR] Grand Octet Twister - Remove triggered circle",
+				timeRange = true,
+				timelineIndex = 165,
+				timerEndOffset = 7,
+				timerStartOffset = -1,
+				uuid = "736ed9bc-c810-6e1b-bdd9-0761948ee6bd",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local duration=(eventArgs.channelTimeMax or 0)*1000\nif duration<=0 then return end\ndata.ucobOctetTwisterDraw={previewUntil=Now()+duration+2200,spots={}}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"9698d068-b8b9-0ba9-a167-d88a6d645fd3",
+									true,
+								},
+							},
+							name = "[LPDU] Grand Octet Twister - Start bait preview",
+							uuid = "2c2e67e6-44c8-aedc-a496-545af805ca60",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 1482 and eventArgs.spellID == 9906",
+							dequeueIfLuaFalse = true,
+							name = "[LPDU] Grand Octet Twister - Start bait preview",
+							uuid = "9698d068-b8b9-0ba9-a167-d88a6d645fd3",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Ports",
+				eventType = 3,
+				mechanicTime = 827.6,
+				name = "[NAUR] Grand Octet Twister - Start bait preview",
+				timeRange = true,
+				timelineIndex = 165,
+				timerEndOffset = 1,
+				timerStartOffset = -6,
+				uuid = "21938694-7f5b-80c8-aaed-99a626549217",
+				version = 2,
+			},
+		},
 	},
 	[166] = 
 	{
@@ -14692,7 +20344,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobOctetGuide\nif not s or Now()>=s.expires or s.finished then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p or (s.nonTower and s.nonTower[p.id]) then self.used=true return end\nlocal now=Now()\nif not s.occupants or now>=(s.nextOccupancyCheck or 0) then\n s.nextOccupancyCheck=now+150\n s.occupants={}\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if R and R.current() and R.isReady() and p then\n  for _,slot in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n   local e=R.entOf(slot)\n   if e and e.id~=p.id then\n    s.occupants[#s.occupants+1]={x=e.pos.x,z=e.pos.z}\n   end\n  end\n end\nend\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nfor _,t in pairs(s.towers) do\n if now<t.expires then\n  local occupied=false\n  for _,p in ipairs(s.occupants) do\n   if (p.x-t.x)^2+(p.z-t.z)^2<=9 then occupied=true;break end\n  end\n  if not occupied then d:addCircle(t.x,t.y,t.z,3,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobOctetGuide\nif not s or Now()>=s.expires or s.finished then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nif not p or (s.nonTower and s.nonTower[p.id]) then self.used=true return end\nlocal now=Now()\nif not s.occupants or now>=(s.nextOccupancyCheck or 0) then\n s.nextOccupancyCheck=now+150\n s.occupants={}\n local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\n local p=TensorCore.mGetPlayer()\n if R and R.current() and R.isReady() and p then\n  for _,slot in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n   local e=R.entOf(slot)\n   if e and e.id~=p.id then\n    s.occupants[#s.occupants+1]={x=e.pos.x,z=e.pos.z}\n   end\n  end\n end\nend\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nfor _,t in pairs(s.towers) do\n if now<t.expires then\n  local occupied=false\n  for _,p in ipairs(s.occupants) do\n   if (p.x-t.x)^2+(p.z-t.z)^2<=9 then occupied=true;break end\n  end\n  if not occupied then d:addCircle(t.x,t.y,t.z,3,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\n end\nend\nself.used=true",
 							name = "Grand Octet - Green Tower Circles",
 							uuid = "0c64a571-81d9-1fa9-b970-3b134314688a",
 							version = 2.1,
@@ -14828,7 +20480,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer();local s=data.ucobOctetGuide\nif not R or not R.current() or not p or not s or not s.baiter or s.lbAlert then return false end\nlocal slot=R.mySlot()\nif (slot==\"T1\" or slot==\"T2\") and p.id~=s.baiter then s.lbAlert=true;return true end\nreturn false",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer();local s=data.ucobOctetGuide\nif not R or not R.current() or not p or not s or not s.baiter or s.lbAlert then return false end\nlocal slot=R.mySlot()\nif (slot==\"T1\" or slot==\"T2\") and p.id~=s.baiter then s.lbAlert=true;return true end\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Nonbaiting tank once",
 							uuid = "49c76196-7540-5352-99c6-f644c8ea08f5",
@@ -14861,6 +20513,17 @@ local tbl =
 				uuid = "69255b63-b60d-a77f-837c-b3150c30f4b3",
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UCOB\\ACR3 optimization UCOB",
+				uuid = "d340779a-157f-2a86-7b14-d0e446bfe18a",
+			},
+			inheritanceRoot = "UCOB\\ACR3 optimization UCOB",
 			objectType = "folder",
 		},
 	},
@@ -15003,7 +20666,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"R1\" then self.used=true return end\nlocal s=data.ucobAddsLiquidRoute171\nif not s or Now()>=s.expires then self.used=true return end\nlocal dest={x=math.sin(math.rad(165))*21,y=0,z=-math.cos(math.rad(165))*21}\nif s.hits>0 then\n -- Keep moving along the southern/back edge through each puddle.\n -- CW here is a profile route, corroborated by the logged south-to-west volleys.\n local a=math.atan2(p.pos.x,-p.pos.z)+math.rad(10)\n dest={x=math.sin(a)*21,y=p.pos.y,z=-math.cos(a)*21}\n if s.hits>=5 then\n  local q=s.last\n  if not q then self.used=true return end\n  if (p.pos.x-q.x)^2+(p.pos.z-q.z)^2>=49 then\n   data.ucobAddsLiquidRoute171=nil;self.used=true return\n  end\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"R1\" then self.used=true return end\nlocal s=data.ucobAddsLiquidRoute171\nif not s or Now()>=s.expires then self.used=true return end\n-- Raidplan: relative north is between Neurolinks 1 and 3; start at R4 (right of the far link) and walk toward link 2.\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=(one and three) and Now() or 0,one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal startA=c.north+math.rad(140)\nlocal endA=c.north+math.pi\nlocal dest={x=math.sin(startA)*21,y=0,z=-math.cos(startA)*21}\nif s.hits>0 then\n -- Keep moving along the southern/back edge through each puddle.\n -- CW here is a profile route, corroborated by the logged south-to-west volleys.\n local a=math.atan2(p.pos.x,-p.pos.z)+math.rad(10)\n -- Stop at Neurolink 2 (relative south).\n local d=((a-endA)+math.pi)%(2*math.pi)-math.pi\n if d>0 then a=endA end\n dest={x=math.sin(a)*21,y=p.pos.y,z=-math.cos(a)*21}\n if s.hits>=5 then\n  local q=s.last\n  if not q then self.used=true return end\n  if (p.pos.x-q.x)^2+(p.pos.z-q.z)^2>=49 then\n   data.ucobAddsLiquidRoute171=nil;self.used=true return\n  end\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "[NAUR] P4 Liquid Hell - L4 South Edge Volley Route",
 							uuid = "e3ee299a-fa64-0789-a994-69e48e0e24ec",
 							version = 2.1,
@@ -15140,7 +20803,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch172\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch172=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch172\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch172=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
 							conditions = 
 							{
 								
@@ -15194,7 +20857,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch172\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\nif not s.assignments then\n if Now()-s.lastMarker<150 then self.used=true return end\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=3 or #s.links<3 then self.used=true return end\n -- Fixed roster priority: L1,L2,L3,L4,right R1,right R2,right R3,right R4.\n -- Marked players and unmarked backups are each ranked independently.\n local function match(ids,links)\n  local result={}\n  for i=1,#links do result[i]=ids[i] end\n  return result\n end\n local links={}\n for i=1,3 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n assigned={}\n local used={}\n local function take(slot,index)\n  local id=R.idOf(slot)\n  if s.targets[id] then assigned[index]=id used[id]=true end\n end\n -- NAUR: M1 -> 1 (north link), M2 -> 3 (east link), Phys Ranged -> 2 (far link), caster flexes.\n take(\"M1\",1) take(\"M2\",3) take(\"R1\",2)\n for _,slot in ipairs({\"R2\",\"M1\",\"M2\",\"R1\"}) do\n  local id=R.idOf(slot)\n  if s.targets[id] and not used[id] then\n   local index=not assigned[2] and 2 or not assigned[1] and 1 or 3\n   assigned[index]=id used[id]=true\n  end\n end\n s.assignments={}\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,linkIndex=i,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\nif not pair or pair.phase>=1 then self.used=true return end\n-- North links soak first. South receives only its entry arrow after Twister.\nlocal link=pair.link\nlocal dest=link\n-- NAUR: the far link (2) dodges the Twister first.\nif pair.linkIndex==2 and not s.ready then self.used=true return end\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch172\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\nif not s.assignments then\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=3 or #s.links<3 then self.used=true return end\n -- Fixed roster priority: L1,L2,L3,L4,right R1,right R2,right R3,right R4.\n -- Marked players and unmarked backups are each ranked independently.\n local function match(ids,links)\n  local result={}\n  for i=1,#links do result[i]=ids[i] end\n  return result\n end\n -- Number the links like the raidplan (2026-11-22 fix): 1/2/3 = the Neurolinks nearest waymarks 1/2/3 when all three are\n -- placed; otherwise 1 = the link nearest true north, 3 = the east one, 2 = the far one (same as the Adds spread solver).\n -- The old sort-and-swap put the north link at index 2, so phys ranged was sent to link 1.\n local links={}\n local pool={}\n for i=1,#s.links do pool[i]=s.links[i] end\n local byMark,used=true,{}\n for n=1,3 do\n  local x,y,z,active=Argus.getWaymarkInfo(4+n)\n  if not active then byMark=false break end\n  local best,cost=nil,math.huge\n  for i,l in ipairs(pool) do if not used[i] then local d=(l.x-x)^2+(l.z-z)^2 if d<cost then best,cost=i,d end end end\n  if not best then byMark=false break end\n  used[best]=true;links[n]=pool[best]\n end\n if not byMark then\n  links={}\n  local rest={}\n  for _,l in ipairs(pool) do rest[#rest+1]={l=l,a=math.atan2(l.x,-l.z)} end\n  table.sort(rest,function(a,b) return math.abs(a.a)<math.abs(b.a) end)\n  links[1]=rest[1] and rest[1].l\n  local r2,r3=rest[2],rest[3]\n  if r2 and r3 and r2.a>r3.a then r2,r3=r3,r2 end\n  links[2]=r2 and r2.l\n  links[3]=r3 and r3.l\n end\n if not links[1] or not links[2] or not links[3] then self.used=true return end\n local assigned=match(marked,links)\n assigned={}\n local used={}\n local function take(slot,index)\n  local id=R.idOf(slot)\n  if s.targets[id] then assigned[index]=id used[id]=true end\n end\n -- NAUR: M1 -> 1 (north link), M2 -> 3 (east link), Phys Ranged -> 2 (far link), caster flexes.\n take(\"M1\",1) take(\"M2\",3) take(\"R1\",2)\n for _,slot in ipairs({\"R2\",\"M1\",\"M2\",\"R1\"}) do\n  local id=R.idOf(slot)\n  if s.targets[id] and not used[id] then\n   local index=not assigned[2] and 2 or not assigned[1] and 1 or 3\n   assigned[index]=id used[id]=true\n  end\n end\n s.assignments={}\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,linkIndex=i,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\n-- Phase on the frame the Neurolink buff (1434) appears; buffs present at first assignment are ignored.\nif pair and pair.phase==0 and pair.target then\n s.preBuff=s.preBuff or {}\n local pre=s.preBuff\n if pre[pair.target]==nil then pre[pair.target]=TensorCore.hasBuff(pair.target,1434) end\n if not pre[pair.target] and TensorCore.hasBuff(pair.target,1434) then pair.phase=1 end\nend\nif not pair or pair.phase>=1 then self.used=true return end\n-- North links soak first. South receives only its entry arrow after Twister.\nlocal link=pair.link\nlocal dest=link\n-- NAUR: the far link (2) dodges the Twister first.\n-- Far link (2): wait just outside the link, toward the middle, until Twister goes off, then step in (raidplan:\n-- \"far neuro dodges Twister outside of neuro first then eats Hatch\"). Shown from the markers instead of only after Twister.\nif pair.linkIndex==2 and not s.ready then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n -- Outside the link on the arena-edge side (inward put the spot on top of the melee/party stack), and mark the link\n -- itself so the soak spot stays visible while waiting.\n dest={x=link.x+link.x/r*3.5,y=link.y,z=link.z+link.z/r*3.5}\n TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,0xFF00FF00,2):addCircle(link.x,link.y,link.z,1.5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "[NAUR] P4 Hatch - Assigned Link and South Twister Staging",
 							uuid = "e2e9802a-036d-a5fb-b4bd-0b2f6cf70e41",
 							version = 2.1,
@@ -15383,7 +21046,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch172\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nif Now()-s.started>25000 then return false end\nlocal a=s.assignments and s.assignments[p.id]\nif not a then return false end\nreturn a.target==p.id and a.phase==0 and (a.linkIndex~=2 or s.ready)",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch172\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nif Now()-s.started>25000 then return false end\nlocal a=s.assignments and s.assignments[p.id]\nif not a then return false end\nreturn a.target==p.id and a.phase==0 and (a.linkIndex~=2 or s.ready)",
 							dequeueIfLuaFalse = true,
 							name = "Your soak ready",
 							uuid = "ba9fe7ae-4fc6-1c0a-91e8-a0686b4bcaba",
@@ -15496,7 +21159,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister173\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch172\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister173\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch172\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P4 Twister - Quickmarch Direction",
 							uuid = "ae5335b8-70e1-51eb-b054-482a8ea5c970",
 							version = 2.1,
@@ -15673,7 +21336,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local t=eventArgs.line.line\nlocal seq=nil\nlocal north=false\nif t:find(\"From hallowed moon I descend, upon burning earth to tread\",1,true) then seq={9916,9918,9917};north=true\nelseif t:find(\"Unbending iron, take fire and descend\",1,true) then seq={9915,9917,9918}\nelseif t:find(\"Unbending iron, descend with fiery edge\",1,true) then seq={9915,9918,9917}\nelseif t:find(\"From hallowed moon I bare iron, in my descent to wield\",1,true) then seq={9916,9915,9918};north=true end\nif seq then data.ucobAddsQuote174={seq=seq,step=1,north=north,expires=Now()+16000} end\nself.used=true",
+							actionLua = "local t=eventArgs.line.line\nlocal seq=nil\nlocal north=false\nif t:find(\"From hallowed moon I descend, upon burning earth to tread\",1,true) then seq={9916,9918,9917};north=true\nelseif t:find(\"Unbending iron, take fire and descend\",1,true) then seq={9915,9917,9918}\nelseif t:find(\"Unbending iron, descend with fiery edge\",1,true) then seq={9915,9918,9917}\nelseif t:find(\"From hallowed moon I bare iron, in my descent to wield\",1,true) then seq={9916,9915,9918};north=true end\n-- A repeated quote line must not restart a sequence already in progress.\nlocal cur=data.ucobAddsQuote174\nif seq and not (cur and Now()<cur.expires and cur.seq[1]==seq[1] and cur.seq[2]==seq[2] and cur.seq[3]==seq[3]) then\n data.ucobAddsQuote174={seq=seq,step=1,north=north,expires=Now()+16000}\nend\nself.used=true",
 							name = "Adds Nael Quote - Sequence capture",
 							uuid = "bec45670-6447-b349-b311-c6cb84ee6f82",
 							version = 2.1,
@@ -15768,7 +21431,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote174\nif not s or Now()>=s.expires or s.seq[s.step]~=9917 then self.used=true return end\nlocal x,y,z,active=Argus.getWaymarkInfo(s.north and 8 or 5)\nif not active then self.used=true return end\nlocal dest={x=x,y=y,z=z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote174\nif not s or Now()>=s.expires or s.seq[s.step]~=9917 then self.used=true return end\n-- Raidplan: quote stacks are always in the center of the arena.\nlocal dest={x=0,y=0,z=0}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Adds Thermionic Beam - Quote stack",
 							uuid = "74855a5c-92a6-38b7-b306-10860659b1d7",
 							version = 2.1,
@@ -15802,7 +21465,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote174\nif not s or Now()>=s.expires then self.used=true return end\nlocal next=s.seq[s.step]\nif next~=9918 and next~=9915 and next~=9916 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nif next~=9918 then\n local n=nil\n for _,e in pairs(EntityList(\"\")) do if e.contentid==2612 then n=e.pos;break end end\n if not n then self.used=true return end\n local dx,dz=dest.x-n.x,dest.z-n.z;local length=math.sqrt(dx*dx+dz*dz)\n if next==9916 then\n  local r=math.sqrt(n.x*n.x+n.z*n.z)\n  if r<1 then self.used=true return end\n  dest={x=n.x-n.x/r*2,y=n.y,z=n.z-n.z/r*2}\n elseif length<10 then\n  if length<0.1 then self.used=true return end\n  dest={x=n.x+dx/length*10,y=n.y,z=n.z+dz/length*10}\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote174\nif not s or Now()>=s.expires then self.used=true return end\nlocal next=s.seq[s.step]\nif next~=9918 and next~=9915 and next~=9916 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n -- Only cache once both Neurolinks are loaded; otherwise use defaults this frame and retry next frame.\n c={t=(one and three) and Now() or 0,one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\n-- Raidplan: healers L2 west / R2 east, caster left of the far Neurolink (L4), phys ranged right (R4).\nlocal spot={T1={-15,16},T2={15,16},H1={-90,13},H2={90,13},R1={140,16},R2={-140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nif next~=9918 then\n local n=nil\n local cache=data.naurAddsQuote2612 or {}\n data.naurAddsQuote2612=cache\n local ent=cache.id and TensorCore.mGetEntity(cache.id)\n if ent and ent.contentid~=2612 then ent=nil;cache.id=nil end\n if not ent and Now()>=(cache.nextScan or 0) then\n  cache.nextScan=Now()+250\n  for _,e in pairs(EntityList(\"\")) do if e.contentid==2612 then cache.id=e.id;ent=e;break end end\n end\n if ent then n=ent.pos end\n if not n then self.used=true return end\n local dx,dz=dest.x-n.x,dest.z-n.z;local length=math.sqrt(dx*dx+dz*dz)\n if next==9916 then\n  local r=math.sqrt(n.x*n.x+n.z*n.z)\n  if r<1 then self.used=true return end\n  dest={x=n.x-n.x/r*2,y=n.y,z=n.z-n.z/r*2}\n elseif length<10 then\n  if length<0.1 then self.used=true return end\n  dest={x=n.x+dx/length*10,y=n.y,z=n.z+dz/length*10}\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P4 Adds Quote - Quickmarch Spread and In/Out",
 							uuid = "9aaff82c-0546-6c0f-8234-b5595284a248",
 							version = 2.1,
@@ -15822,6 +21485,110 @@ local tbl =
 				timerEndOffset = 16,
 				timerStartOffset = -3,
 				uuid = "a31234c6-8e98-7d34-97cb-a209b471e2f5",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "f97e8252-8c70-c1a9-b528-62a1c0f02fca",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"bda17560-19f8-b2f8-ae4d-0789df0a48a2",
+									true,
+								},
+								
+								{
+									"22ca7799-c086-dbf0-aa90-fcfdbf7c8b6e",
+									true,
+								},
+								
+								{
+									"04c79ca8-5f5c-a547-b673-121c75545ea2",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "238f34c4-94cf-e7ff-a6fc-1aca31f94bd5",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "bda17560-19f8-b2f8-ae4d-0789df0a48a2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "22ca7799-c086-dbf0-aa90-fcfdbf7c8b6e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "04c79ca8-5f5c-a547-b673-121c75545ea2",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "48d5bfed-f2a2-f8af-9f3d-de362f3ceeab",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 871.6,
+				name = "[NAUR] DPS Mit - P4 Adds Quote 1 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 174,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "9ba0818d-1bf5-5f4a-a8e0-b5e5b4f59b50",
 				version = 2,
 			},
 		},
@@ -15906,7 +21673,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister175\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch172\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister175\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch172\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P4 Twister - Quickmarch Direction",
 							uuid = "db6ff1da-2ef0-c39b-943e-42d4f8bc500d",
 							version = 2.1,
@@ -15985,6 +21752,325 @@ local tbl =
 				timerEndOffset = 1,
 				timerStartOffset = -1,
 				uuid = "31bc2674-4fa9-fe99-a29e-ed236ddffb93",
+				version = 2,
+			},
+		},
+	},
+	[176] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "51a85aa2-b754-d671-b5e2-4de7edabefe1",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+									true,
+								},
+								
+								{
+									"6a889a54-5bf2-1eab-904a-27e45877e18e",
+									true,
+								},
+								
+								{
+									"90b7b887-c8ca-105d-abd5-3ac477fd579e",
+									true,
+								},
+								
+								{
+									"bdac9ec8-c3b1-33f0-ae2a-7d4c6379181a",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "a1e97505-01d4-b195-87b0-f64455c882df",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "dec60a00-9a31-5f60-b309-5a97fc3accee",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+									true,
+								},
+								
+								{
+									"6a889a54-5bf2-1eab-904a-27e45877e18e",
+									true,
+								},
+								
+								{
+									"90b7b887-c8ca-105d-abd5-3ac477fd579e",
+									true,
+								},
+								
+								{
+									"bdac9ec8-c3b1-33f0-ae2a-7d4c6379181a",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "278f2c20-985e-089d-9bb9-b35fcb47b4ea",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+									true,
+								},
+								
+								{
+									"6a889a54-5bf2-1eab-904a-27e45877e18e",
+									true,
+								},
+								
+								{
+									"90b7b887-c8ca-105d-abd5-3ac477fd579e",
+									true,
+								},
+								
+								{
+									"bdac9ec8-c3b1-33f0-ae2a-7d4c6379181a",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "1d68ce2a-2a1d-afe8-95f4-b416a112f826",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_NaturesMinne",
+							uuid = "19211686-a922-c6b8-a570-d0a10044e3ac",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Mantra",
+							uuid = "a4e4538c-fdc4-702f-ba6d-fe6c31ba0874",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+									true,
+								},
+								
+								{
+									"70f39488-9907-0ff4-9642-dcbc3d29f15b",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "9b93d8b9-07d6-8c48-a96c-7c65061ce2a2",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "15dde7d0-d30c-cd43-867e-77d24eb6c87e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "6a889a54-5bf2-1eab-904a-27e45877e18e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "90b7b887-c8ca-105d-abd5-3ac477fd579e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "bdac9ec8-c3b1-33f0-ae2a-7d4c6379181a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "70f39488-9907-0ff4-9642-dcbc3d29f15b",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 896.5,
+				name = "[NAUR] DPS Mit - P4 Adds Megaflare",
+				timeRange = true,
+				timelineIndex = 176,
+				timerEndOffset = -1,
+				timerStartOffset = -6,
+				uuid = "ddf4ca27-111c-aed6-aa58-0394ee26b463",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR Personal Guidance",
+				uuid = "fba9f692-4b5e-f397-aa98-328a91d4a1ff",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot or slot==\"T1\" or slot==\"T2\" then self.used=true return end\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=(one and three) and Now() or 0,one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\n-- Raidplan slide 14: everyone except tanks closes in toward the middle on their spread side for heals.\nlocal spot={H1=-90,H2=90,M1=-45,M2=45,R1=150,R2=-150}\nlocal a=c.north+math.rad(spot[slot])\nlocal dest={x=math.sin(a)*5,y=0,z=-math.cos(a)*5}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance>0.8 then\n local sc=math.min(1,distance/15) local tl=math.max(2,3*sc)\n if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							name = "P4 Adds Megaflare - Close In For Heals",
+							uuid = "bcb76e02-0038-1845-a5d6-6b69f560792a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "NAUR Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 896.5,
+				name = "[NAUR] P4 Adds Megaflare - Close In For Heals",
+				timeRange = true,
+				timelineIndex = 176,
+				timerEndOffset = 0.5,
+				timerStartOffset = -6,
+				uuid = "3d4e3ab8-32ff-5663-aa8f-2ad7c88a1850",
 				version = 2,
 			},
 		},
@@ -16128,7 +22214,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"R1\" then self.used=true return end\nlocal s=data.ucobAddsLiquidRoute181\nif not s or Now()>=s.expires then self.used=true return end\nlocal dest={x=math.sin(math.rad(165))*21,y=0,z=-math.cos(math.rad(165))*21}\nif s.hits>0 then\n -- Keep moving along the southern/back edge through each puddle.\n -- CW here is a profile route, corroborated by the logged south-to-west volleys.\n local a=math.atan2(p.pos.x,-p.pos.z)+math.rad(10)\n dest={x=math.sin(a)*21,y=p.pos.y,z=-math.cos(a)*21}\n if s.hits>=5 then\n  local q=s.last\n  if not q then self.used=true return end\n  if (p.pos.x-q.x)^2+(p.pos.z-q.z)^2>=49 then\n   data.ucobAddsLiquidRoute181=nil;self.used=true return\n  end\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"R1\" then self.used=true return end\nlocal s=data.ucobAddsLiquidRoute181\nif not s or Now()>=s.expires then self.used=true return end\n-- Raidplan: relative north is between Neurolinks 1 and 3; start at R4 (right of the far link) and walk toward link 2.\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=(one and three) and Now() or 0,one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal startA=c.north+math.rad(140)\nlocal endA=c.north+math.pi\nlocal dest={x=math.sin(startA)*21,y=0,z=-math.cos(startA)*21}\nif s.hits>0 then\n -- Keep moving along the southern/back edge through each puddle.\n -- CW here is a profile route, corroborated by the logged south-to-west volleys.\n local a=math.atan2(p.pos.x,-p.pos.z)+math.rad(10)\n -- Stop at Neurolink 2 (relative south).\n local d=((a-endA)+math.pi)%(2*math.pi)-math.pi\n if d>0 then a=endA end\n dest={x=math.sin(a)*21,y=p.pos.y,z=-math.cos(a)*21}\n if s.hits>=5 then\n  local q=s.last\n  if not q then self.used=true return end\n  if (p.pos.x-q.x)^2+(p.pos.z-q.z)^2>=49 then\n   data.ucobAddsLiquidRoute181=nil;self.used=true return\n  end\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "[NAUR] P4 Liquid Hell - L4 South Edge Volley Route",
 							uuid = "65c098df-00e3-7835-a881-25f1545ea11e",
 							version = 2.1,
@@ -16265,7 +22351,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch182\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch182=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
+							actionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobMultiHatch182\nif not s or now-s.started>15000 then\n s={started=now,lastMarker=now,targets={},positions={},links={},hit={},ready=false}\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n for _,slot in ipairs(slots) do\n  local e=R.entOf(slot)\n  if e then s.positions[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z} end\n end\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then s.links[#s.links+1]={x=e.pos.x,y=e.pos.y,z=e.pos.z,id=e.id} end\n end\n table.sort(s.links,function(a,b) if math.abs(a.z-b.z)>1 then return a.z<b.z end return a.x<b.x end)\n if #s.links>=2 and s.links[1].x>s.links[2].x then s.links[1],s.links[2]=s.links[2],s.links[1] end\n data.ucobMultiHatch182=s\nend\nif not s.assignments then s.targets[eventArgs.entityID]=true s.lastMarker=now end\nself.used=true",
 							conditions = 
 							{
 								
@@ -16319,7 +22405,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal s=data.ucobMultiHatch182\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\nif not s.assignments then\n if Now()-s.lastMarker<150 then self.used=true return end\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=3 or #s.links<3 then self.used=true return end\n -- Fixed roster priority: L1,L2,L3,L4,right R1,right R2,right R3,right R4.\n -- Marked players and unmarked backups are each ranked independently.\n local function match(ids,links)\n  local result={}\n  for i=1,#links do result[i]=ids[i] end\n  return result\n end\n local links={}\n for i=1,3 do links[i]=s.links[i] end\n local assigned=match(marked,links)\n assigned={}\n local used={}\n local function take(slot,index)\n  local id=R.idOf(slot)\n  if s.targets[id] then assigned[index]=id used[id]=true end\n end\n -- NAUR: M1 -> 1 (north link), M2 -> 3 (east link), Phys Ranged -> 2 (far link), caster flexes.\n take(\"M1\",1) take(\"M2\",3) take(\"R1\",2)\n for _,slot in ipairs({\"R2\",\"M1\",\"M2\",\"R1\"}) do\n  local id=R.idOf(slot)\n  if s.targets[id] and not used[id] then\n   local index=not assigned[2] and 2 or not assigned[1] and 1 or 3\n   assigned[index]=id used[id]=true\n  end\n end\n s.assignments={}\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,linkIndex=i,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\nif not pair or pair.phase>=1 then self.used=true return end\n-- North links soak first. South receives only its entry arrow after Twister.\nlocal link=pair.link\nlocal dest=link\n-- NAUR: the far link (2) dodges the Twister first.\nif pair.linkIndex==2 and not s.ready then self.used=true return end\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal s=data.ucobMultiHatch182\nif not R or not R.current() or not R.isReady() or not s or Now()-s.started>25000 then self.used=true return end\nif not s.assignments then\n local slots={\"T1\",\"H1\",\"M1\",\"R1\",\"T2\",\"H2\",\"M2\",\"R2\"}\n local marked,unmarked={},{}\n for _,slot in ipairs(slots) do\n  local id=R.idOf(slot)\n  if id and s.positions[id] then\n   if s.targets[id] then marked[#marked+1]=id else unmarked[#unmarked+1]=id end\n  end\n end\n if #marked~=3 or #s.links<3 then self.used=true return end\n -- Fixed roster priority: L1,L2,L3,L4,right R1,right R2,right R3,right R4.\n -- Marked players and unmarked backups are each ranked independently.\n local function match(ids,links)\n  local result={}\n  for i=1,#links do result[i]=ids[i] end\n  return result\n end\n -- Number the links like the raidplan (2026-11-22 fix): 1/2/3 = the Neurolinks nearest waymarks 1/2/3 when all three are\n -- placed; otherwise 1 = the link nearest true north, 3 = the east one, 2 = the far one (same as the Adds spread solver).\n -- The old sort-and-swap put the north link at index 2, so phys ranged was sent to link 1.\n local links={}\n local pool={}\n for i=1,#s.links do pool[i]=s.links[i] end\n local byMark,used=true,{}\n for n=1,3 do\n  local x,y,z,active=Argus.getWaymarkInfo(4+n)\n  if not active then byMark=false break end\n  local best,cost=nil,math.huge\n  for i,l in ipairs(pool) do if not used[i] then local d=(l.x-x)^2+(l.z-z)^2 if d<cost then best,cost=i,d end end end\n  if not best then byMark=false break end\n  used[best]=true;links[n]=pool[best]\n end\n if not byMark then\n  links={}\n  local rest={}\n  for _,l in ipairs(pool) do rest[#rest+1]={l=l,a=math.atan2(l.x,-l.z)} end\n  table.sort(rest,function(a,b) return math.abs(a.a)<math.abs(b.a) end)\n  links[1]=rest[1] and rest[1].l\n  local r2,r3=rest[2],rest[3]\n  if r2 and r3 and r2.a>r3.a then r2,r3=r3,r2 end\n  links[2]=r2 and r2.l\n  links[3]=r3 and r3.l\n end\n if not links[1] or not links[2] or not links[3] then self.used=true return end\n local assigned=match(marked,links)\n assigned={}\n local used={}\n local function take(slot,index)\n  local id=R.idOf(slot)\n  if s.targets[id] then assigned[index]=id used[id]=true end\n end\n -- NAUR: M1 -> 1 (north link), M2 -> 3 (east link), Phys Ranged -> 2 (far link), caster flexes.\n take(\"M1\",1) take(\"M2\",3) take(\"R1\",2)\n for _,slot in ipairs({\"R2\",\"M1\",\"M2\",\"R1\"}) do\n  local id=R.idOf(slot)\n  if s.targets[id] and not used[id] then\n   local index=not assigned[2] and 2 or not assigned[1] and 1 or 3\n   assigned[index]=id used[id]=true\n  end\n end\n s.assignments={}\n local backups=false and match(unmarked,links) or nil\n for i,link in ipairs(links) do\n  local pair={target=assigned[i],link=link,linkIndex=i,phase=0}\n  if backups then pair.backup=backups[i] end\n  s.assignments[assigned[i]]=pair\n  if backups then s.assignments[backups[i]]=pair end\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal pair=s.assignments[p.id]\n-- Phase on the frame the Neurolink buff (1434) appears; buffs present at first assignment are ignored.\nif pair and pair.phase==0 and pair.target then\n s.preBuff=s.preBuff or {}\n local pre=s.preBuff\n if pre[pair.target]==nil then pre[pair.target]=TensorCore.hasBuff(pair.target,1434) end\n if not pre[pair.target] and TensorCore.hasBuff(pair.target,1434) then pair.phase=1 end\nend\nif not pair or pair.phase>=1 then self.used=true return end\n-- North links soak first. South receives only its entry arrow after Twister.\nlocal link=pair.link\nlocal dest=link\n-- NAUR: the far link (2) dodges the Twister first.\n-- Far link (2): wait just outside the link, toward the middle, until Twister goes off, then step in (raidplan:\n-- \"far neuro dodges Twister outside of neuro first then eats Hatch\"). Shown from the markers instead of only after Twister.\nif pair.linkIndex==2 and not s.ready then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n -- Outside the link on the arena-edge side (inward put the spot on top of the melee/party stack), and mark the link\n -- itself so the soak spot stays visible while waiting.\n dest={x=link.x+link.x/r*3.5,y=link.y,z=link.z+link.z/r*3.5}\n TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,0xFF00FF00,2):addCircle(link.x,link.y,link.z,1.5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nif false then\n local r=math.sqrt(link.x*link.x+link.z*link.z)\n if r<1 then self.used=true return end\n if p.id==pair.target then\n  if pair.phase==1 then dest={x=link.x/r*20.5,y=link.y,z=link.z/r*20.5} end\n elseif pair.phase==0 then\n  local distance=math.min(20.5,r+8.5)\n  dest={x=link.x/r*distance,y=link.y,z=link.z/r*distance}\n end\nend\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "[NAUR] P4 Hatch - Assigned Link and South Twister Staging",
 							uuid = "0d5f2986-227a-04dd-b403-c5f24610270a",
 							version = 2.1,
@@ -16508,7 +22594,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch182\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nif Now()-s.started>25000 then return false end\nlocal a=s.assignments and s.assignments[p.id]\nif not a then return false end\nreturn a.target==p.id and a.phase==0 and (a.linkIndex~=2 or s.ready)",
+							conditionLua = "local R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then return false end\nlocal s=data.ucobMultiHatch182\nif not s or s.entryAlerts and s.entryAlerts[p.id] then return false end\nif Now()-s.started>25000 then return false end\nlocal a=s.assignments and s.assignments[p.id]\nif not a then return false end\nreturn a.target==p.id and a.phase==0 and (a.linkIndex~=2 or s.ready)",
 							dequeueIfLuaFalse = true,
 							name = "Your soak ready",
 							uuid = "626006ba-1748-f199-8dc4-2e15642573cb",
@@ -16610,7 +22696,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister183\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch182\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister183\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch182\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P4 Twister - Quickmarch Direction",
 							uuid = "6fa83164-5d21-9dde-8703-0ee627e28597",
 							version = 2.1,
@@ -16727,7 +22813,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local t=eventArgs.line.line\nlocal seq=nil\nlocal north=false\nif t:find(\"From hallowed moon I descend, upon burning earth to tread\",1,true) then seq={9916,9918,9917};north=true\nelseif t:find(\"Unbending iron, take fire and descend\",1,true) then seq={9915,9917,9918}\nelseif t:find(\"Unbending iron, descend with fiery edge\",1,true) then seq={9915,9918,9917}\nelseif t:find(\"From hallowed moon I bare iron, in my descent to wield\",1,true) then seq={9916,9915,9918};north=true end\nif seq then data.ucobAddsQuote184={seq=seq,step=1,north=north,expires=Now()+16000} end\nself.used=true",
+							actionLua = "local t=eventArgs.line.line\nlocal seq=nil\nlocal north=false\nif t:find(\"From hallowed moon I descend, upon burning earth to tread\",1,true) then seq={9916,9918,9917};north=true\nelseif t:find(\"Unbending iron, take fire and descend\",1,true) then seq={9915,9917,9918}\nelseif t:find(\"Unbending iron, descend with fiery edge\",1,true) then seq={9915,9918,9917}\nelseif t:find(\"From hallowed moon I bare iron, in my descent to wield\",1,true) then seq={9916,9915,9918};north=true end\n-- A repeated quote line must not restart a sequence already in progress.\nlocal cur=data.ucobAddsQuote184\nif seq and not (cur and Now()<cur.expires and cur.seq[1]==seq[1] and cur.seq[2]==seq[2] and cur.seq[3]==seq[3]) then\n data.ucobAddsQuote184={seq=seq,step=1,north=north,expires=Now()+16000}\nend\nself.used=true",
 							name = "Adds Nael Quote - Sequence capture",
 							uuid = "889c64d4-ff2b-0761-b3e0-bf65570f503c",
 							version = 2.1,
@@ -16822,7 +22908,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote184\nif not s or Now()>=s.expires or s.seq[s.step]~=9917 then self.used=true return end\nlocal x,y,z,active=Argus.getWaymarkInfo(s.north and 8 or 5)\nif not active then self.used=true return end\nlocal dest={x=x,y=y,z=z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote184\nif not s or Now()>=s.expires or s.seq[s.step]~=9917 then self.used=true return end\n-- Raidplan: quote stacks are always in the center of the arena.\nlocal dest={x=0,y=0,z=0}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Adds Thermionic Beam - Quote stack",
 							uuid = "f975fe42-5ae8-206c-9b66-137e0ac119b0",
 							version = 2.1,
@@ -16856,7 +22942,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote184\nif not s or Now()>=s.expires then self.used=true return end\nlocal next=s.seq[s.step]\nif next~=9918 and next~=9915 and next~=9916 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nif next~=9918 then\n local n=nil\n for _,e in pairs(EntityList(\"\")) do if e.contentid==2612 then n=e.pos;break end end\n if not n then self.used=true return end\n local dx,dz=dest.x-n.x,dest.z-n.z;local length=math.sqrt(dx*dx+dz*dz)\n if next==9916 then\n  local r=math.sqrt(n.x*n.x+n.z*n.z)\n  if r<1 then self.used=true return end\n  dest={x=n.x-n.x/r*2,y=n.y,z=n.z-n.z/r*2}\n elseif length<10 then\n  if length<0.1 then self.used=true return end\n  dest={x=n.x+dx/length*10,y=n.y,z=n.z+dz/length*10}\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsQuote184\nif not s or Now()>=s.expires then self.used=true return end\nlocal next=s.seq[s.step]\nif next~=9918 and next~=9915 and next~=9916 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n -- Only cache once both Neurolinks are loaded; otherwise use defaults this frame and retry next frame.\n c={t=(one and three) and Now() or 0,one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\n-- Raidplan: healers L2 west / R2 east, caster left of the far Neurolink (L4), phys ranged right (R4).\nlocal spot={T1={-15,16},T2={15,16},H1={-90,13},H2={90,13},R1={140,16},R2={-140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nif next~=9918 then\n local n=nil\n local cache=data.naurAddsQuote2612 or {}\n data.naurAddsQuote2612=cache\n local ent=cache.id and TensorCore.mGetEntity(cache.id)\n if ent and ent.contentid~=2612 then ent=nil;cache.id=nil end\n if not ent and Now()>=(cache.nextScan or 0) then\n  cache.nextScan=Now()+250\n  for _,e in pairs(EntityList(\"\")) do if e.contentid==2612 then cache.id=e.id;ent=e;break end end\n end\n if ent then n=ent.pos end\n if not n then self.used=true return end\n local dx,dz=dest.x-n.x,dest.z-n.z;local length=math.sqrt(dx*dx+dz*dz)\n if next==9916 then\n  local r=math.sqrt(n.x*n.x+n.z*n.z)\n  if r<1 then self.used=true return end\n  dest={x=n.x-n.x/r*2,y=n.y,z=n.z-n.z/r*2}\n elseif length<10 then\n  if length<0.1 then self.used=true return end\n  dest={x=n.x+dx/length*10,y=n.y,z=n.z+dz/length*10}\n end\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P4 Adds Quote - Quickmarch Spread and In/Out",
 							uuid = "32054e3f-e379-a0d1-b97d-05f92d0420f7",
 							version = 2.1,
@@ -16876,6 +22962,110 @@ local tbl =
 				timerEndOffset = 16,
 				timerStartOffset = -3,
 				uuid = "c7c9d6a8-a68b-b5aa-adcf-137b638a2247",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "6f1f2d33-0679-2e18-bfd1-ffbc45a51ad9",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"192a2957-502e-e61b-b8fb-23686736f1ff",
+									true,
+								},
+								
+								{
+									"7ee153c2-9d5d-6edb-a328-456fbc5439bd",
+									false,
+								},
+								
+								{
+									"2f60e824-219b-6e20-ac71-7333c1306b8a",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "5d07ace1-a2cf-6b4d-92af-62e284a22a5f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "192a2957-502e-e61b-b8fb-23686736f1ff",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "7ee153c2-9d5d-6edb-a328-456fbc5439bd",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "2f60e824-219b-6e20-ac71-7333c1306b8a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "4d70da7a-bc7b-e9cd-8d8c-c27eb8b8da0e",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 934.7,
+				name = "[NAUR] DPS Mit - P4 Adds Quote 2 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 184,
+				timerEndOffset = -1,
+				timerStartOffset = -6,
+				uuid = "19bc5193-d2fd-4017-9d20-990294c7f4d9",
 				version = 2,
 			},
 		},
@@ -16960,7 +23150,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister185\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch182\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAddsTwister185\nif not s or Now()>=s.expires then self.used=true return end\nlocal hatch=data.ucobMultiHatch182\nlocal pair=hatch and hatch.assignments and hatch.assignments[p.id]\n-- Active Hatch recipients retain their existing Neurolink guidance.\nif pair and pair.phase==0 then self.used=true return end\nlocal rank={T1=0,H1=1,M1=2,R1=3,T2=0,H2=1,M2=2,R2=3}\nif rank[slot]==nil then self.used=true return end\nlocal left=slot==\"T1\" or slot==\"H1\" or slot==\"M1\" or slot==\"R1\"\n-- NAUR adds spreads, new north between the 1 and 3 Neurolinks: tanks far north, M1/M2 toward links 1/3,\n-- H1 east, H2 west, R1 far left, R2 far right (wtfdig NAUR text).\nlocal c=data.naurAddsNorth\nif not c or Now()-c.t>30000 then\n local one,three=nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.contentid==2001151 then\n   local la=math.atan2(e.pos.x,-e.pos.z)\n   if math.abs(la)<math.rad(30) then one=la elseif la>0 then three=la end\n  end\n end\n c={t=Now(),one=one or 0,three=three or math.rad(122)}\n c.north=(c.one+c.three)/2\n data.naurAddsNorth=c\nend\nlocal spot={T1={-15,16},T2={15,16},H1={90,13},H2={-90,13},R1={-140,16},R2={140,16}}\nlocal a,r\nif slot==\"M1\" then a,r=c.one,12 elseif slot==\"M2\" then a,r=c.three,12 else a,r=c.north+math.rad(spot[slot][1]),spot[slot][2] end\nlocal dest={x=math.sin(a)*r,y=0,z=-math.cos(a)*r}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "P4 Twister - Quickmarch Direction",
 							uuid = "610602c8-e40c-7ef5-96fe-54575218f064",
 							version = 2.1,
@@ -17043,6 +23233,113 @@ local tbl =
 			},
 		},
 	},
+	[188] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "0c35f6db-95bf-cb02-85aa-cbe3c8ef8cd6",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"86e71942-c369-47aa-99a8-5d0bbc1ee8cc",
+									true,
+								},
+								
+								{
+									"0238005c-ced0-eb24-b38e-d191ace0f3ee",
+									true,
+								},
+								
+								{
+									"03d3def1-9dba-8e79-bd07-4cd063aac9d3",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "ad8cf46f-4f41-fc87-be2e-9468b283c8be",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "86e71942-c369-47aa-99a8-5d0bbc1ee8cc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "0238005c-ced0-eb24-b38e-d191ace0f3ee",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "03d3def1-9dba-8e79-bd07-4cd063aac9d3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "e2acca3d-7a7c-028f-be50-cb1ef0feca4e",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 973,
+				name = "[NAUR] DPS Mit - P4 Adds Megaflare 2 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 188,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "13956fb2-cdb3-bc5e-b451-f92145bff17d",
+				version = 2,
+			},
+		},
+	},
 	[189] = 
 	{
 		
@@ -17083,6 +23380,581 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "rDPS Mitigate",
+				uuid = "4478e4f2-3e5f-8929-8a3d-69404dc67a8a",
+				version = 2,
+			},
+			inheritedObjectUUID = "91f0cb03-e036-03c6-ae24-7986b1f72530",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "be280ce0-2996-5f9e-81b2-3a1fb9916fe8",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "1a3b5855-9029-4521-9ec7-c97d859add1a",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"62028f64-0742-3788-97c6-8beb87030335",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "41399b92-1dfd-3b4a-9c3a-53c116925406",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "b73161d9-bc4d-d789-8e28-e7fb9dc40ae2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"62028f64-0742-3788-97c6-8beb87030335",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "c7a0719e-993d-eddd-ad2b-4ad884fda450",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "ae225451-aaee-4910-af2a-0b262159c1ca",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"62028f64-0742-3788-97c6-8beb87030335",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+								name = "NAUR DPS Mit On",
+								uuid = "62028f64-0742-3788-97c6-8beb87030335",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Addle",
+				uuid = "417816bb-03f9-60df-8391-b570b092cf1c",
+				version = 2,
+			},
+			inheritedObjectUUID = "8f88ff07-fc8f-2bae-8ae9-05dbf1f9b021",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "cf630c72-ddac-1545-b061-5a5406834379",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "5be46102-80ab-d7de-9292-a61095dfeb6d",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"fded4d97-8591-6277-bc55-451d585b7215",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"f0d0fd69-f5a1-3768-b14b-d774f9571cb2",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"fded4d97-8591-6277-bc55-451d585b7215",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "f0d0fd69-f5a1-3768-b14b-d774f9571cb2",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "343b4a86-64a1-e69d-9618-f764586b1f72",
+				version = 2,
+			},
+			inheritedObjectUUID = "52d3c079-dedc-8309-8eed-1247e26c39cf",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "18f01fe8-426f-cb90-9793-99e5a8bc24e6",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "5be46102-80ab-d7de-9292-a61095dfeb6d",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"e9e97386-9e39-9543-84ab-4ba153cff795",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "e9e97386-9e39-9543-84ab-4ba153cff795",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
 		},
 		
 		{
@@ -17162,7 +24034,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah194\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.boss)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah194\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.boss)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Golden dps Morn Afah personal stack arrow",
 							uuid = "11d9c061-6107-5869-a1a0-b3628b506a75",
 							version = 2.1,
@@ -17240,6 +24112,397 @@ local tbl =
 				timerEndOffset = 1,
 				timerStartOffset = -1,
 				uuid = "8ba84e48-e8ba-44dc-8477-37d8208043f7",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "5738340c-6acb-fcb8-8231-1fa550f282c0",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e624ef8f-ae5f-78a4-8396-ac77a9c3d813",
+									true,
+								},
+								
+								{
+									"ee995b2f-d7b9-fe79-b490-9244fc43322b",
+									true,
+								},
+								
+								{
+									"43d0dd75-176c-0667-afb1-44d9a5f34bd3",
+									true,
+								},
+								
+								{
+									"e3ee3bfc-cf99-2c7c-9e7f-b61dcce8f4be",
+									true,
+								},
+								
+								{
+									"4feb1a6e-d5c7-da3f-9a8c-2bec4f181fca",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "d9d3f1a6-1ffc-b73e-b5e0-eb893d1e735b",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e624ef8f-ae5f-78a4-8396-ac77a9c3d813",
+									true,
+								},
+								
+								{
+									"ee995b2f-d7b9-fe79-b490-9244fc43322b",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "0d97d0da-2593-b68f-898d-282a96f3e32c",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e624ef8f-ae5f-78a4-8396-ac77a9c3d813",
+									true,
+								},
+								
+								{
+									"ee995b2f-d7b9-fe79-b490-9244fc43322b",
+									true,
+								},
+								
+								{
+									"43d0dd75-176c-0667-afb1-44d9a5f34bd3",
+									true,
+								},
+								
+								{
+									"e3ee3bfc-cf99-2c7c-9e7f-b61dcce8f4be",
+									true,
+								},
+								
+								{
+									"4feb1a6e-d5c7-da3f-9a8c-2bec4f181fca",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "0f34d242-7c23-9c88-92e4-fab5d92568a2",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e624ef8f-ae5f-78a4-8396-ac77a9c3d813",
+									true,
+								},
+								
+								{
+									"ee995b2f-d7b9-fe79-b490-9244fc43322b",
+									true,
+								},
+								
+								{
+									"43d0dd75-176c-0667-afb1-44d9a5f34bd3",
+									true,
+								},
+								
+								{
+									"e3ee3bfc-cf99-2c7c-9e7f-b61dcce8f4be",
+									true,
+								},
+								
+								{
+									"4feb1a6e-d5c7-da3f-9a8c-2bec4f181fca",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "af38641e-5837-27e5-935f-45482ad7ce11",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e624ef8f-ae5f-78a4-8396-ac77a9c3d813",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_NaturesMinne",
+							uuid = "c81f49ce-98a3-2474-9728-460c82098387",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"e624ef8f-ae5f-78a4-8396-ac77a9c3d813",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Mantra",
+							uuid = "1abaf1f5-e220-3931-8c3e-600fb964b6c7",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "e624ef8f-ae5f-78a4-8396-ac77a9c3d813",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "ee995b2f-d7b9-fe79-b490-9244fc43322b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "43d0dd75-176c-0667-afb1-44d9a5f34bd3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "e3ee3bfc-cf99-2c7c-9e7f-b61dcce8f4be",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "4feb1a6e-d5c7-da3f-9a8c-2bec4f181fca",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1251.1,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 1",
+				timeRange = true,
+				timelineIndex = 194,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "8eabfc10-4e93-7e27-92f8-121daa6a39a7",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"19932397-af96-242d-91bf-2cc3bcac99ef",
+									true,
+								},
+								
+								{
+									"2da142ff-af40-5978-a0fd-f4b799082b90",
+									true,
+								},
+								
+								{
+									"ce8de42c-7688-67fb-9aba-ff92eb153030",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "58fb3090-1282-fc29-b226-b2450f652de7",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"19932397-af96-242d-91bf-2cc3bcac99ef",
+									true,
+								},
+								
+								{
+									"2da142ff-af40-5978-a0fd-f4b799082b90",
+									true,
+								},
+								
+								{
+									"ec493ec4-0fba-ec7b-b9a3-6a4772842f0a",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "7febda2a-2207-850b-9551-811b31b34386",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "19932397-af96-242d-91bf-2cc3bcac99ef",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "2da142ff-af40-5978-a0fd-f4b799082b90",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "ce8de42c-7688-67fb-9aba-ff92eb153030",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "ec493ec4-0fba-ec7b-b9a3-6a4772842f0a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1251.1,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 1 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 194,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "4081c32c-6bab-7e1a-8b89-a9f92ab97998",
 				version = 2,
 			},
 		},
@@ -17324,7 +24587,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"T1\" and slot~=\"T2\" then self.used=true return end\nlocal s=data.ucobMorn195\nif not s or Now()-s.started>14000 then self.used=true return end\n-- NAUR: take it where the boss already faces (same 9y as NAUR's spot, along the boss heading).\nlocal b=s.boss and TensorCore.mGetEntity(s.boss)\nlocal dest=b and {x=b.pos.x+math.sin(b.pos.h)*9,y=b.pos.y,z=b.pos.z+math.cos(b.pos.h)*9} or {x=0,y=0,z=-9}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"T1\" and slot~=\"T2\" then self.used=true return end\nlocal s=data.ucobMorn195\nif not s or Now()-s.started>14000 then self.used=true return end\n-- NAUR: take it where the boss already faces (same 9y as NAUR's spot, along the boss heading).\nlocal b=s.boss and TensorCore.mGetEntity(s.boss)\nlocal dest=b and {x=b.pos.x+math.sin(b.pos.h)*9,y=b.pos.y,z=b.pos.z+math.cos(b.pos.h)*9} or {x=0,y=0,z=-9}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Golden shared Akh Morn tank arrow",
 							uuid = "97872b1a-b966-3113-82d6-4a8aa2034ea3",
 							version = 2.1,
@@ -17638,7 +24901,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local e=TensorCore.mGetEntity(eventArgs.entityID)\nif e then\n local s=data.ucobNAURExaflares\n if not s then s={lines={}} data.ucobNAURExaflares=s end\n if not s.clipChannel then s.clipChannel=Argus2.getNextUnusedChannel(true) end\n local now=Now()\n -- Recorded 3.7s channel plus approximately 0.3s effect delay.\n local lead=eventArgs.channelTimeMax*1000+300\n s.lines[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z,dx=math.sin(e.pos.h)*8,dz=math.cos(e.pos.h)*8,nextAt=now+lead,expires=now+20000}\n local flags=Argus2.RenderFlags.FLAG_OCCLUSION_BASE\n local drawer=TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2,s.clipChannel,flags)\n drawer.gradientDistance=1.5\n drawer.gradientIntensity=2\n drawer.gradientMinOpacity=0.15\n local dx,dz=math.sin(e.pos.h)*8,math.cos(e.pos.h)*8\n -- Match Lj's timed-circle appearance with UCOB's observed 8-yalm / 1.5s movement.\n for step=0,2 do\n  local x,z=e.pos.x+dx*step,e.pos.z+dz*step\n  if x*x+z*z<=27*27 then\n   local timeout=lead+1500*step\n   drawer:addTimedCircle3D(timeout,x,e.pos.y,z,6,0,0,0,false,false,flags)\n  end\n end\nend\nself.used=true",
+							actionLua = "local e=TensorCore.mGetEntity(eventArgs.entityID)\nif e then\n local s=data.ucobNAURExaflares\n if not s then s={lines={}} data.ucobNAURExaflares=s end\n if not s.clipChannel then s.clipChannel=Argus2.getNextUnusedChannel(true) end\n local now=Now()\n -- Recorded 3.7s channel plus approximately 0.3s effect delay.\n local lead=eventArgs.channelTimeMax*1000+300\n s.lines[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z,dx=math.sin(e.pos.h)*8,dz=math.cos(e.pos.h)*8,nextAt=now+lead,expires=now+20000}\nlocal st=_G.NAUR_UCOB_SettingsStore\nif st and st.values.NAUR_UCOB_GoldenExaflares==\"Safe area\" then self.used=true return end -- \"Safe area render\" draws instead\n local flags=Argus2.RenderFlags.FLAG_OCCLUSION_BASE\n local drawer=TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2,s.clipChannel,flags)\n drawer.gradientDistance=1.5\n drawer.gradientIntensity=2\n drawer.gradientMinOpacity=0.15\n local dx,dz=math.sin(e.pos.h)*8,math.cos(e.pos.h)*8\n -- Match Lj's timed-circle appearance with UCOB's observed 8-yalm / 1.5s movement.\n for step=0,2 do\n  local x,z=e.pos.x+dx*step,e.pos.z+dz*step\n  if x*x+z*z<=27*27 then\n   local timeout=lead+1500*step\n   drawer:addTimedCircle3D(timeout,x,e.pos.y,z,6,0,0,0,false,false,flags)\n  end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -17696,7 +24959,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobNAURExaflares\nlocal q=s and s.lines[eventArgs.entityID]\nif q then\n q.x=q.x+q.dx q.z=q.z+q.dz\n q.nextAt=Now()+1500\n -- No more circles can touch the 21-yalm arena once this line exits.\n if q.x*q.x+q.z*q.z>27*27 then\n  s.lines[eventArgs.entityID]=nil\n else\n  -- Reveal only the new third blast after this line's leading blast resolves.\n  local x,z=q.x+q.dx*2,q.z+q.dz*2\n  if x*x+z*z<=27*27 then\n local flags=Argus2.RenderFlags.FLAG_OCCLUSION_BASE\n local drawer=TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2,s.clipChannel,flags)\n drawer.gradientDistance=1.5\n drawer.gradientIntensity=2\n drawer.gradientMinOpacity=0.15\n\n   local timeout=4500\n   drawer:addTimedCircle3D(timeout,x,q.y,z,6,0,0,0,false,false,flags)\n  end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobNAURExaflares\nlocal q=s and s.lines[eventArgs.entityID]\nif q then\n q.x=q.x+q.dx q.z=q.z+q.dz\n q.nextAt=Now()+1500\n -- No more circles can touch the 21-yalm arena once this line exits.\n if q.x*q.x+q.z*q.z>27*27 then\n  s.lines[eventArgs.entityID]=nil\n else\n  -- Reveal only the new third blast after this line's leading blast resolves.\n  local x,z=q.x+q.dx*2,q.z+q.dz*2\n  if x*x+z*z<=27*27 then\nlocal st=_G.NAUR_UCOB_SettingsStore\nif st and st.values.NAUR_UCOB_GoldenExaflares==\"Safe area\" then self.used=true return end -- \"Safe area render\" draws instead\n local flags=Argus2.RenderFlags.FLAG_OCCLUSION_BASE\n local drawer=TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2,s.clipChannel,flags)\n drawer.gradientDistance=1.5\n drawer.gradientIntensity=2\n drawer.gradientMinOpacity=0.15\n\n   local timeout=4500\n   drawer:addTimedCircle3D(timeout,x,q.y,z,6,0,0,0,false,false,flags)\n  end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -17832,6 +25095,50 @@ local tbl =
 				uuid = "3a84c2b7-8faf-7045-bbf8-451e321a4661",
 			},
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Ports",
+				uuid = "128ca60f-b90b-a1c9-8b07-68f743546874",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local state=data.ucobNAURExaflares\nif not state or not next(state.lines) then return end\n-- Adapted from LPDU: our lane state and NAUR settings; draws only in \"Safe area\" mode (our timed circles cover the other).\nlocal store=_G.NAUR_UCOB_SettingsStore\nlocal subtractive=store and store.values.NAUR_UCOB_GoldenExaflares==\"Safe area\"\nif not subtractive then return end\nlocal now=Now()\n-- Both modes carve out each lane's next three blasts (the pending one plus two ahead).\nlocal lastStep=2\n-- A lane whose blast event is late keeps moving on its own timer (one step per 1.55 s) instead of vanishing, so the draw never goes blank while a lane is still live.\nlocal function lateSteps(line)\n local late=now-line.nextAt-300\n if late<=0 then return 0 end\n return math.floor(late/1550)+1\nend\nlocal hasBlast=false\nfor _,line in pairs(state.lines) do\n if now<line.expires then\n  local first=lateSteps(line)\n  for step=first,first+lastStep do\n   local x,z=line.x+line.dx*step,line.z+line.dz*step\n   if x*x+z*z<=27*27 then\n    hasBlast=true\n    break\n   end\n  end\n end\nend\nif not hasBlast then return end\nlocal flags=Argus2.RenderFlags\nlocal channel=Argus2.getNextUnusedChannel(true)\nif not channel or channel==0 then return end\nlocal baseFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUSION_BASE\nlocal maskFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUDE\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,maskFlags)\nlocal preview\nif subtractive then\n local safe=TensorCore.getStaticDrawer(0x5000FF00,1,channel,baseFlags)\n safe:addCircle(0,0,0,21,false,baseFlags)\nelse\n preview=TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2,channel,baseFlags)\n preview.gradientDistance=1.5\n preview.gradientIntensity=2\n preview.gradientMinOpacity=0.15\n mask:addDonut(0,0,0,21,60,false,maskFlags)\nend\nfor _,line in pairs(state.lines) do\n if now<line.expires then\n  local first=lateSteps(line)\n  for step=first,first+lastStep do\n   local x,z=line.x+line.dx*step,line.z+line.dz*step\n   if x*x+z*z<=27*27 then\n    if subtractive then\n     mask:addCircle(x,line.y,z,6,false,maskFlags)\n    else\n     preview:addCircle3D(x,line.y,z,6,0,0,false,baseFlags)\n    end\n   end\n  end\n end\nend\nself.used=true",
+							name = "P5 Exaflares - Arena Edge Occluder",
+							uuid = "793c85de-1a36-290f-bd77-a8d088eb19ed",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Ports",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 1270,
+				name = "[NAUR] P5 Exaflares - Safe area render",
+				timeRange = true,
+				timelineIndex = 196,
+				timerEndOffset = 175,
+				timerStartOffset = -10,
+				uuid = "385a55b1-fb56-8c10-a2a6-fda901f3a8e9",
+				version = 2,
+			},
 		},
 	},
 	[197] = 
@@ -18014,6 +25321,581 @@ local tbl =
 		{
 			data = 
 			{
+				name = "rDPS Mitigate",
+				uuid = "18c65116-7b45-9cac-9ae3-66df06b6fc7d",
+				version = 2,
+			},
+			inheritedObjectUUID = "38e54c44-f99f-f927-9f41-4e3c9fff6bca",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "cf3d4df4-893e-3e32-80ad-4be7f9c3e53a",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "1a3b5855-9029-4521-9ec7-c97d859add1a",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"d5f8f2ef-45ed-0c38-9046-6e4890551821",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "b8ab9663-919e-c40d-aba6-c4aa4c445197",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "b73161d9-bc4d-d789-8e28-e7fb9dc40ae2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"d5f8f2ef-45ed-0c38-9046-6e4890551821",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "017d8e33-0287-c410-a38a-1aca0e49f1e1",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "ae225451-aaee-4910-af2a-0b262159c1ca",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"d5f8f2ef-45ed-0c38-9046-6e4890551821",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+								name = "NAUR DPS Mit On",
+								uuid = "d5f8f2ef-45ed-0c38-9046-6e4890551821",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Addle",
+				uuid = "56f98f91-9414-112f-bc27-690d8ea2c8eb",
+				version = 2,
+			},
+			inheritedObjectUUID = "0bfd6a6e-8c2c-d214-bd49-c4bfd35e464e",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "31073e42-f035-316f-b99b-9956475ca498",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "d30c6859-1a04-3549-b4b2-a4155457e3b1",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"66236068-0ec1-308b-a736-27aa9fe9395e",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"053c4618-7a5b-75d4-942e-0a7fe2c298f4",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"cd0f39c0-bce6-8707-abb2-04647b4b9615",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"5f19fcd3-b095-db83-bc40-d5b019532624",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"66236068-0ec1-308b-a736-27aa9fe9395e",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"053c4618-7a5b-75d4-942e-0a7fe2c298f4",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"cd0f39c0-bce6-8707-abb2-04647b4b9615",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "5f19fcd3-b095-db83-bc40-d5b019532624",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "857867fa-75a5-9f49-85ba-eca40df100e0",
+				version = 2,
+			},
+			inheritedObjectUUID = "14c2fd33-6086-1b91-9f5b-22d35788a4d4",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "d79693e7-1d04-f0d9-a436-6b95ad530f9c",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "5be46102-80ab-d7de-9292-a61095dfeb6d",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"e288d781-586f-870d-8856-ab6f361561a6",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "e288d781-586f-870d-8856-ab6f361561a6",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "",
 				name = "NAUR Personal Guidance",
 				uuid = "8efcc061-900e-30e1-9f76-48a007dc6d53",
@@ -18088,7 +25970,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah198\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah198\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Golden support Morn Afah personal stack arrow",
 							uuid = "91069956-8542-79cd-a436-db16280bf5df",
 							version = 2.1,
@@ -18169,6 +26051,359 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "1ed380d7-d743-d7af-918c-e23dccde6750",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1cfa0958-83d3-fa44-a053-cf62f073f2ce",
+									true,
+								},
+								
+								{
+									"122f5409-df97-c36b-8562-9ad0c38399f4",
+									false,
+								},
+								
+								{
+									"5063beb1-002b-ded0-a6cb-814de1f88709",
+									true,
+								},
+								
+								{
+									"87a61b8f-f654-b1ea-bfaa-e6f2397ab7c0",
+									true,
+								},
+								
+								{
+									"551be5e6-1c37-4b23-bd3b-d5984bd7bddd",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "84d305d9-f88e-9fee-a977-26f8919f365a",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1cfa0958-83d3-fa44-a053-cf62f073f2ce",
+									true,
+								},
+								
+								{
+									"122f5409-df97-c36b-8562-9ad0c38399f4",
+									false,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "38a8c764-0f2e-5bdf-b4a8-eeb19d5741c4",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1cfa0958-83d3-fa44-a053-cf62f073f2ce",
+									true,
+								},
+								
+								{
+									"122f5409-df97-c36b-8562-9ad0c38399f4",
+									false,
+								},
+								
+								{
+									"5063beb1-002b-ded0-a6cb-814de1f88709",
+									true,
+								},
+								
+								{
+									"87a61b8f-f654-b1ea-bfaa-e6f2397ab7c0",
+									true,
+								},
+								
+								{
+									"551be5e6-1c37-4b23-bd3b-d5984bd7bddd",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "849f369b-f61c-b6ee-b1ce-4a9d66510277",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"1cfa0958-83d3-fa44-a053-cf62f073f2ce",
+									true,
+								},
+								
+								{
+									"122f5409-df97-c36b-8562-9ad0c38399f4",
+									false,
+								},
+								
+								{
+									"5063beb1-002b-ded0-a6cb-814de1f88709",
+									true,
+								},
+								
+								{
+									"87a61b8f-f654-b1ea-bfaa-e6f2397ab7c0",
+									true,
+								},
+								
+								{
+									"551be5e6-1c37-4b23-bd3b-d5984bd7bddd",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "d0deb92c-5492-21b4-abc5-0b6644d0935f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "1cfa0958-83d3-fa44-a053-cf62f073f2ce",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "122f5409-df97-c36b-8562-9ad0c38399f4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "5063beb1-002b-ded0-a6cb-814de1f88709",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "87a61b8f-f654-b1ea-bfaa-e6f2397ab7c0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "551be5e6-1c37-4b23-bd3b-d5984bd7bddd",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1306.9,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 2",
+				timeRange = true,
+				timelineIndex = 198,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "f75f9376-1438-9cbf-b066-383921422af2",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"019b7e1b-d704-9ac9-8524-d52d02db600d",
+									true,
+								},
+								
+								{
+									"1c9dc043-dae2-4e71-bc7a-e34a2f516e98",
+									false,
+								},
+								
+								{
+									"e54c5c20-d7df-cd3b-9689-8477fa6e627a",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "a2b88b3b-04cd-49af-b2b1-d835b3a5a3bc",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"019b7e1b-d704-9ac9-8524-d52d02db600d",
+									true,
+								},
+								
+								{
+									"1c9dc043-dae2-4e71-bc7a-e34a2f516e98",
+									false,
+								},
+								
+								{
+									"47f0538e-c4e9-5d45-9374-380a927065b9",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "fcdb6460-bb2a-cfc0-a778-aaf2fbb84320",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "019b7e1b-d704-9ac9-8524-d52d02db600d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "1c9dc043-dae2-4e71-bc7a-e34a2f516e98",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "e54c5c20-d7df-cd3b-9689-8477fa6e627a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "47f0538e-c4e9-5d45-9374-380a927065b9",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1306.9,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 2 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 198,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "f48e0ce8-8762-90fd-8171-89ae505e686e",
+				version = 2,
+			},
+		},
 	},
 	[199] = 
 	{
@@ -18196,6 +26431,581 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Addle",
+				uuid = "1add8d05-5b2b-32d7-a9cb-77e4f8a0f5eb",
+				version = 2,
+			},
+			inheritedObjectUUID = "f8927081-5c18-5f00-ac27-4073266fcee3",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "f4ef61a6-1b86-d353-bd37-ee9a9d66b291",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "c37f793d-278a-4412-aac1-b8b94ee924dc",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"42acae2a-4a96-40d6-a8c8-4330c950bfca",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"0a0cca21-430a-29fc-8e2b-cceebd8701ec",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"549d0ddc-b7ae-13ab-bd04-7a7d4306833d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"3387fdb3-7e1b-d9a8-b181-13f48969333f",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"42acae2a-4a96-40d6-a8c8-4330c950bfca",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"0a0cca21-430a-29fc-8e2b-cceebd8701ec",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"549d0ddc-b7ae-13ab-bd04-7a7d4306833d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "3387fdb3-7e1b-d9a8-b181-13f48969333f",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "a4f4a9f4-ae12-b62c-954c-114102efaaec",
+				version = 2,
+			},
+			inheritedObjectUUID = "904afe3b-7471-6fa9-ba0f-a53b598ef789",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "3b2c4ba2-60b5-11b4-860c-98de0c7ac591",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "5be46102-80ab-d7de-9292-a61095dfeb6d",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"19e60595-5ab3-810e-8935-5cbc307d7e88",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "19e60595-5ab3-810e-8935-5cbc307d7e88",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "rDPS Mitigate",
+				uuid = "f11fceca-9bde-7147-a20c-2d5c6354dae0",
+				version = 2,
+			},
+			inheritedObjectUUID = "ed09d723-aaa1-4d5e-8e0f-92ae860e45d2",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "ccf2f68f-5521-40a3-858a-32da247b2d76",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "1a3b5855-9029-4521-9ec7-c97d859add1a",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"1cb42121-8ea3-101b-bf56-a2625e1407bf",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "b9c03e1b-f9b7-07b6-8f30-12e932cb6b10",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "b73161d9-bc4d-d789-8e28-e7fb9dc40ae2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"1cb42121-8ea3-101b-bf56-a2625e1407bf",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "176e9958-d91b-53e2-a3fc-dab59c8eaa95",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "ae225451-aaee-4910-af2a-0b262159c1ca",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"1cb42121-8ea3-101b-bf56-a2625e1407bf",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"cc6c95ba-49d3-3344-8668-a845dc65e080",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+								name = "NAUR DPS Mit On",
+								uuid = "1cb42121-8ea3-101b-bf56-a2625e1407bf",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
 		},
 		
 		{
@@ -18275,7 +27085,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah200\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah200\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Golden all Morn Afah personal stack arrow",
 							uuid = "f2c11886-bbd6-add0-a314-acd99053ff95",
 							version = 2.1,
@@ -18353,6 +27163,139 @@ local tbl =
 				timerEndOffset = 1,
 				timerStartOffset = -1,
 				uuid = "93fea73d-8d2a-4013-906a-00214c611339",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "75e7c20e-8886-92d4-a81d-1d03b2a30d82",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f9c89eab-a8f5-95ca-bd6c-4968a19ae950",
+									true,
+								},
+								
+								{
+									"32d9fb35-ff3e-e40b-bd62-16852314f27e",
+									true,
+								},
+								
+								{
+									"a31c009e-51b1-978e-972e-fbd03d4b54f3",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "b6599103-b331-6322-91a3-f8adedb67ec0",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f9c89eab-a8f5-95ca-bd6c-4968a19ae950",
+									true,
+								},
+								
+								{
+									"32d9fb35-ff3e-e40b-bd62-16852314f27e",
+									true,
+								},
+								
+								{
+									"f4999a7a-d8bb-580a-8b01-8e5484dd9373",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "7b98a173-75dc-c609-849c-acced5633015",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "f9c89eab-a8f5-95ca-bd6c-4968a19ae950",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "32d9fb35-ff3e-e40b-bd62-16852314f27e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "a31c009e-51b1-978e-972e-fbd03d4b54f3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "f4999a7a-d8bb-580a-8b01-8e5484dd9373",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1340.5,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 3 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 200,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "bb522f3d-afde-bbcc-a477-a294bd0dc6db",
 				version = 2,
 			},
 		},
@@ -18533,6 +27476,17 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UCOB\\ACR3 optimization UCOB",
+				uuid = "480e49db-dba6-c89f-7b31-71012801f08b",
+			},
+			inheritanceRoot = "UCOB\\ACR3 optimization UCOB",
+			objectType = "folder",
+		},
 	},
 	[203] = 
 	{
@@ -18546,6 +27500,581 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "rDPS Mitigate",
+				uuid = "0733e56a-ca8d-ae80-a309-9046e8983252",
+				version = 2,
+			},
+			inheritedObjectUUID = "4aeb582a-0d70-ff13-b8d5-baf88fa49e31",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "9786acda-a078-8e12-8433-86356aa2094b",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "1a3b5855-9029-4521-9ec7-c97d859add1a",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"ffa67a0c-15e4-8a00-8b4d-b27452e2377f",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "80bfb756-f98f-2e04-96a9-0268083cff32",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "b73161d9-bc4d-d789-8e28-e7fb9dc40ae2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"ffa67a0c-15e4-8a00-8b4d-b27452e2377f",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "1aeeda1c-f5e3-fec1-b23b-f373baf0499a",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "ae225451-aaee-4910-af2a-0b262159c1ca",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"ffa67a0c-15e4-8a00-8b4d-b27452e2377f",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+								name = "NAUR DPS Mit On",
+								uuid = "ffa67a0c-15e4-8a00-8b4d-b27452e2377f",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Addle",
+				uuid = "108d396b-859c-a99c-9be9-80057eba3e08",
+				version = 2,
+			},
+			inheritedObjectUUID = "62f02c14-90f9-e8f1-bf0f-0cf7a457733a",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "50acd0bf-7ea7-7b23-8344-8ef03b83bbdf",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "43058be0-bb95-0943-92f1-ff5c9fd41dcb",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8330db77-bc5a-cf12-946b-fc5584816383",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8cbe79f2-a3ca-f67f-aebb-b50a7d490f00",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5d09d751-25dd-80d5-9f86-ab2eb9735488",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"288658f7-65e0-c3f0-bd03-184bfe4d76b4",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8330db77-bc5a-cf12-946b-fc5584816383",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"8cbe79f2-a3ca-f67f-aebb-b50a7d490f00",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"5d09d751-25dd-80d5-9f86-ab2eb9735488",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "288658f7-65e0-c3f0-bd03-184bfe4d76b4",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "cd1c5a5a-8b55-83c8-8b0e-4f95287d35ac",
+				version = 2,
+			},
+			inheritedObjectUUID = "dbf950b6-309f-ab3b-a036-276858f83b03",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "7ef9eabe-60f3-bfde-a0a6-c7b0522fcb9b",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "5be46102-80ab-d7de-9292-a61095dfeb6d",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"c86e0bd0-a9c7-ffd3-8134-cc3ccb58a0fb",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "c86e0bd0-a9c7-ffd3-8134-cc3ccb58a0fb",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
 		},
 		
 		{
@@ -18625,7 +28154,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah203\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah203\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Golden dps Morn Afah personal stack arrow",
 							uuid = "ef550c88-3a31-6642-8962-51acaccf6d25",
 							version = 2.1,
@@ -18703,6 +28232,359 @@ local tbl =
 				timerEndOffset = 1,
 				timerStartOffset = -1,
 				uuid = "5d0a5521-0870-19a5-a248-69ea1d2d3b2b",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "56bc6d14-fcc4-71c4-8347-72caabe08af3",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a3fc1abf-6775-b552-85f4-ffb5ed3da1f8",
+									true,
+								},
+								
+								{
+									"3c96f554-887d-7050-8a4b-a7d57ccfa5bc",
+									true,
+								},
+								
+								{
+									"f778cf81-910f-2776-8998-2401e1812aad",
+									true,
+								},
+								
+								{
+									"76fef25d-452c-c2e1-8b5c-ca2ebd4266bd",
+									true,
+								},
+								
+								{
+									"993edbba-db9b-036d-82e4-897982726e37",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "80e6739b-3505-8564-b683-8a8b98ac282f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a3fc1abf-6775-b552-85f4-ffb5ed3da1f8",
+									true,
+								},
+								
+								{
+									"3c96f554-887d-7050-8a4b-a7d57ccfa5bc",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "a48d8cea-4d91-a7d2-b53d-e9529d22680d",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a3fc1abf-6775-b552-85f4-ffb5ed3da1f8",
+									true,
+								},
+								
+								{
+									"3c96f554-887d-7050-8a4b-a7d57ccfa5bc",
+									true,
+								},
+								
+								{
+									"f778cf81-910f-2776-8998-2401e1812aad",
+									true,
+								},
+								
+								{
+									"76fef25d-452c-c2e1-8b5c-ca2ebd4266bd",
+									true,
+								},
+								
+								{
+									"993edbba-db9b-036d-82e4-897982726e37",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "e96b9e79-2987-b56f-bfbc-82accab1e611",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"a3fc1abf-6775-b552-85f4-ffb5ed3da1f8",
+									true,
+								},
+								
+								{
+									"3c96f554-887d-7050-8a4b-a7d57ccfa5bc",
+									true,
+								},
+								
+								{
+									"f778cf81-910f-2776-8998-2401e1812aad",
+									true,
+								},
+								
+								{
+									"76fef25d-452c-c2e1-8b5c-ca2ebd4266bd",
+									true,
+								},
+								
+								{
+									"993edbba-db9b-036d-82e4-897982726e37",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "4d0b7c48-054f-2399-a1ab-725d958db6b9",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "a3fc1abf-6775-b552-85f4-ffb5ed3da1f8",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "3c96f554-887d-7050-8a4b-a7d57ccfa5bc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "f778cf81-910f-2776-8998-2401e1812aad",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "76fef25d-452c-c2e1-8b5c-ca2ebd4266bd",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "993edbba-db9b-036d-82e4-897982726e37",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1390.6,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 4",
+				timeRange = true,
+				timelineIndex = 203,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "a196dffc-af0b-e7aa-8420-d861e1246aa4",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"52f8e45a-b83a-b512-96ca-59f60f50e9a4",
+									true,
+								},
+								
+								{
+									"877b6a7a-62e8-3b3a-a2d3-c7f84cfdcb0b",
+									false,
+								},
+								
+								{
+									"e85a0777-751c-9be1-88f7-cfe39719277f",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "d93b96b4-f99c-7347-b379-30716926e495",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"52f8e45a-b83a-b512-96ca-59f60f50e9a4",
+									true,
+								},
+								
+								{
+									"877b6a7a-62e8-3b3a-a2d3-c7f84cfdcb0b",
+									false,
+								},
+								
+								{
+									"d15cc4d6-7a20-f51d-8e0e-0d9061673953",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "7f6ba811-5a87-8199-9aa0-ebd5fbc83015",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "52f8e45a-b83a-b512-96ca-59f60f50e9a4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "877b6a7a-62e8-3b3a-a2d3-c7f84cfdcb0b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "e85a0777-751c-9be1-88f7-cfe39719277f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "d15cc4d6-7a20-f51d-8e0e-0d9061673953",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1390.6,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 4 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 203,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "643b1481-d1d8-63af-b2f0-9ec152cd3129",
 				version = 2,
 			},
 		},
@@ -18787,7 +28669,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"T1\" and slot~=\"T2\" then self.used=true return end\nlocal s=data.ucobMorn204\nif not s or Now()-s.started>14000 then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nif slot~=\"T1\" and slot~=\"T2\" then self.used=true return end\nlocal s=data.ucobMorn204\nif not s or Now()-s.started>14000 then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Golden shared Akh Morn tank arrow",
 							uuid = "99671d90-bdb3-7b5a-93a1-8375b93af153",
 							version = 2.1,
@@ -19051,6 +28933,581 @@ local tbl =
 		{
 			data = 
 			{
+				name = "rDPS Mitigate",
+				uuid = "87319e7f-f846-20c9-ba0d-65cf4a362a95",
+				version = 2,
+			},
+			inheritedObjectUUID = "eb9e3782-4e13-5cae-8a8e-d14ae93dc3b3",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "fdab6f9c-acff-197e-aac0-651a16a8fb4f",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "1a3b5855-9029-4521-9ec7-c97d859add1a",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"a18e7854-d438-9047-bb9d-5df35ccf0f38",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "3b31b9d0-e553-844e-93a2-863e0b949e23",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "b73161d9-bc4d-d789-8e28-e7fb9dc40ae2",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"a18e7854-d438-9047-bb9d-5df35ccf0f38",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "52b0ddb6-34b6-1ef6-9434-08213f5c557b",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "ae225451-aaee-4910-af2a-0b262159c1ca",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"a18e7854-d438-9047-bb9d-5df35ccf0f38",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"8dea2096-c460-c2ab-b760-ace7e05b7ee6",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"5641f342-cd76-76d2-a455-6a0e194d6266",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"b43d0aef-0b33-068a-a94b-12f70cb9f8bd",
+											true,
+										},
+									},
+									
+									{
+										position = 5,
+										type = "add",
+										value = 
+										{
+											"e4aab0b3-3b72-56c9-9d26-99efcaf94043",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+								name = "NAUR DPS Mit On",
+								uuid = "a18e7854-d438-9047-bb9d-5df35ccf0f38",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Addle",
+				uuid = "ac31d3d3-3f6a-54b1-9a8f-a873c99929c0",
+				version = 2,
+			},
+			inheritedObjectUUID = "24041f9c-182b-3489-9e49-08c80552ec0f",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "182ae396-91e8-4dc8-b49f-de27f5656a07",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "bd59f404-409a-73ae-bc86-959ff187ba71",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"2f86e29a-d389-5381-b2de-09af749179a1",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"7703fddf-ae96-cc7c-8c6f-8083ed959ecf",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"3d15d663-c7e6-bbee-9be2-52f462952bc5",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"5176d63e-737d-3334-8c64-da2fbea9e9b4",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"2f86e29a-d389-5381-b2de-09af749179a1",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"7703fddf-ae96-cc7c-8c6f-8083ed959ecf",
+											true,
+										},
+									},
+									
+									{
+										position = 4,
+										type = "add",
+										value = 
+										{
+											"3d15d663-c7e6-bbee-9be2-52f462952bc5",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "5176d63e-737d-3334-8c64-da2fbea9e9b4",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
+				name = "Feint",
+				uuid = "81a8536a-f6cc-1540-bdef-c7a46c9f3202",
+				version = 2,
+			},
+			inheritedObjectUUID = "aee63aef-28c8-ac13-bfb8-135ec8ac8006",
+			inheritedOverwrites = 
+			{
+				actions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								name = "",
+								uuid = "9e312f68-50e4-0519-8581-f92d0b279edd",
+								version = 2.1,
+							},
+							inheritedObjectUUID = "5be46102-80ab-d7de-9292-a61095dfeb6d",
+							inheritedOverwrites = 
+							{
+								conditions = 
+								{
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										type = "remove",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+									
+									{
+										position = 1,
+										type = "add",
+										value = 
+										{
+											"9c5925d4-2b30-e276-a406-ea57e9e55252",
+											false,
+										},
+									},
+									
+									{
+										position = 2,
+										type = "add",
+										value = 
+										{
+											"2eca8c43-fc76-fe47-a5fa-71a81e97954a",
+											true,
+										},
+									},
+									
+									{
+										position = 3,
+										type = "add",
+										value = 
+										{
+											"d4ebd007-9b34-8563-aeca-cb979a38f66d",
+											true,
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						type = "add",
+						value = 
+						{
+							data = 
+							{
+								category = "Lua",
+								conditionLua = "-- jobs whose Feint/Addle hotbars are in the NAUR DPS Mitigation reactions (one shared hotbar per role)\nlocal s=_G.NAUR_UCOB_SettingsStore\nif s==nil or s.values.NAUR_UCOB_DPSMit==false then return false end\nlocal covered={[2]=true,[20]=true,[4]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true,[7]=true,[25]=true,[26]=true,[27]=true,[35]=true,[42]=true}\nreturn Player~=nil and covered[Player.job]==true",
+								name = "NAUR Feint/Addle Covers Job",
+								uuid = "9c5925d4-2b30-e276-a406-ea57e9e55252",
+								version = 3,
+							},
+						},
+					},
+				},
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "",
 				name = "NAUR Personal Guidance",
 				uuid = "586518e4-1520-66c3-aef2-ccceb2662121",
@@ -19125,7 +29582,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah206\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) Argus.addCircleFilled(dest.x,dest.y,dest.z,0.15,32,0xFF00FF00,nil,0,0,0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobAfah206\nif not s or Now()>s.expires then self.used=true return end\nlocal target=TensorCore.mGetEntity(s.target)\nif not target then self.used=true return end\nlocal dest={x=target.pos.x,y=target.pos.y,z=target.pos.z}\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Golden all Morn Afah personal stack arrow",
 							uuid = "36f36e96-36ea-31f7-a6c9-6b3f71fdd32d",
 							version = 2.1,
@@ -19206,9 +29663,364 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "NAUR DPS Mitigation",
+				uuid = "a50abaa9-85e7-64be-b02a-9fdab89c27bf",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2029acdc-fd05-def6-be50-1c218f74b6c9",
+									true,
+								},
+								
+								{
+									"d1e7f31f-501a-80c6-b7cd-09b7209ecacc",
+									false,
+								},
+								
+								{
+									"1e94c7f9-a287-2dbe-98b6-e749df6dd871",
+									true,
+								},
+								
+								{
+									"b4dd00aa-9e31-fb20-9dac-76e2dc31e3f7",
+									true,
+								},
+								
+								{
+									"7a0d731b-3c4c-9995-9b14-bd6025202a59",
+									true,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+							uuid = "015d1d80-b546-7675-a437-1b90b0d87c33",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2029acdc-fd05-def6-be50-1c218f74b6c9",
+									true,
+								},
+								
+								{
+									"d1e7f31f-501a-80c6-b7cd-09b7209ecacc",
+									false,
+								},
+							},
+							gVar = "ACR_TensorMagnum3_Hotbar_Dismantle",
+							uuid = "584d1290-bd52-72c7-8135-b6bef262327e",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2029acdc-fd05-def6-be50-1c218f74b6c9",
+									true,
+								},
+								
+								{
+									"d1e7f31f-501a-80c6-b7cd-09b7209ecacc",
+									false,
+								},
+								
+								{
+									"1e94c7f9-a287-2dbe-98b6-e749df6dd871",
+									true,
+								},
+								
+								{
+									"b4dd00aa-9e31-fb20-9dac-76e2dc31e3f7",
+									true,
+								},
+								
+								{
+									"7a0d731b-3c4c-9995-9b14-bd6025202a59",
+									true,
+								},
+							},
+							gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+							uuid = "be0cd254-0535-f21b-aa48-e60c439ed3f8",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"2029acdc-fd05-def6-be50-1c218f74b6c9",
+									true,
+								},
+								
+								{
+									"d1e7f31f-501a-80c6-b7cd-09b7209ecacc",
+									false,
+								},
+								
+								{
+									"1e94c7f9-a287-2dbe-98b6-e749df6dd871",
+									true,
+								},
+								
+								{
+									"b4dd00aa-9e31-fb20-9dac-76e2dc31e3f7",
+									true,
+								},
+								
+								{
+									"7a0d731b-3c4c-9995-9b14-bd6025202a59",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_Troubadour",
+							uuid = "b55b388d-2bf0-e942-b4be-d242ccae67ec",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "2029acdc-fd05-def6-be50-1c218f74b6c9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "d1e7f31f-501a-80c6-b7cd-09b7209ecacc",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1934,
+							category = "Self",
+							name = "Troubadour Missing",
+							uuid = "1e94c7f9-a287-2dbe-98b6-e749df6dd871",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1951,
+							category = "Self",
+							name = "Tactician Missing",
+							uuid = "b4dd00aa-9e31-fb20-9dac-76e2dc31e3f7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1826,
+							category = "Self",
+							name = "Samba Missing",
+							uuid = "7a0d731b-3c4c-9995-9b14-bd6025202a59",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1441.6,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 5",
+				timeRange = true,
+				timelineIndex = 206,
+				timerEndOffset = -1,
+				timerStartOffset = -15,
+				uuid = "84d4920f-5baf-4bfc-9a9c-71b95bc6fd51",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"23650867-f2fb-0407-b4f5-d633b8c9fd01",
+									true,
+								},
+								
+								{
+									"a0b8960e-aab7-b3fb-8d62-99a993d1a2de",
+									true,
+								},
+								
+								{
+									"1d983dab-230b-562c-9519-3cba2cfe4e6e",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Feint",
+							uuid = "b32472fe-8474-c701-8bb3-8e48ca37a473",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"23650867-f2fb-0407-b4f5-d633b8c9fd01",
+									true,
+								},
+								
+								{
+									"a0b8960e-aab7-b3fb-8d62-99a993d1a2de",
+									true,
+								},
+								
+								{
+									"31832b86-a440-efae-81d3-98b12b1ea7ca",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Addle",
+							uuid = "b9246ab3-fa4f-cf3e-a736-84766af84327",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s~=nil and s.values.NAUR_UCOB_DPSMit~=false",
+							name = "Mit On",
+							uuid = "23650867-f2fb-0407-b4f5-d633b8c9fd01",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=_G.NAUR_UCOB_SettingsStore return s==nil or s.values.NAUR_UCOB_MitSlot~=\"Secondary\"",
+							name = "Primary Slot",
+							uuid = "a0b8960e-aab7-b3fb-8d62-99a993d1a2de",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1195,
+							name = "Feint Missing",
+							uuid = "1d983dab-230b-562c-9519-3cba2cfe4e6e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							buffCheckType = 2,
+							buffID = 1203,
+							name = "Addle Missing",
+							uuid = "31832b86-a440-efae-81d3-98b12b1ea7ca",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "NAUR DPS Mitigation",
+				mechanicTime = 1441.6,
+				name = "[NAUR] DPS Mit - P5 Morn Afah 5 (Feint/Addle)",
+				timeRange = true,
+				timelineIndex = 206,
+				timerEndOffset = -1,
+				timerStartOffset = -8,
+				uuid = "39a6e0df-d999-2ee2-b756-3928d44ab61b",
+				version = 2,
+			},
+		},
 	},
 	inheritedProfiles = 
 	{
+		"store\\anyone\\ucob\\universal",
+		"UCOB\\ACR3 optimization UCOB",
 	},
 	timelineName = "ucob",
 	version = "1.0.3",
