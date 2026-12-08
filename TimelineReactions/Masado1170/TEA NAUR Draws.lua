@@ -1751,7 +1751,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local config = TEA_LPDU_Config\nif not config or config.values.autoThrottlePaean ~= true or eventArgs.buffID ~= 700 then return false end\nlocal player = TensorCore.mGetPlayer()\nif not player or player.job ~= 23 or not player.pos then return false end\nlocal targetID = eventArgs.entityID\nlocal recipient\nif targetID == player.id then\n    recipient = player\nelse\n    for _, member in pairs(TensorCore.getEntityGroupList(\"Party\", \"Number\") or {}) do\n        if member.id == targetID then\n            recipient = member\n            break\n        end\n    end\nend\nlocal reason\nif not recipient or not recipient.pos or not recipient.hp or recipient.hp.current <= 0 then\n    reason = \"recipient unavailable\"\nelseif TensorCore.getDistance2d(player.pos, recipient.pos) > 30 then\n    reason = \"out of range\"\nelseif not TensorCore.hasBuff(recipient, 700) then\n    reason = \"Throttle absent\"\nelse\n    reason = \"eligible for Paean request\"\nend\n\nlocal decisions = data.teaThrottlePaeanDecisions or {}\ndata.teaThrottlePaeanDecisions = decisions\nif decisions[targetID] ~= reason then\n    decisions[targetID] = reason\n    TensorCore.timelineLogToFile(\"[TEA Paean] Recipient \" .. tostring(targetID) .. \": \" .. reason .. \"\\n\")\nend\nreturn reason == \"eligible for Paean request\"\n",
+							conditionLua = "local config = TEA_LPDU_Config\nif not config or config.values.autoThrottlePaean ~= true or eventArgs.kind ~= \"Gain\" or eventArgs.buffID ~= 700 then return false end\nlocal player = TensorCore.mGetPlayer()\nif not player or player.job ~= 23 or not player.pos then return false end\nlocal targetID = eventArgs.entityID\nlocal recipient\nif targetID == player.id then\n    recipient = player\nelse\n    for _, member in pairs(TensorCore.getEntityGroupList(\"Party\", \"Number\") or {}) do\n        if member.id == targetID then\n            recipient = member\n            break\n        end\n    end\nend\nlocal reason\nif not recipient or not recipient.pos or not recipient.hp or recipient.hp.current <= 0 then\n    reason = \"recipient unavailable\"\nelseif TensorCore.getDistance2d(player.pos, recipient.pos) > 30 then\n    reason = \"out of range\"\nelseif not TensorCore.hasBuff(recipient, 700) then\n    reason = \"Throttle absent\"\nelse\n    reason = \"eligible for Paean request\"\nend\n\nlocal decisions = data.teaThrottlePaeanDecisions or {}\ndata.teaThrottlePaeanDecisions = decisions\nif decisions[targetID] ~= reason then\n    decisions[targetID] = reason\n    TensorCore.timelineLogToFile(\"[TEA Paean] Recipient \" .. tostring(targetID) .. \": \" .. reason .. \"\\n\")\nend\nreturn reason == \"eligible for Paean request\"\n",
 							dequeueIfLuaFalse = true,
 							name = "Bard enabled, living party member with Throttle in range",
 							uuid = "622b0634-5b03-3fea-b051-7546a44e7d0f",
@@ -6057,7 +6057,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID==2142",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.buffID==2142",
 							dequeueIfLuaFalse = true,
 							name = "Compressed Water applied",
 							uuid = "4be0993a-6a39-ec73-8cc3-3bd79821ab30",
