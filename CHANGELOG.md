@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08
+
+TEA, UCOB and UWU NAUR Draws:
+- Updated for TensorReactions' new buff event (OnBuffChange). Buff-based reactions now react only when a buff is gained, not when it drops or refreshes. TEA: Water tracker and Throttle Paean. UCOB: the Neurolink hatch soakers. UWU: all buff-based reactions.
+
+UWU NAUR Draws:
+- Guide arrows now use the shared arrow style setting (same as TEA and UCOB).
+- Uses the Party Roster when it is set, falling back to Anyone's roster.
+
 ## 2026-12-07 (2)
 
 UCOB NAUR Draws:

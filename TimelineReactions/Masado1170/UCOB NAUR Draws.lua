@@ -3292,7 +3292,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch22\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobMultiHatch22\nif s and s.assignments then\n -- OnBuffChange (2026-12-08): only a Neurolink Gain advances the soak.\n if eventArgs.kind and eventArgs.kind~=\"Gain\" or eventArgs.buffID and eventArgs.buffID~=1434 then self.used=true return end\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -3591,7 +3591,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch27\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobMultiHatch27\nif s and s.assignments then\n -- OnBuffChange (2026-12-08): only a Neurolink Gain advances the soak.\n if eventArgs.kind and eventArgs.kind~=\"Gain\" or eventArgs.buffID and eventArgs.buffID~=1434 then self.used=true return end\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -3982,7 +3982,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch31\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobMultiHatch31\nif s and s.assignments then\n -- OnBuffChange (2026-12-08): only a Neurolink Gain advances the soak.\n if eventArgs.kind and eventArgs.kind~=\"Gain\" or eventArgs.buffID and eventArgs.buffID~=1434 then self.used=true return end\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -4271,7 +4271,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch36\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobMultiHatch36\nif s and s.assignments then\n -- OnBuffChange (2026-12-08): only a Neurolink Gain advances the soak.\n if eventArgs.kind and eventArgs.kind~=\"Gain\" or eventArgs.buffID and eventArgs.buffID~=1434 then self.used=true return end\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -7889,7 +7889,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide51'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							conditionLua = "-- Fallback (Live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide51'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
 							name = "Fill missing fire target",
 							uuid = "64bf0c3f-d03f-e9d0-946b-9d8387d136a8",
 							version = 3,
@@ -8617,7 +8617,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide54'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							conditionLua = "-- Fallback (Live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide54'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
 							name = "Fill missing fire target",
 							uuid = "887ca70d-7051-58a1-bea8-a6cd7f175a67",
 							version = 3,
@@ -9240,7 +9240,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide60'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							conditionLua = "-- Fallback (Live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide60'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
 							name = "Fill missing fire target",
 							uuid = "ea9fc1a5-27d3-9b80-a8a2-70abe9de854c",
 							version = 3,
@@ -9919,7 +9919,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Fallback (LJ-style live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide63'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
+							conditionLua = "-- Fallback (Live tether read): if the OnTetherChange capture didn't fill this wave, take the player holding\n-- Nael's fire tether (type 5) right now. Never overwrites a capture that already exists.\nlocal k='ucobFireGuide63'\nif data[k] then return false end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nif not R or not R.current() then return false end\nfor _,sl in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n local e=R.entOf(sl)\n if e then for _,t in pairs(Argus.getTethersOnEnt(e.id) or {}) do\n  if tonumber(t.type)==5 then data[k]={target=e.id,warned=false,expires=Now()+7000} return false end\n end end\nend\nreturn false",
 							name = "Fill missing fire target",
 							uuid = "c2232eb7-632d-ddac-a912-40544e984c0e",
 							version = 3,
@@ -11939,7 +11939,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif (slot~=\"T1\" and slot~=\"T2\") or not s or not s.stackDone or not s.north or s.wingsDone then self.used=true return end\nlocal n=s.north\nlocal side=slot==\"T1\" and -1 or 1\n-- After the DPS stack, wait with the DPS (SW) until the Earth Shakers go off, then take the tether spot.\nlocal dest0=nil\nif not s.shakeDone then\n local rx,rz=-n.z,n.x\n dest0={x=(-n.x-rx)*0.70710678*8,y=0,z=(-n.z-rz)*0.70710678*8}\nend\n-- NAUR: T1 takes the tether NW-ish, T2 NE-ish.\nlocal dest=dest0 or {x=(n.x-n.z*side)*0.70710678*6,y=0,z=(n.z+n.x*side)*0.70710678*6}\n-- LJ-style live tether check (Argus.getTethersOnEnt, 2026-11-23): while I don't hold a Tempest Wing tether (type 4),\n-- go to the non-tank holding the one on my side (T1 the left one, T2 the right one, relative to the dive north) and\n-- draw a line to them. Once I hold one, the timing-based spots above apply unchanged.\nlocal function tether4(id)\n for _,t in pairs(Argus.getTethersOnEnt(id) or {}) do if tonumber(t.type)==4 then return true end end\n return false\nend\nlocal grab=nil\nif not tether4(p.id) then\n local rx,rz=-n.z,n.x\n local holders={}\n for _,sl in ipairs({\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n  local e=R.entOf(sl)\n  if e and tether4(e.id) then holders[#holders+1]={e=e,side=e.pos.x*rx+e.pos.z*rz} end\n end\n table.sort(holders,function(a,b) return a.side<b.side end)\n if #holders>=2 then grab=holders[slot==\"T1\" and 1 or 2].e\n elseif #holders==1 then\n  local other=R.entOf(slot==\"T1\" and \"T2\" or \"T1\")\n  local mine=(holders[1].side<0)==(slot==\"T1\")\n  if mine or (other and tether4(other.id)) then grab=holders[1].e end\n end\nend\nif grab then\n dest={x=grab.pos.x,y=grab.pos.y,z=grab.pos.z}\n TensorCore.getCachedDrawer(0xFFFF00FF,0xFFFF00FF,0xFFFF00FF,0xFFFF00FF,2):addLine(p.pos.x,p.pos.y,p.pos.z,grab.pos.x,grab.pos.y,grab.pos.z,8,3)\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							actionLua = "local naurSty = data.naurSty or function(d) return d end\nlocal R=AnyoneCore and (NAUR_Roster or AnyoneCore.Roster)\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobQuickmarch\nif (slot~=\"T1\" and slot~=\"T2\") or not s or not s.stackDone or not s.north or s.wingsDone then self.used=true return end\nlocal n=s.north\nlocal side=slot==\"T1\" and -1 or 1\n-- After the DPS stack, wait with the DPS (SW) until the Earth Shakers go off, then take the tether spot.\nlocal dest0=nil\nif not s.shakeDone then\n local rx,rz=-n.z,n.x\n dest0={x=(-n.x-rx)*0.70710678*8,y=0,z=(-n.z-rz)*0.70710678*8}\nend\n-- NAUR: T1 takes the tether NW-ish, T2 NE-ish.\nlocal dest=dest0 or {x=(n.x-n.z*side)*0.70710678*6,y=0,z=(n.z+n.x*side)*0.70710678*6}\n-- Live tether check (Argus.getTethersOnEnt, 2026-11-23): while I don't hold a Tempest Wing tether (type 4),\n-- go to the non-tank holding the one on my side (T1 the left one, T2 the right one, relative to the dive north) and\n-- draw a line to them. Once I hold one, the timing-based spots above apply unchanged.\nlocal function tether4(id)\n for _,t in pairs(Argus.getTethersOnEnt(id) or {}) do if tonumber(t.type)==4 then return true end end\n return false\nend\nlocal grab=nil\nif not tether4(p.id) then\n local rx,rz=-n.z,n.x\n local holders={}\n for _,sl in ipairs({\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n  local e=R.entOf(sl)\n  if e and tether4(e.id) then holders[#holders+1]={e=e,side=e.pos.x*rx+e.pos.z*rz} end\n end\n table.sort(holders,function(a,b) return a.side<b.side end)\n if #holders>=2 then grab=holders[slot==\"T1\" and 1 or 2].e\n elseif #holders==1 then\n  local other=R.entOf(slot==\"T1\" and \"T2\" or \"T1\")\n  local mine=(holders[1].side<0)==(slot==\"T1\")\n  if mine or (other and tether4(other.id)) then grab=holders[1].e end\n end\nend\nif grab then\n dest={x=grab.pos.x,y=grab.pos.y,z=grab.pos.z}\n TensorCore.getCachedDrawer(0xFFFF00FF,0xFFFF00FF,0xFFFF00FF,0xFFFF00FF,2):addLine(p.pos.x,p.pos.y,p.pos.z,grab.pos.x,grab.pos.y,grab.pos.z,8,3)\nend\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n  do local sc=math.min(1,distance/15) local tl=math.max(2,3*sc) if distance-tl>1 then naurSty(TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2)):addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),distance-tl,math.max(0.5,sc),tl,math.max(1.5,3*sc),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end end \nend\nTensorCore.getCachedDrawer(nil,nil,0xFFFF0000,0xFFFF0000,2):addCircle(dest.x,dest.y,dest.z,0.4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) TensorCore.getCachedDrawer(nil,nil,0xFF00FF00,nil,0):addCircle(dest.x,dest.y,dest.z,0.15,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
 							name = "Quickmarch - Tank Tether Position",
 							uuid = "65a45039-02a2-b1cb-a9bb-377686b685c3",
 							version = 2.1,
@@ -17279,7 +17279,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch142\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobMultiHatch142\nif s and s.assignments then\n -- OnBuffChange (2026-12-08): only a Neurolink Gain advances the soak.\n if eventArgs.kind and eventArgs.kind~=\"Gain\" or eventArgs.buffID and eventArgs.buffID~=1434 then self.used=true return end\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -19638,7 +19638,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch172\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobMultiHatch172\nif s and s.assignments then\n -- OnBuffChange (2026-12-08): only a Neurolink Gain advances the soak.\n if eventArgs.kind and eventArgs.kind~=\"Gain\" or eventArgs.buffID and eventArgs.buffID~=1434 then self.used=true return end\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -21197,7 +21197,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch182\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobMultiHatch182\nif s and s.assignments then\n -- OnBuffChange (2026-12-08): only a Neurolink Gain advances the soak.\n if eventArgs.kind and eventArgs.kind~=\"Gain\" or eventArgs.buffID and eventArgs.buffID~=1434 then self.used=true return end\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -23659,7 +23659,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local e=TensorCore.mGetEntity(eventArgs.entityID)\nif e then\n local s=data.ucobNAURExaflares\n if not s then s={lines={}} data.ucobNAURExaflares=s end\n if not s.clipChannel then s.clipChannel=Argus2.getNextUnusedChannel(true) end\n local now=Now()\n -- Recorded 3.7s channel plus approximately 0.3s effect delay.\n local lead=eventArgs.channelTimeMax*1000+300\n s.lines[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z,dx=math.sin(e.pos.h)*8,dz=math.cos(e.pos.h)*8,nextAt=now+lead,expires=now+20000}\nlocal st=_G.NAUR_UCOB_SettingsStore\nif st and st.values.NAUR_UCOB_GoldenExaflares==\"Safe area\" then self.used=true return end -- \"Safe area render\" draws instead\n local flags=Argus2.RenderFlags.FLAG_OCCLUSION_BASE\n local drawer=TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2,s.clipChannel,flags)\n drawer.gradientDistance=1.5\n drawer.gradientIntensity=2\n drawer.gradientMinOpacity=0.15\n local dx,dz=math.sin(e.pos.h)*8,math.cos(e.pos.h)*8\n -- Match Lj's timed-circle appearance with UCOB's observed 8-yalm / 1.5s movement.\n for step=0,2 do\n  local x,z=e.pos.x+dx*step,e.pos.z+dz*step\n  if x*x+z*z<=27*27 then\n   local timeout=lead+1500*step\n   drawer:addTimedCircle3D(timeout,x,e.pos.y,z,6,0,0,0,false,false,flags)\n  end\n end\nend\nself.used=true",
+							actionLua = "local e=TensorCore.mGetEntity(eventArgs.entityID)\nif e then\n local s=data.ucobNAURExaflares\n if not s then s={lines={}} data.ucobNAURExaflares=s end\n if not s.clipChannel then s.clipChannel=Argus2.getNextUnusedChannel(true) end\n local now=Now()\n -- Recorded 3.7s channel plus approximately 0.3s effect delay.\n local lead=eventArgs.channelTimeMax*1000+300\n s.lines[e.id]={x=e.pos.x,y=e.pos.y,z=e.pos.z,dx=math.sin(e.pos.h)*8,dz=math.cos(e.pos.h)*8,nextAt=now+lead,expires=now+20000}\nlocal st=_G.NAUR_UCOB_SettingsStore\nif st and st.values.NAUR_UCOB_GoldenExaflares==\"Safe area\" then self.used=true return end -- \"Safe area render\" draws instead\n local flags=Argus2.RenderFlags.FLAG_OCCLUSION_BASE\n local drawer=TensorCore.getCachedDrawer(0xFF00FFFF,0xFF0088FF,0xFF0000FF,0xFFFFFFFF,2,s.clipChannel,flags)\n drawer.gradientDistance=1.5\n drawer.gradientIntensity=2\n drawer.gradientMinOpacity=0.15\n local dx,dz=math.sin(e.pos.h)*8,math.cos(e.pos.h)*8\n -- Match the standard timed-circle appearance with UCOB's observed 8-yalm / 1.5s movement.\n for step=0,2 do\n  local x,z=e.pos.x+dx*step,e.pos.z+dz*step\n  if x*x+z*z<=27*27 then\n   local timeout=lead+1500*step\n   drawer:addTimedCircle3D(timeout,x,e.pos.y,z,6,0,0,0,false,false,flags)\n  end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -23668,7 +23668,7 @@ local tbl =
 									true,
 								},
 							},
-							name = "Lj style rolling three circles",
+							name = "Rolling three circles",
 							uuid = "7c7ef08f-6ae4-50e8-9a4c-e3a8ba506321",
 							version = 2.1,
 						},
@@ -23697,7 +23697,7 @@ local tbl =
 				eventType = 3,
 				loop = true,
 				mechanicTime = 1270,
-				name = "[NAUR] P5 Exaflares - Lj Style Three Blast Preview",
+				name = "[NAUR] P5 Exaflares - Three Blast Preview",
 				timeRange = true,
 				timelineIndex = 196,
 				timerEndOffset = 175,
@@ -28732,7 +28732,6 @@ local tbl =
 	},
 	inheritedProfiles = 
 	{
-		"store\\anyone\\ucob\\universal",
 	},
 	timelineName = "ucob",
 	version = "1.0.3",
