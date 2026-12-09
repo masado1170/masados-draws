@@ -11,7 +11,6 @@ My own TensorReactions timeline profiles: a full set of solver draws for The Ome
 | `TimelineReactions/Masado1170/TOP Draws.lua` | TOP (`top` 1.0.3) | Solver draws for every phase plus `[Mit]` DPS mitigation, with an in-game options window |
 | `TimelineReactions/Masado1170/New_Universal.lua` | TOP (`top` 1.0.3) | Combined profile that inherits Anyone's `store\anyone\top\universal` and `TOP Draws`; you need Anyone's universal profile for its parts to work |
 | `TimelineReactions/Masado1170/DSR Draws.lua` | DSR (`dsw` 1.0.5) | P2 Meteor guidance, P4 red chain, P6 Wroth Flames spots (NA or JP Mana) and Akh Morn puddle side, P7 exaflare safe spots and guide arrow, P1 interrupt picker, P2 Sanctity and P3 arrow callouts |
-| `TimelineReactions/Masado1170/TEA NAUR DPS Mitigation.lua` | TEA (`tea` 1.0.2) | 96 `[Mit]` DPS mitigation reactions from the NAUR TEA Mit+Heal sheet |
 | `TimelineReactions/Masado1170/TEA NAUR Draws.lua` | TEA (`tea` 1.0.2) | NAUR solver draws for every phase (untested, see below) |
 | `TimelineReactions/Masado1170/UCOB NAUR Draws.lua` | UCOB (`ucob` 1.0.3) | NAUR solver draws (untested, see below) |
 | `TimelineReactions/Masado1170/UWU NAUR Draws.lua` | UWU (`uwu` 1.0.2) | NAUR solver draws for Garuda, Ifrit, Titan and Ultima (untested, see below) |
@@ -58,12 +57,6 @@ Draws for a few Dragonsong's Reprise mechanics:
 
 Choices are saved to `LuaMods\DSR_DRAWS_WrothSettings.lua`.
 
-### TEA NAUR DPS Mitigation
-
-DPS mitigation following the NAUR TEA Mit+Heal sheet: Feint, Addle, party mitigation, Dismantle, Troubadour/Minne and Mantra, by party slot (M1, M2, phys ranged, caster). Each row has a use reaction and a `(reset)` reaction.
-
-> **Reminder:** if you use these mitigations, disable all of Anyone's mitigation reactions for TEA first. Otherwise both sets fire and your mitigation gets used twice or at the wrong time.
-
 ### TEA, UCOB and UWU NAUR Draws
 
 Adapted from [Jacob5800/UltimateDraws](https://github.com/Jacob5800/UltimateDraws) (their LPDU draws for TEA, UCOB and UWU) and converted to the NAUR strat. Big thanks to them for the original work.
@@ -93,7 +86,7 @@ The LPDU UWU profile also inherited Anyone's `store\anyone\uwu` modules. They ar
 1. In game, open AnyoneCore and go to the Third Party screen.
 2. Add this repository's URL as a source (branch `main`).
 3. AnyoneCore copies the `TimelineReactions/Masado1170` folder into your TensorReactions folder and checks GitHub for new commits itself.
-4. In TensorReactions, select the profile for the fight, e.g. `Masado1170\TOP Draws`, `Masado1170\DSR Draws`, `Masado1170\TEA NAUR Draws`, `Masado1170\UCOB NAUR Draws`, `Masado1170\UWU NAUR Draws` or `Masado1170\TEA NAUR DPS Mitigation`.
+4. In TensorReactions, select the profile for the fight, e.g. `Masado1170\TOP Draws`, `Masado1170\DSR Draws`, `Masado1170\TEA NAUR Draws`, `Masado1170\UCOB NAUR Draws` or `Masado1170\UWU NAUR Draws`.
 
 Updates replace files in the `Masado1170` folder. To customise a profile, copy it outside that folder first.
 

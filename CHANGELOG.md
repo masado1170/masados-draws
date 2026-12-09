@@ -11,7 +11,7 @@ TEA NAUR Draws:
 - Bard: auto-cleanse Throttle now works with the Requiem3 ACR and cleanses yourself first.
 
 TEA NAUR DPS Mitigation:
-- Stands down when the LPDU mitigation plan is selected.
+- Removed. Its mits are now inside TEA NAUR Draws (Mitigation plan: NAUR).
 
 ## 2026-12-08
 
