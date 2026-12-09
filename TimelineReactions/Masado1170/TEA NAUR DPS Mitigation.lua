@@ -65,7 +65,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "98e6eed0-6e0f-e79a-85ed-e0f2a700c042",
 							version = 3,
@@ -139,7 +139,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "fdd87a7e-a6e7-03e0-ae43-1d074f280b93",
 							version = 3,
@@ -213,7 +213,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "c3243540-d399-a38b-a258-75e090c67c31",
 							version = 3,
@@ -265,7 +265,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "ff4de502-0fc6-ac49-9696-629a825480a3",
 							version = 3,
@@ -326,7 +326,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "b8eace71-06dd-e623-847a-ba4911e12d4e",
 							version = 3,
@@ -378,7 +378,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "ddd9c2fc-76a6-afb5-aa8c-d6f5eb88e2a3",
 							version = 3,
@@ -439,7 +439,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "fe441123-8856-b037-8d00-dc16b4ca5a7d",
 							version = 3,
@@ -491,7 +491,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "9d4a8ebb-2bf5-bdda-873e-f2435ce73bd0",
 							version = 3,
@@ -575,7 +575,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "37c2cd2e-a131-56a0-bb5a-b11027b15e43",
 							version = 3,
@@ -649,7 +649,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "32d6ee20-6584-d260-b671-1a9fb9359240",
 							version = 3,
@@ -710,7 +710,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "d8c8175b-925b-5e55-a15d-bf8b6fbd79f8",
 							version = 3,
@@ -762,7 +762,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "508e2fee-2851-72bc-a334-dcd2e0ef6129",
 							version = 3,
@@ -822,7 +822,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "89c03d93-c3b9-49f0-a12c-c29b32f3f0c1",
 							version = 3,
@@ -874,7 +874,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "260ae02a-91c4-83cf-af02-c36e1cef6971",
 							version = 3,
@@ -934,7 +934,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "f4d77121-d584-942f-b893-48fcbb365cde",
 							version = 3,
@@ -986,7 +986,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "47efa677-5680-da5e-ac1e-2f39ec39caf9",
 							version = 3,
@@ -1108,7 +1108,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "65d997c4-5b3f-ad7d-b327-c5436e357d2e",
 							version = 3,
@@ -1201,7 +1201,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "c577c014-39a0-13e0-9f71-928d57f8f33e",
 							version = 3,
@@ -1272,7 +1272,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "a8fdbc9c-a211-f963-b55d-7f1983948a25",
 							version = 3,
@@ -1346,7 +1346,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "b8a5c3f7-bd79-634c-bed6-beb83bdc7ff9",
 							version = 3,
@@ -1430,7 +1430,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "29a5c434-eeef-e259-8004-79cbab57c3e7",
 							version = 3,
@@ -1504,7 +1504,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "ec8caf08-1689-c7a6-903e-46da30cf530e",
 							version = 3,
@@ -1578,7 +1578,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "6a3d70e0-11ee-b806-be41-928ee451f2cf",
 							version = 3,
@@ -1630,7 +1630,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "08f2a2d0-b1c9-a65e-8442-ee4ca5feb6bf",
 							version = 3,
@@ -1690,7 +1690,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "b515410b-0b1b-f4a7-a6f8-297631706fc3",
 							version = 3,
@@ -1742,7 +1742,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "90e3e239-9753-ff99-9d5e-cf59824f9167",
 							version = 3,
@@ -1825,7 +1825,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "db201c6a-1c7e-f8ed-a831-22e0086ea9b2",
 							version = 3,
@@ -1899,7 +1899,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "e69d5664-3adc-9303-8484-38284991a0a8",
 							version = 3,
@@ -2022,7 +2022,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "8787fcfd-1a9d-0a23-9c79-8e3a0f8f359a",
 							version = 3,
@@ -2115,7 +2115,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "6b7c6597-7f56-b68e-9697-c30d101e3fcd",
 							version = 3,
@@ -2176,7 +2176,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "034ab12c-ed22-b1d3-a198-0134ab11590a",
 							version = 3,
@@ -2228,7 +2228,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "38df192f-9651-40e7-9c70-9d14a2057cc2",
 							version = 3,
@@ -2289,7 +2289,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "021fb314-f659-1d20-ade3-9973478812d7",
 							version = 3,
@@ -2341,7 +2341,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "641649c8-d30a-031e-99c7-5b5c9e282938",
 							version = 3,
@@ -2402,7 +2402,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "9f2c2dbd-ec07-9da2-b815-81c40d490415",
 							version = 3,
@@ -2454,7 +2454,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "44ab7446-3054-1fe0-bff0-7a4dc5c6898f",
 							version = 3,
@@ -2538,7 +2538,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "1385ecdc-a376-3439-9474-3a81f64ad1c2",
 							version = 3,
@@ -2612,7 +2612,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "abae92cf-de4c-0dd4-9154-941b406fd0db",
 							version = 3,
@@ -2695,7 +2695,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "38e8562e-bde5-63d9-8e66-eb4590920c0d",
 							version = 3,
@@ -2769,7 +2769,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "ee17bcde-6f4e-da67-8900-f3d18e4e417b",
 							version = 3,
@@ -2853,7 +2853,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "6eb7d1e5-7732-5519-95a5-10569d01c3b6",
 							version = 3,
@@ -2927,7 +2927,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "c249750b-c0b5-0c5b-870e-cceea75dc866",
 							version = 3,
@@ -3000,7 +3000,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "c7cb6fca-7e9b-b79a-b538-36748ea87440",
 							version = 3,
@@ -3052,7 +3052,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "d172b38e-da09-0434-b914-f3cfe2c9f344",
 							version = 3,
@@ -3113,7 +3113,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "aa2a1f01-bf39-e1c0-a7d5-110b8fc3a800",
 							version = 3,
@@ -3165,7 +3165,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "d5be7e83-98fa-3ef3-b5c7-b06a651ada60",
 							version = 3,
@@ -3226,7 +3226,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "120d235c-06c8-937e-829d-5ea1d2e6e215",
 							version = 3,
@@ -3278,7 +3278,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "3d53b54d-e298-3881-a901-15cb2343a4b6",
 							version = 3,
@@ -3339,7 +3339,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "41a660bb-9b6c-9441-bd2e-950bb41035d3",
 							version = 3,
@@ -3391,7 +3391,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "5abbea47-9ab0-ca5b-b985-28e70f98d014",
 							version = 3,
@@ -3452,7 +3452,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "bd2203a8-c57f-1292-a6b6-2ac4febcd960",
 							version = 3,
@@ -3504,7 +3504,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "6b0e5352-021c-5aeb-b44c-08cc1b2ff7fa",
 							version = 3,
@@ -3588,7 +3588,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "4c86807e-7d8c-8d13-9e98-f80c5939400b",
 							version = 3,
@@ -3662,7 +3662,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "247105c4-f94f-9ab8-8de2-608d6afca1e1",
 							version = 3,
@@ -3772,7 +3772,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "69d0f296-5578-2bb9-8187-065fad66427d",
 							version = 3,
@@ -3865,7 +3865,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "16a14d62-6d3c-6cbd-a098-61ca89a92be9",
 							version = 3,
@@ -3936,7 +3936,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "2326eb0a-5f35-cc52-aee1-1d48d66d51e0",
 							version = 3,
@@ -4010,7 +4010,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "3d66128c-c58d-9921-9a42-51c9dbfa35dc",
 							version = 3,
@@ -4094,7 +4094,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "019285d2-4a24-f9f8-9c4a-76beac23ae7f",
 							version = 3,
@@ -4168,7 +4168,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "754739e8-3e83-9450-b34c-e96a7d4e5c84",
 							version = 3,
@@ -4229,7 +4229,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "98b36ed4-a2d8-39ed-9caa-bb9af37d5806",
 							version = 3,
@@ -4281,7 +4281,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "bb9ab4c9-1f1d-f7b0-89f9-fc7a3e926212",
 							version = 3,
@@ -4342,7 +4342,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "f5de0c0a-5bd0-9232-b5dc-ea67c1eefb66",
 							version = 3,
@@ -4394,7 +4394,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "f320bdf9-4cc8-408b-94a1-479ab97b4574",
 							version = 3,
@@ -4455,7 +4455,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "473e3a97-c72a-b814-ad9d-af625bfda3c0",
 							version = 3,
@@ -4507,7 +4507,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "d68a698b-70eb-f2f5-ba78-3cca4172c38f",
 							version = 3,
@@ -4568,7 +4568,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "b03d981e-55bf-3680-9aa3-ef9aa1384df9",
 							version = 3,
@@ -4620,7 +4620,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "d7988c8c-1e07-c466-b6c4-fe25c29547ce",
 							version = 3,
@@ -4681,7 +4681,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "2ca01664-6011-f470-b354-a99d892ff482",
 							version = 3,
@@ -4733,7 +4733,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1/M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or slot == \"M2\" or false",
 							name = "M1/M2 slot",
 							uuid = "dae144ce-9a75-79c2-9356-6f19b47f2e5b",
 							version = 3,
@@ -4817,7 +4817,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "c24528db-728b-1663-be65-0f5342c13f85",
 							version = 3,
@@ -4891,7 +4891,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "7ec0307f-504d-66a4-82b9-bb7315bbda93",
 							version = 3,
@@ -4952,7 +4952,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "e3c33e98-7208-17db-8067-cabb1d15d289",
 							version = 3,
@@ -5026,7 +5026,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "6a0de8a2-1d5b-564c-a3f9-acbcb2ae5776",
 							version = 3,
@@ -5136,7 +5136,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "a5993424-0248-7f60-a666-4b3d7c008429",
 							version = 3,
@@ -5229,7 +5229,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "57b7d723-15ad-eccb-b46d-4bd2b00dd23d",
 							version = 3,
@@ -5289,7 +5289,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "bb266237-5787-ab88-acde-bca364e77ee4",
 							version = 3,
@@ -5341,7 +5341,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "a21675d0-ead4-e6f3-bc6f-55c5fbfe2331",
 							version = 3,
@@ -5412,7 +5412,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "dd4f42d4-9018-40ce-9f18-d26e4bf7a62e",
 							version = 3,
@@ -5486,7 +5486,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "f567680d-e570-a4f6-942a-c75b26294a43",
 							version = 3,
@@ -5547,7 +5547,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "a84cf1be-4e85-d064-98bd-5f4d2d7ba638",
 							version = 3,
@@ -5599,7 +5599,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "13ec4223-6d61-2fa5-8f78-219ef654d306",
 							version = 3,
@@ -5660,7 +5660,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "780b4792-dbca-9e6e-aedb-caff24df0f8a",
 							version = 3,
@@ -5712,7 +5712,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "5dbda3b2-6bb8-882b-9297-4a90002b341b",
 							version = 3,
@@ -5796,7 +5796,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "c0aba40f-aa22-baef-bfef-c6348a8b772c",
 							version = 3,
@@ -5870,7 +5870,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M1\" or false",
 							name = "M1 slot",
 							uuid = "e9cdf571-d0b0-135b-beba-573210097048",
 							version = 3,
@@ -5980,7 +5980,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "6b411f11-44e8-7622-b977-d3c226d9ba74",
 							version = 3,
@@ -6073,7 +6073,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R2\" or false",
 							name = "R2 slot",
 							uuid = "b7c43fd0-cd4d-2c98-a90d-3dd520d1fcd6",
 							version = 3,
@@ -6157,7 +6157,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "30db0acf-30e8-1a29-b559-e30bedd29855",
 							version = 3,
@@ -6231,7 +6231,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for M2, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"M2\" or false",
 							name = "M2 slot",
 							uuid = "907b2cac-5c7f-9abb-b944-d772b1be2ee1",
 							version = 3,
@@ -6292,7 +6292,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "348107a3-787b-cbe1-8009-2a525db3b0d2",
 							version = 3,
@@ -6344,7 +6344,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "51b14395-7ae7-a95f-b24f-96849a8d7944",
 							version = 3,
@@ -6415,7 +6415,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "f3a8ee5c-4a95-3478-a9bc-0324dee8c07b",
 							version = 3,
@@ -6489,7 +6489,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "bc462219-e36e-7f25-90ff-3402a8061c85",
 							version = 3,
@@ -6550,7 +6550,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "ecec6735-1212-b97e-bf8a-e34cb1ac1962",
 							version = 3,
@@ -6602,7 +6602,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "23abfe5d-1d39-6fcd-b8b1-2bb3c8d112b7",
 							version = 3,
@@ -6663,7 +6663,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "cbac15c3-a2f0-dfee-ae47-591268280272",
 							version = 3,
@@ -6715,7 +6715,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
+							conditionLua = "if TEA_LPDU_Config and TEA_LPDU_Config.values and TEA_LPDU_Config.values.useLpduMits == true then return false end -- Settings: Use LPDU mits is on\n-- NAUR TEA mit sheet: this row is for R1, by Party Roster slot (R1 = Phys, R2 = Caster).\nlocal roster = AnyoneCore and AnyoneCore.Roster\nlocal slot = roster and roster.current() and roster.mySlot()\nreturn slot == \"R1\" or false",
 							name = "R1 slot",
 							uuid = "3371a45e-50f5-47c8-a360-93dcda23394d",
 							version = 3,
