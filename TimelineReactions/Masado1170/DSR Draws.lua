@@ -33,7 +33,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local player = TensorCore.mGetPlayer()\nif player == nil or player.incombat then self.used = true; return end\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nlocal settings = DSR_DRAWS_WROTH_SETTINGS\nif settings.strategy ~= \"NA\" then settings.strategy = \"JP Mana\" end\nlocal flags = GUI.WindowFlags_NoTitleBar + GUI.WindowFlags_NoCollapse + GUI.WindowFlags_AlwaysAutoResize\nGUI:SetNextWindowSize(300, 0, GUI.SetCond_Always)\nlocal visible = GUI:Begin(\"DSR Options###DSROptions\", true, flags)\nif visible then\n    GUI:Text(\"DSR Options\")\n    GUI:Separator()\n    GUI:Text(\"P6 Wroth Flames layout (raidplan orientation)\")\n    GUI:PushItemWidth(180)\n    local index = settings.strategy == \"NA\" and 2 or 1\n    local newIndex, changed = GUI:Combo(\"##DSRWrothStrategy\", index, {\"JP Mana\", \"NA\"})\n    GUI:PopItemWidth()\n    if changed then\n        settings.strategy = newIndex == 2 and \"NA\" or \"JP Mana\"\n        FileSave(settingsPath, settings)\n    end\n    GUI:Separator()\n    GUI:Text(\"P1 Holiest Hallowing: casts I interrupt\")\n    local boxes = {{\"interrupt1\", \"1st (~72s)\"}, {\"interrupt2\", \"2nd (~90s)\"}, {\"interrupt3\", \"3rd (~109s)\"}}\n    for i, box in ipairs(boxes) do\n        local current = settings[box[1]] == true\n        local value = GUI:Checkbox(box[2] .. \"##DSRInterrupt\" .. i, current)\n        if value ~= nil and value ~= current then\n            settings[box[1]] = value == true\n            FileSave(settingsPath, settings)\n        end\n        if i < 3 then GUI:SameLine() end\n    end\n    GUI:Separator()\n    GUI:Text(\"P7 Exaflares\")\n    local exaOn = settings.exaArrow ~= false\n    local exaValue = GUI:Checkbox(\"Guide arrow to nearest safe spot##DSRExaArrow\", exaOn)\n    if exaValue ~= nil and exaValue ~= exaOn then\n        settings.exaArrow = exaValue == true\n        FileSave(settingsPath, settings)\n    end\nend\nGUI:End()\nself.used = true",
+							actionLua = "local player = TensorCore.mGetPlayer()\nif player == nil or player.incombat then self.used = true; return end\nlocal settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nlocal settings = DSR_DRAWS_WROTH_SETTINGS\nif settings.strategy ~= \"NA\" then settings.strategy = \"JP Mana\" end\nlocal flags = GUI.WindowFlags_NoTitleBar + GUI.WindowFlags_NoCollapse + GUI.WindowFlags_AlwaysAutoResize\nGUI:SetNextWindowSize(300, 0, GUI.SetCond_Always)\nlocal visible = GUI:Begin(\"DSR Options###DSROptions\", true, flags)\nif visible then\n    GUI:Text(\"DSR Options\")\n    GUI:Separator()\n    GUI:Text(\"P6 Wroth Flames layout (raidplan orientation)\")\n    GUI:PushItemWidth(180)\n    local index = settings.strategy == \"NA\" and 2 or 1\n    local newIndex, changed = GUI:Combo(\"##DSRWrothStrategy\", index, {\"JP Mana\", \"NA\"})\n    GUI:PopItemWidth()\n    if changed then\n        settings.strategy = newIndex == 2 and \"NA\" or \"JP Mana\"\n        FileSave(settingsPath, settings)\n    end\n    GUI:Separator()\n    GUI:Text(\"P1 Holiest Hallowing: casts I interrupt\")\n    local boxes = {{\"interrupt1\", \"1st (~72s)\"}, {\"interrupt2\", \"2nd (~90s)\"}, {\"interrupt3\", \"3rd (~109s)\"}}\n    for i, box in ipairs(boxes) do\n        local current = settings[box[1]] == true\n        local value = GUI:Checkbox(box[2] .. \"##DSRInterrupt\" .. i, current)\n        if value ~= nil and value ~= current then\n            settings[box[1]] = value == true\n            FileSave(settingsPath, settings)\n        end\n        if i < 3 then GUI:SameLine() end\n    end\n    GUI:Separator()\n    GUI:Text(\"P7 Exaflares\")\n    local exaOn = settings.exaArrow ~= false\n    local exaValue = GUI:Checkbox(\"Guide arrow to nearest safe spot##DSRExaArrow\", exaOn)\n    if exaValue ~= nil and exaValue ~= exaOn then\n        settings.exaArrow = exaValue == true\n        FileSave(settingsPath, settings)\n    end\n    GUI:Separator()\n    local cbOn = settings.callouts ~= false\n    local cbValue = GUI:Checkbox(\"Callouts##DSRCallMaster\", cbOn)\n    if cbValue ~= nil and cbValue ~= cbOn then\n        settings.callouts = cbValue == true\n        FileSave(settingsPath, settings)\n    end\n    GUI:SameLine()\n    local ttsOn = settings.calloutTTS == true\n    local ttsValue = GUI:Checkbox(\"TTS##DSRCallTTS\", ttsOn)\n    if ttsValue ~= nil and ttsValue ~= ttsOn then\n        settings.calloutTTS = ttsValue == true\n        FileSave(settingsPath, settings)\n    end\n    local calls = {{\"sanctityCall\", \"P2 Sanctity CW / CCW\"}, {\"dfgArrowCall\", \"P3 arrow reminder\"}}\n    for i, box in ipairs(calls) do\n        local current = settings[box[1]] ~= false\n        local value = GUI:Checkbox(box[2] .. \"##DSRCall\" .. i, current)\n        if value ~= nil and value ~= current then\n            settings[box[1]] = value == true\n            FileSave(settingsPath, settings)\n        end\n    end\nend\nGUI:End()\nself.used = true",
 							name = "DSR Options window",
 							uuid = "dd305a84-4a93-cedc-a1cb-18d8d612b620",
 							version = 2.1,
@@ -390,6 +390,70 @@ local tbl =
 			},
 		},
 	},
+	[64] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Callouts",
+				uuid = "dcdd5d51-4bf9-b127-af17-88c09e83de9d",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Copied from cactbot \"DSR Sanctity of the Ward Direction\": 4.7s after Sanctity of the Ward,\n-- Ser Janlenoux (3635) west of centre -> Clockwise, east -> Counterclockwise. Shown for 13s.\n-- (cactbot: assumes the DRK-position start; E/W two-movement strats reverse the call.)\nlocal jan\nfor _, e in pairs(TensorCore.entityList(\"contentid=3635\") or {}) do\n    if e.pos then jan = e break end\nend\nif not jan then return end\nlocal text\nif jan.pos.x < 100 then text = \"Clockwise\" elseif jan.pos.x > 100 then text = \"Counterclockwise\" end\nlocal tts = DSR_DRAWS_WROTH_SETTINGS ~= nil and DSR_DRAWS_WROTH_SETTINGS.calloutTTS == true\nif text then TensorCore.addAlertText(13000, text, 1.5, 2, tts) end\nself.used = true\n",
+							conditions = 
+							{
+								
+								{
+									"b37886da-ee03-794c-bf1f-dad7226f2b08",
+									true,
+								},
+							},
+							name = "Call CW / CCW",
+							uuid = "d60563e6-34e6-092d-a403-a1a7266381fb",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nreturn DSR_DRAWS_WROTH_SETTINGS.sanctityCall ~= false and DSR_DRAWS_WROTH_SETTINGS.callouts ~= false\n",
+							name = "Callout enabled (DSR Options)",
+							uuid = "b37886da-ee03-794c-bf1f-dad7226f2b08",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Callouts",
+				mechanicTime = 385.6,
+				name = "P2 CW/CCW Callout",
+				timeRange = true,
+				timelineIndex = 64,
+				timerEndOffset = 10,
+				timerStartOffset = 4.7,
+				uuid = "0258f6f2-2135-4ff8-a65b-747086de4ed3",
+				version = 2,
+			},
+		},
+	},
 	[70] = 
 	{
 		
@@ -516,7 +580,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- P2 Sanctity of the Ward pt.2 meteors (NAUR raidplan): the two Prey players (status 562) start on the\n-- N/S outer towers, run clockwise along the rim dropping 7 Holy Comets, then take the opposite N/S tower.\n-- Comets closer than ~5y link and wipe (BossmodReborn: HolyImpact), so my 7 drops are spread evenly in the\n-- gap before the other prey's first comet and stay >= 6y from it; own drops are never closer than 6y either.\n-- Timing from fight logs: Holy Comet cast ends 421.6; comet k is placed where I stand at ~421.9 + 1.42*(k-1)\n-- (each comet is snapshotted when the previous one explodes and appears ~0.5 s later).\n-- Triggered by Ser Noudenet's Holy Comet cast (25576).\nlocal PREY = 562\nlocal player = TensorCore.mGetPlayer()\nif player == nil or player.pos == nil or not TensorCore.hasBuff(player, PREY) then\n    self.used = true\n    return\nend\n\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal RIM_R, TOWER_R = 19.5, 19.5\nlocal FIRST_SNAP, GAP = 421.9, 1.42\nlocal SAFE = 6.0\nlocal MAX_STEP = math.rad(24.0)\nlocal TWO_PI = math.pi * 2.0\n\nlocal function angleOf(x, z) return math.atan2(x - CX, CZ - z) end -- 0 = N, clockwise\nlocal function rimX(a) return CX + RIM_R * math.sin(a) end\nlocal function rimZ(a) return CZ - RIM_R * math.cos(a) end\n\nlocal myA = angleOf(player.pos.x, player.pos.z)\nlocal partner\nlocal party = TensorCore.getEntityGroupList(\"Party\")\nif party ~= nil then\n    for _, e in pairs(party) do\n        if e ~= nil and e.id ~= player.id and e.pos ~= nil and TensorCore.hasBuff(e, PREY) then partner = e end\n    end\nend\n\nlocal safeA = 2.0 * math.asin(SAFE / (2.0 * RIM_R)) -- rim angle for SAFE yalms (~17.7 deg)\nlocal gap = math.pi\nlocal partnerA\nif partner ~= nil then\n    partnerA = angleOf(partner.pos.x, partner.pos.z)\n    gap = (partnerA - myA) % TWO_PI\nend\nlocal step = (gap - safeA) / 6.0\nif step > MAX_STEP then step = MAX_STEP end\nif step < safeA then step = safeA end -- cannot fit (should not happen from N/S); keep own drops apart\n\nlocal now = TensorReactions_CurrentTimer or 421.6\nlocal function ms(t)\n    local v = (t - now) * 1000.0\n    if v < 0.0 then v = 0.0 end\n    return v\nend\n\nlocal overlay = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal H = 0.05\nlocal spotAll = TensorCore.getStaticFlatDrawer(0x88FFFFFF, 1.5, 0, overlay)   -- white rings: upcoming drops\nspotAll:setHeightOffset(H)\nlocal spotNow = TensorCore.getStaticFlatDrawer(0xFF00FFFF, 3.0, 0, overlay)   -- yellow: drop here next\nspotNow:setHeightOffset(H)\nlocal danger = TensorCore.getStaticFlatDrawer(0xFF0000FF, 2.0, 0, overlay)    -- red: other prey's first comet\ndanger:setHeightOffset(H)\nlocal tower = TensorCore.getStaticFlatDrawer(0xFF00FF00, 3.0, 0, overlay)     -- green: my tower\ntower:setHeightOffset(H)\nlocal arrow = TensorCore.getCachedDrawer(0xFF0000FF, nil, 0xFF0000FF, 0xFFFFFFFF, 2)\n\nlocal function guideArrow(dur, delay, x1, z1, x2, z2)\n    local dx, dz = x2 - x1, z2 - z1\n    local dist = math.sqrt(dx * dx + dz * dz)\n    local scale = math.min(1.0, dist / 15.0)\n    local tipLen = math.max(2.0, 3.0 * scale)\n    if dist - tipLen <= 1.0 then return end\n    local heading = TensorCore.getHeadingToTarget2(x1, CY, z1, x2, CY, z2)\n    arrow:addTimedArrow(dur, x1, CY, z1, heading, dist - tipLen, math.max(0.5, scale), tipLen,\n        math.max(1.5, 3.0 * scale), delay, false, overlay)\nend\n\nlocal lastSnap = FIRST_SNAP + 6.0 * GAP\nlocal xs, zs = {}, {}\nfor k = 1, 7 do\n    local a = myA + (k - 1) * step\n    xs[k], zs[k] = rimX(a), rimZ(a)\n    local snap = FIRST_SNAP + (k - 1) * GAP\n    spotAll:addTimedCircle(ms(snap + 0.3), xs[k], CY, zs[k], 1.2, 0, false, true, overlay)\n    local from = (k == 1) and now or (snap - GAP)\n    spotNow:addTimedCircle(ms(snap + 0.3) - ms(from), xs[k], CY, zs[k], 1.6, ms(from), false, true, overlay)\nend\nfor k = 1, 6 do\n    local snap = FIRST_SNAP + (k - 1) * GAP\n    guideArrow(GAP * 1000.0, ms(snap), xs[k], zs[k], xs[k + 1], zs[k + 1])\nend\n\nif partnerA ~= nil then\n    danger:addTimedCircle(ms(lastSnap + 1.0), rimX(partnerA), CY, rimZ(partnerA), 5.0, 0, false, true, overlay)\nend\n\n-- Opposite N/S tower: started north -> south tower, started south -> north tower.\nlocal towerA = (math.cos(myA) > 0.0) and math.pi or 0.0\nlocal tx, tz = CX + TOWER_R * math.sin(towerA), CZ - TOWER_R * math.cos(towerA)\ntower:addTimedCircle(ms(lastSnap + 6.0), tx, CY, tz, 3.0, 0, false, true, overlay)\nguideArrow(5000.0, ms(lastSnap + 0.2), xs[7], zs[7], tx, tz)\n\nself.used = true\n",
+							actionLua = "-- P2 Sanctity of the Ward pt.2 meteors (NAUR raidplan): the two Prey players (status 562) start on the\n-- N/S outer towers, run clockwise along the rim dropping 7 Holy Comets, then take the opposite N/S tower.\n-- Comets closer than ~5y link and wipe (BossmodReborn: HolyImpact), so my 7 drops are spread evenly in the\n-- gap before the other prey's first comet and stay >= 6y from it; own drops are never closer than 6y either.\n-- Timing from fight logs: Holy Comet cast ends 421.6; comet k is placed where I stand at ~421.9 + 1.42*(k-1)\n-- (each comet is snapshotted when the previous one explodes and appears ~0.5 s later).\n-- Triggered by Ser Noudenet's Holy Comet cast (25576).\n-- Minimal draw: only the NEXT drop ring (outline), the other prey's comet (outline), my tower (outline)\n-- and one thin arrow to the tower after the last drop. Ground-warped, not overlay.\nlocal PREY = 562\nlocal player = TensorCore.mGetPlayer()\nif player == nil or player.pos == nil or not TensorCore.hasBuff(player, PREY) then\n    self.used = true\n    return\nend\n\nlocal CX, CY, CZ = 100.0, 0.0, 100.0\nlocal RIM_R, TOWER_R = 19.5, 19.5\nlocal FIRST_SNAP, GAP = 421.9, 1.42\nlocal SAFE = 6.0\nlocal MAX_STEP = math.rad(24.0)\nlocal TWO_PI = math.pi * 2.0\n\nlocal function angleOf(x, z) return math.atan2(x - CX, CZ - z) end -- 0 = N, clockwise\nlocal function rimX(a) return CX + RIM_R * math.sin(a) end\nlocal function rimZ(a) return CZ - RIM_R * math.cos(a) end\n\nlocal myA = angleOf(player.pos.x, player.pos.z)\nlocal partner\nlocal party = TensorCore.getEntityGroupList(\"Party\")\nif party ~= nil then\n    for _, e in pairs(party) do\n        if e ~= nil and e.id ~= player.id and e.pos ~= nil and TensorCore.hasBuff(e, PREY) then partner = e end\n    end\nend\n\nlocal safeA = 2.0 * math.asin(SAFE / (2.0 * RIM_R)) -- rim angle for SAFE yalms (~17.7 deg)\nlocal gap = math.pi\nlocal partnerA\nif partner ~= nil then\n    partnerA = angleOf(partner.pos.x, partner.pos.z)\n    gap = (partnerA - myA) % TWO_PI\nend\nlocal step = (gap - safeA) / 6.0\nif step > MAX_STEP then step = MAX_STEP end\nif step < safeA then step = safeA end\n\nlocal now = TensorReactions_CurrentTimer or 421.6\nlocal function ms(t)\n    local v = (t - now) * 1000.0\n    if v < 0.0 then v = 0.0 end\n    return v\nend\n\nlocal flags = Argus2.RenderFlags.FLAG_WARP_TERRAIN\n-- Outline-only drawers: faint fill, coloured outline (timed draws need a start colour).\nlocal spotNow = TensorCore.getCachedFlatDrawer(0x2000FFFF, nil, 0x2000FFFF, 0xFF00FFFF, 2.0, 0, flags) -- yellow: next drop\nlocal danger = TensorCore.getCachedFlatDrawer(0x100000FF, nil, 0x100000FF, 0xAA0000FF, 1.5, 0, flags)  -- red: other prey's comet\nlocal tower = TensorCore.getCachedFlatDrawer(0x2000FF00, nil, 0x2000FF00, 0xFF00FF00, 2.0, 0, flags)   -- green: my tower\nlocal arrow = TensorCore.getStaticDrawer(0xCC00FF00, 1, 0, flags)\n\nlocal lastSnap = FIRST_SNAP + 6.0 * GAP\nlocal lastX, lastZ\nfor k = 1, 7 do\n    local a = myA + (k - 1) * step\n    local x, z = rimX(a), rimZ(a)\n    local snap = FIRST_SNAP + (k - 1) * GAP\n    local from = (k == 1) and now or (snap - GAP)\n    spotNow:addTimedCircle(ms(snap + 0.3) - ms(from), x, CY, z, 1.2, ms(from), false, true, flags)\n    lastX, lastZ = x, z\nend\n\nif partnerA ~= nil then\n    danger:addTimedCircle(ms(lastSnap + 1.0), rimX(partnerA), CY, rimZ(partnerA), 5.0, 0, false, true, flags)\nend\n\n-- Opposite N/S tower: started north -> south tower, started south -> north tower.\nlocal towerA = (math.cos(myA) > 0.0) and math.pi or 0.0\nlocal tx, tz = CX + TOWER_R * math.sin(towerA), CZ - TOWER_R * math.cos(towerA)\nlocal towerFrom = lastSnap + 0.2\ntower:addTimedCircle(ms(lastSnap + 6.0) - ms(towerFrom), tx, CY, tz, 3.0, ms(towerFrom), false, true, flags)\nlocal dx, dz = tx - lastX, tz - lastZ\nlocal dist = math.sqrt(dx * dx + dz * dz)\nif dist > 4.0 then\n    local heading = TensorCore.getHeadingToTarget2(lastX, CY, lastZ, tx, CY, tz)\n    arrow:addTimedArrow(5000.0, lastX, CY, lastZ, heading, dist - 2.0, 0.4, 2.0, 1.2, ms(towerFrom), false, flags)\nend\n\nself.used = true\n",
 							conditions = 
 							{
 								
@@ -556,6 +620,69 @@ local tbl =
 				timerEndOffset = 2,
 				timerStartOffset = -2,
 				uuid = "a7f4c3ff-2f30-4635-91bf-4612bc932861",
+				version = 2,
+			},
+		},
+	},
+	[99] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Callouts",
+				uuid = "aee1e8c7-e295-acb4-96f3-594e191a41dc",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Copied from cactbot \"DSR Dive From Grace Dir You\" (alert, 5s), number shown plain (e.g. \"2 Up Arrow\"):\n-- Spineshatter (2756) -> \"N Up Arrow\", Elusive Jump (2757) -> \"N Down Arrow\",\n-- High Jump circle (2755) -> \"N Circle (with arrows)\" if anyone in my number has an arrow, else \"N All Circles\".\n-- N = my Dive from Grace number, from First/Second/Third in Line (3004/3005/3006).\nlocal NUM = {[3004] = 1, [3005] = 2, [3006] = 3}\nlocal function numOf(e)\n    for id, n in pairs(NUM) do if TensorCore.hasBuff(e, id) then return n end end\nend\nlocal function dirOf(e)\n    if TensorCore.hasBuff(e, 2756) then return \"up\" end\n    if TensorCore.hasBuff(e, 2757) then return \"down\" end\n    if TensorCore.hasBuff(e, 2755) then return \"circle\" end\nend\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal num, dir = numOf(p), dirOf(p)\nif not num or not dir then return end\nlocal text\nif dir == \"up\" then text = num .. \" Up Arrow\"\nelseif dir == \"down\" then text = num .. \" Down Arrow\"\nelse\n    local hasArrow = false\n    for _, e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n        if e.id ~= p.id and numOf(e) == num then\n            local d = dirOf(e)\n            if not d then return end -- wait until my number's debuffs are all out\n            if d ~= \"circle\" then hasArrow = true end\n        end\n    end\n    text = hasArrow and (num .. \" Circle (with arrows)\") or (num .. \" All Circles\")\nend\nlocal tts = DSR_DRAWS_WROTH_SETTINGS ~= nil and DSR_DRAWS_WROTH_SETTINGS.calloutTTS == true\nTensorCore.addAlertText(5000, text, 1.5, 2, tts)\nself.used = true\n",
+							conditions = 
+							{
+								
+								{
+									"53eee30b-58e9-aa44-8934-89f58b655878",
+									true,
+								},
+							},
+							name = "Call Arrow",
+							uuid = "7c2ee14b-16b3-9f43-8bb3-8d8fb0899d81",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local settingsPath = GetLuaModsPath() .. [[DSR_DRAWS_WrothSettings.lua]]\nif not DSR_DRAWS_WROTH_SETTINGS then\n    DSR_DRAWS_WROTH_SETTINGS = FileExists(settingsPath) and (FileLoad(settingsPath) or {}) or {}\nend\nreturn DSR_DRAWS_WROTH_SETTINGS.dfgArrowCall ~= false and DSR_DRAWS_WROTH_SETTINGS.callouts ~= false\n",
+							name = "Callout enabled (DSR Options)",
+							uuid = "53eee30b-58e9-aa44-8934-89f58b655878",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Callouts",
+				mechanicTime = 620.5,
+				name = "P3 : Arrow callout",
+				timeRange = true,
+				timelineIndex = 99,
+				timerEndOffset = 10,
+				uuid = "a307eb34-10ea-a627-b4c4-ae5fd350d127",
 				version = 2,
 			},
 		},
