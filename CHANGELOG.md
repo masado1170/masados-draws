@@ -6,6 +6,13 @@ DSR Draws:
 - New callouts: P2 Sanctity of the Ward "Clockwise" or "Counterclockwise" (from Ser Janlenoux's start side, same as cactbot), and P3 Dive from Grace "number + arrow" (e.g. "2 Down Arrow").
 - DSR Options: new **Callouts** box (on by default) and **TTS** box (off by default), plus one box per callout.
 
+TEA NAUR Draws:
+- Mitigation is now built in: NAUR DPS mits plus the full LPDU mit set (tanks, healers and DPS), picked with a new "Mitigation plan" box (NAUR / LPDU) in the TEA settings window.
+- Bard: auto-cleanse Throttle now works with the Requiem3 ACR and cleanses yourself first.
+
+TEA NAUR DPS Mitigation:
+- Stands down when the LPDU mitigation plan is selected.
+
 ## 2026-12-08
 
 TEA, UCOB and UWU NAUR Draws:
