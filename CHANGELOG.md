@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09
+
+DSR Draws:
+- New callouts: P2 Sanctity of the Ward "Clockwise" or "Counterclockwise" (from Ser Janlenoux's start side, same as cactbot), and P3 Dive from Grace "number + arrow" (e.g. "2 Down Arrow").
+- DSR Options: new **Callouts** box (on by default) and **TTS** box (off by default), plus one box per callout.
+
 ## 2026-12-08
 
 TEA, UCOB and UWU NAUR Draws:

@@ -10,7 +10,7 @@ My own TensorReactions timeline profiles: a full set of solver draws for The Ome
 | --- | --- | --- |
 | `TimelineReactions/Masado1170/TOP Draws.lua` | TOP (`top` 1.0.3) | Solver draws for every phase plus `[Mit]` DPS mitigation, with an in-game options window |
 | `TimelineReactions/Masado1170/New_Universal.lua` | TOP (`top` 1.0.3) | Combined profile that inherits Anyone's `store\anyone\top\universal` and `TOP Draws`; you need Anyone's universal profile for its parts to work |
-| `TimelineReactions/Masado1170/DSR Draws.lua` | DSR (`dsw` 1.0.5) | P2 Meteor guidance, P4 red chain, P6 Wroth Flames spots (NA or JP Mana) and Akh Morn puddle side, P7 exaflare safe spots and guide arrow, P1 interrupt picker |
+| `TimelineReactions/Masado1170/DSR Draws.lua` | DSR (`dsw` 1.0.5) | P2 Meteor guidance, P4 red chain, P6 Wroth Flames spots (NA or JP Mana) and Akh Morn puddle side, P7 exaflare safe spots and guide arrow, P1 interrupt picker, P2 Sanctity and P3 arrow callouts |
 | `TimelineReactions/Masado1170/TEA NAUR DPS Mitigation.lua` | TEA (`tea` 1.0.2) | 96 `[Mit]` DPS mitigation reactions from the NAUR TEA Mit+Heal sheet |
 | `TimelineReactions/Masado1170/TEA NAUR Draws.lua` | TEA (`tea` 1.0.2) | NAUR solver draws for every phase (untested, see below) |
 | `TimelineReactions/Masado1170/UCOB NAUR Draws.lua` | UCOB (`ucob` 1.0.3) | NAUR solver draws (untested, see below) |
@@ -48,11 +48,13 @@ Draws for a few Dragonsong's Reprise mechanics:
 | P6 Wroth Flames | Your spread or stack spot, a faint dot for every other spot and an arrow to yours; remembers the Akh Morn puddle side |
 | P1 | Optional Head Graze / Interject on Ser Adelphel's Holiest Hallowing casts you tick |
 | P7 | Exaflare safe area for each of the three sets, plus an arrow to the nearest spot that is safe for the next two waves and the in/out |
+| Callouts | P2 Sanctity of the Ward: "Clockwise" or "Counterclockwise" from where Ser Janlenoux starts. P3 Dive from Grace: your number and arrow, e.g. "2 Down Arrow" |
 
 **DSR Options window:** out of combat at the start of the pull, a small **DSR Options** window shows:
 - **P6 Wroth Flames layout:** **JP Mana** (default) or **NA**; NA is the same layout flipped. Spread priority comes from your Party Roster slot.
 - **P1 Holiest Hallowing:** tick the casts you interrupt (1st ~72s, 2nd ~90s, 3rd ~109s). All are off by default. Turn off your ACR's own auto-interrupt if you only want the ticked ones.
 - **P7 Exaflares:** turn the guide arrow on (default) or off.
+- **Callouts:** turns both callouts on (default) or off. **TTS** (off by default) also reads them aloud. Each callout has its own box below.
 
 Choices are saved to `LuaMods\DSR_DRAWS_WrothSettings.lua`.
 
