@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10
+
+UCOB NAUR Draws:
+- Party Roster: seats no longer reset when someone dies. The last full roster is kept until you change instance.
+- End of P1 and the P2-P3 intermission: the regroup arrow points to your D waymark. If D isn't placed, it points to the biggest stack of players.
+- P1 Liquid Hell: for the volley right after a double Hatch, the callout follows the puddles instead of assuming the farthest player is the target.
+- Alert text uses commas instead of long dashes, which could show as garbled characters.
+
 ## 2026-12-09
 
 DSR Draws:
