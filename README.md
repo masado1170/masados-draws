@@ -14,6 +14,7 @@ My own TensorReactions timeline profiles: a full set of solver draws for The Ome
 | `TimelineReactions/Masado1170/TEA NAUR Draws.lua` | TEA (`tea` 1.0.2) | NAUR solver draws for every phase (untested, see below) |
 | `TimelineReactions/Masado1170/UCOB NAUR Draws.lua` | UCOB (`ucob` 1.0.3) | NAUR solver draws (untested, see below) |
 | `TimelineReactions/Masado1170/UWU NAUR Draws.lua` | UWU (`uwu` 1.0.2) | NAUR solver draws for Garuda, Ifrit, Titan and Ultima (untested, see below) |
+| `GeneralReactions/Masado1170/Iconoclasm Draws.lua` | Eden's Verse: Iconoclasm (E7N, general profile) | Safe-area draw for the cloud lanes and portals, tankbuster circles and the Stygian Stake line |
 
 Each file is a live profile in TensorReactions' own save format.
 
@@ -73,6 +74,16 @@ What changed from the LPDU versions:
 
 The LPDU UWU profile also inherited Anyone's `store\anyone\uwu` modules. They are not included here, so inherit them from your own profile if you want them.
 
+### Iconoclasm Draws
+
+A **general** profile (not a timeline) for Eden's Verse: Iconoclasm (E7N, map 904). Its reactions only run in that map:
+- **Safe area:** green shows where to stand for the next wave of Light's/Dark's Course lanes and portal exits. With Astral or Umbral Effect, green is only the next lane of the colour you must be hit by. Green stays 1.5y back from every lane.
+- With **ArgusDraws+** enabled the green is a subtractive area; without it, the same area is built from 10x10 squares.
+- **Moogle blacklist:** while ArgusDraws+ is off, hides Moogle's own lane telegraphs in this map and gives them back when you leave.
+- **Tankbuster circles** and the **Stygian Stake** line.
+
+It does not need the Party Roster.
+
 ## Requirements
 
 - TensorReactions and TensorCore.
@@ -93,7 +104,7 @@ Updates replace files in the `Masado1170` folder. To customise a profile, copy i
 ### Manual install
 
 1. Close the game or reload TensorReactions, and keep a backup of your TensorReactions folder.
-2. Copy a file from `TimelineReactions/Masado1170` into `TensorReactions/TimelineReactions/Masado1170`.
+2. Copy a file from `TimelineReactions/Masado1170` into `TensorReactions/TimelineReactions/Masado1170`. For `Iconoclasm Draws`, copy it from `GeneralReactions/Masado1170` into `TensorReactions/GeneralReactions/Masado1170` and select it (or inherit it) as your general profile.
 3. Select it as the profile for that fight in TensorReactions.
 
 To add the reactions to a profile you already use, inherit this profile from yours instead of merging files. Manual copies do not auto-update.
