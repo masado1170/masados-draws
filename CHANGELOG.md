@@ -3,8 +3,8 @@
 ## 2026-12-13
 
 Iconoclasm Draws (new, general profile for Eden's Verse: Iconoclasm):
-- Safe-area draw for the cloud lanes and portal exits, aspect-aware (Astral/Umbral Effect), kept 1.5y back from lanes.
-- Subtractive draw with ArgusDraws+; 10x10 squares without it.
+- Safe-area draw for the cloud lanes and portal exits, aspect-aware (Astral/Umbral Effect).
+- Subtractive draw with ArgusDraws+ (kept 1.5y back from lanes); full 10x10 tiles without it.
 - Moogle lane telegraphs hidden in map 904 only while ArgusDraws+ is off.
 - Tankbuster circles and Stygian Stake line.
 

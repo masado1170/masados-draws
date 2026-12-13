@@ -77,8 +77,8 @@ The LPDU UWU profile also inherited Anyone's `store\anyone\uwu` modules. They ar
 ### Iconoclasm Draws
 
 A **general** profile (not a timeline) for Eden's Verse: Iconoclasm (E7N, map 904). Its reactions only run in that map:
-- **Safe area:** green shows where to stand for the next wave of Light's/Dark's Course lanes and portal exits. With Astral or Umbral Effect, green is only the next lane of the colour you must be hit by. Green stays 1.5y back from every lane.
-- With **ArgusDraws+** enabled the green is a subtractive area; without it, the same area is built from 10x10 squares.
+- **Safe area:** green shows where to stand for the next wave of Light's/Dark's Course lanes and portal exits. With Astral or Umbral Effect, green is only the next lane of the colour you must be hit by.
+- With **ArgusDraws+** enabled the green is a subtractive area; without it, the same area is built from full 10x10 tiles (keep a step in from a tile's edge next to a lane). With ArgusDraws+ the green stays 1.5y back from every lane.
 - **Moogle blacklist:** while ArgusDraws+ is off, hides Moogle's own lane telegraphs in this map and gives them back when you leave.
 - **Tankbuster circles** and the **Stygian Stake** line.
 
