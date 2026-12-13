@@ -82,7 +82,7 @@ A **general** profile (not a timeline) for Eden's Verse: Iconoclasm (E7N, map 90
 - **Moogle blacklist:** while ArgusDraws+ is off, hides Moogle's own lane telegraphs in this map and gives them back when you leave.
 - **Tankbuster circles** and the **Stygian Stake** line.
 
-It does not need the Party Roster.
+It does not need the Party Roster. It is meant to be inherited: add `Masado1170\E7N` as an inherited profile under your normal job profile, so your own general reactions keep running alongside it.
 
 ## Requirements
 
@@ -94,10 +94,15 @@ It does not need the Party Roster.
 
 ### Auto-updates with AnyoneCore (recommended)
 
-1. In game, open AnyoneCore and go to the Third Party screen.
-2. Add this repository's URL as a source (branch `main`).
-3. AnyoneCore copies the `TimelineReactions/Masado1170` and `GeneralReactions/Masado1170` folders into your TensorReactions folder and checks GitHub for new commits itself.
-4. In TensorReactions, select the profile for the fight, e.g. `Masado1170\TOP Draws`, `Masado1170\DSR Draws`, `Masado1170\TEA NAUR Draws`, `Masado1170\UCOB NAUR Draws` or `Masado1170\UWU NAUR Draws`. `Masado1170\E7N` is a general profile, so pick it in the general profile list (or inherit it), not as a timeline profile.
+1. In AnyoneCore, go to SYSTEM > Third Party, then the Sources tab.
+2. Add this repository's URL as a source (branch `main`):
+
+   ```
+   https://github.com/masado1170/masados-draws
+   ```
+
+3. AnyoneCore copies the `TimelineReactions/Masado1170` and `GeneralReactions/Masado1170` folders into your TensorReactions folder and checks GitHub for new commits itself. After adding the source or when a new version is out, press Update and then Reload in the Updater tab, otherwise new profiles don't show up in TensorReactions.
+4. In TensorReactions, select the profile for the fight, e.g. `Masado1170\TOP Draws`, `Masado1170\DSR Draws`, `Masado1170\TEA NAUR Draws`, `Masado1170\UCOB NAUR Draws` or `Masado1170\UWU NAUR Draws`. `Masado1170\E7N` is a general profile, so it is under Masado1170 in the **general** reactions, not the timeline ones.
 
 Updates replace files in the `Masado1170` folder. To customise a profile, copy it outside that folder first.
 
