@@ -14,7 +14,7 @@ My own TensorReactions timeline profiles: a full set of solver draws for The Ome
 | `TimelineReactions/Masado1170/TEA NAUR Draws.lua` | TEA (`tea` 1.0.2) | NAUR solver draws for every phase (untested, see below) |
 | `TimelineReactions/Masado1170/UCOB NAUR Draws.lua` | UCOB (`ucob` 1.0.3) | NAUR solver draws (untested, see below) |
 | `TimelineReactions/Masado1170/UWU NAUR Draws.lua` | UWU (`uwu` 1.0.2) | NAUR solver draws for Garuda, Ifrit, Titan and Ultima (untested, see below) |
-| `GeneralReactions/Masado1170/Iconoclasm Draws.lua` | Eden's Verse: Iconoclasm (E7N, general profile) | Safe-area draw for the cloud lanes and portals, tankbuster circles and the Stygian Stake line |
+| `GeneralReactions/Masado1170/E7N.lua` | Eden's Verse: Iconoclasm (E7N, general profile) | Safe-area draw for the cloud lanes and portals, tankbuster circles and the Stygian Stake line |
 
 Each file is a live profile in TensorReactions' own save format.
 
@@ -74,7 +74,7 @@ What changed from the LPDU versions:
 
 The LPDU UWU profile also inherited Anyone's `store\anyone\uwu` modules. They are not included here, so inherit them from your own profile if you want them.
 
-### Iconoclasm Draws
+### E7N
 
 A **general** profile (not a timeline) for Eden's Verse: Iconoclasm (E7N, map 904). Its reactions only run in that map:
 - **Safe area:** green shows where to stand for the next wave of Light's/Dark's Course lanes and portal exits. With Astral or Umbral Effect, green is only the next lane of the colour you must be hit by.
@@ -96,15 +96,15 @@ It does not need the Party Roster.
 
 1. In game, open AnyoneCore and go to the Third Party screen.
 2. Add this repository's URL as a source (branch `main`).
-3. AnyoneCore copies the `TimelineReactions/Masado1170` folder into your TensorReactions folder and checks GitHub for new commits itself.
-4. In TensorReactions, select the profile for the fight, e.g. `Masado1170\TOP Draws`, `Masado1170\DSR Draws`, `Masado1170\TEA NAUR Draws`, `Masado1170\UCOB NAUR Draws` or `Masado1170\UWU NAUR Draws`.
+3. AnyoneCore copies the `TimelineReactions/Masado1170` and `GeneralReactions/Masado1170` folders into your TensorReactions folder and checks GitHub for new commits itself.
+4. In TensorReactions, select the profile for the fight, e.g. `Masado1170\TOP Draws`, `Masado1170\DSR Draws`, `Masado1170\TEA NAUR Draws`, `Masado1170\UCOB NAUR Draws` or `Masado1170\UWU NAUR Draws`. `Masado1170\E7N` is a general profile, so pick it in the general profile list (or inherit it), not as a timeline profile.
 
 Updates replace files in the `Masado1170` folder. To customise a profile, copy it outside that folder first.
 
 ### Manual install
 
 1. Close the game or reload TensorReactions, and keep a backup of your TensorReactions folder.
-2. Copy a file from `TimelineReactions/Masado1170` into `TensorReactions/TimelineReactions/Masado1170`. For `Iconoclasm Draws`, copy it from `GeneralReactions/Masado1170` into `TensorReactions/GeneralReactions/Masado1170` and select it (or inherit it) as your general profile.
+2. Copy a file from `TimelineReactions/Masado1170` into `TensorReactions/TimelineReactions/Masado1170`. For `E7N`, copy it from `GeneralReactions/Masado1170` into `TensorReactions/GeneralReactions/Masado1170` and select it (or inherit it) as your general profile.
 3. Select it as the profile for that fight in TensorReactions.
 
 To add the reactions to a profile you already use, inherit this profile from yours instead of merging files. Manual copies do not auto-update.

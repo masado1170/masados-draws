@@ -2,7 +2,7 @@
 
 ## 2026-12-13
 
-Iconoclasm Draws (new, general profile for Eden's Verse: Iconoclasm):
+E7N (new, general profile for Eden's Verse: Iconoclasm; file `GeneralReactions/Masado1170/E7N.lua`):
 - Safe-area draw for the cloud lanes and portal exits, aspect-aware (Astral/Umbral Effect).
 - Subtractive draw with ArgusDraws+ (kept 1.5y back from lanes); full 10x10 tiles without it.
 - Moogle lane telegraphs hidden in map 904 only while ArgusDraws+ is off.
