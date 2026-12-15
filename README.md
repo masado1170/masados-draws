@@ -10,7 +10,7 @@ My own TensorReactions timeline profiles: a full set of solver draws for The Ome
 | --- | --- | --- |
 | `TimelineReactions/Masado1170/TOP Draws.lua` | TOP (`top` 1.0.3) | Solver draws for every phase plus `[Mit]` DPS mitigation, with an in-game options window |
 | `TimelineReactions/Masado1170/New_Universal.lua` | TOP (`top` 1.0.3) | Combined profile that inherits Anyone's `store\anyone\top\universal` and `TOP Draws`; you need Anyone's universal profile for its parts to work |
-| `TimelineReactions/Masado1170/DSR Draws.lua` | DSR (`dsw` 1.0.5) | P2 Meteor guidance, P4 red chain, P6 Wroth Flames spots (NA or JP Mana) and Akh Morn puddle side, P7 exaflare safe spots and step-by-step guide, P1 interrupt picker, P2 Sanctity and P3 arrow callouts |
+| `TimelineReactions/Masado1170/DSR Draws.lua` | DSR (`dsw` 1.0.5) | P2 Meteor guidance, P4 red chain, P6 Wroth Flames spots (NA or JP Mana) and Akh Morn puddle side, P7 exaflare safe spots and step-by-step guide, P1 interrupt picker and Hyperdimensional Slash lines, P2 Sanctity and P3 arrow callouts |
 | `TimelineReactions/Masado1170/TEA NAUR Draws.lua` | TEA (`tea` 1.0.2) | NAUR solver draws for every phase (untested, see below) |
 | `TimelineReactions/Masado1170/UCOB NAUR Draws.lua` | UCOB (`ucob` 1.0.3) | NAUR solver draws (untested, see below) |
 | `TimelineReactions/Masado1170/UWU NAUR Draws.lua` | UWU (`uwu` 1.0.2) | NAUR solver draws for Garuda, Ifrit, Titan and Ultima (untested, see below) |
@@ -47,6 +47,7 @@ Draws for a few Dragonsong's Reprise mechanics:
 | P4 | Red chain circles and a flash on the player who gets hit |
 | P6 Wroth Flames | Your spread or stack spot, a faint dot for every other spot and an arrow to yours; remembers the Akh Morn puddle side |
 | P1 | Optional Head Graze / Interject on Ser Adelphel's Holiest Hallowing casts you tick |
+| P1 Hyperdimensional Slash | A line through each marked player on both slashes: magenta for yours, red for everyone else's, with a white outline |
 | P7 | Exaflare safe area for each of the three sets, plus a step-by-step guide placed from Thordan's facing: wait, step in, out, then back in. Solid yellow circle and arrow = go here now; thin white ring = next spot |
 | Callouts | P2 Sanctity of the Ward: "Clockwise" or "Counterclockwise" from where Ser Janlenoux starts. P3 Dive from Grace: your number and arrow, e.g. "2 Down Arrow" |
 

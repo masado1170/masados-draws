@@ -55,6 +55,73 @@ local tbl =
 			},
 		},
 	}, 
+	[10] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "0fd8e3f6-cce8-34b2-8e3e-7d29c369ebb9",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Hyperdimensional Slash (25303): game data = 70y long x 8y wide line from the arena centre\n-- through each marked player. The line follows the player and snapshots ~6.2s after the marker.\n-- Happens twice (Slash 1 and Slash 2), so this reaction has Loop on.\nlocal target = eventArgs.entityID\nlocal p = TensorCore.mGetPlayer()\nlocal isMe = p ~= nil and p.id == target\nlocal fill = isMe and 0x50FF00FF or 0x500000FF     -- magenta = my line, red = others\nlocal outline = 0xFFFFFFFF                         -- white outline on every line\n-- gradient off: min opacity must be 1, otherwise the whole fill is drawn at 15%\nArgus2.addTimedRectFilled(6200, 100, 0, 100, 70, 8, 0, fill, fill, nil, 0, nil, target, true,\n    outline, 3.0, 0, 1, 0, false, false, 0, false, Argus2.RenderFlags.FLAG_WARP_TERRAIN)\nself.used = true\n",
+							conditions = 
+							{
+								
+								{
+									"f00431f7-42f3-9c5f-99f5-c0edde47c985",
+									true,
+								},
+							},
+							name = "Draw 70x8 line",
+							uuid = "abc353ac-b7aa-2abb-bbbf-853ce39300b8",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventMarkerID = 234,
+							name = "Marker 234",
+							uuid = "f00431f7-42f3-9c5f-99f5-c0edde47c985",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 4,
+				loop = true,
+				mechanicTime = 44.8,
+				name = "[Draw] P1 Hyperdimensional Slash lines",
+				timeRange = true,
+				timelineIndex = 10,
+				timerEndOffset = 3,
+				timerStartOffset = -10,
+				uuid = "9648f49b-3570-fb9a-a987-b57b0a924380",
+				version = 2,
+			},
+		},
+	},
 	[14] = 
 	{
 		

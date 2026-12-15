@@ -6,6 +6,7 @@ DSR Draws:
 - P7 exaflares: new step-by-step guide ("My steps"), placed from Thordan's facing. Wait beside him, step in behind him, go out, then come back in, with on-screen text at each step. If a step's spot would be hit, it points to the nearest safe spot instead.
 - The guide is now yellow so it stands out on the green safe area. The next spot is a thin white ring.
 - DSR Options, P7 Exaflares: new **Guide** choice (My steps / Nearest safe spot) and **Start side** choice (West / East / Both).
+- P1 Hyperdimensional Slash: new line through each marked player, on both slashes. Yours is magenta, everyone else's is red, all with a white outline.
 
 ## 2026-12-13
 
