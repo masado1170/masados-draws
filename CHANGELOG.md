@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15
+
+DSR Draws:
+- P7 exaflares: new step-by-step guide ("My steps"), placed from Thordan's facing. Wait beside him, step in behind him, go out, then come back in, with on-screen text at each step. If a step's spot would be hit, it points to the nearest safe spot instead.
+- The guide is now yellow so it stands out on the green safe area. The next spot is a thin white ring.
+- DSR Options, P7 Exaflares: new **Guide** choice (My steps / Nearest safe spot) and **Start side** choice (West / East / Both).
+
 ## 2026-12-13
 
 E7N (new, general profile for Eden's Verse: Iconoclasm; file `GeneralReactions/Masado1170/E7N.lua`):
