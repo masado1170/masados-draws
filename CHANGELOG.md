@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16
+
+UCOB NAUR Draws:
+- P1 Liquid Hell: fixed the callout naming the wrong player. It now goes to whoever the first puddle lands on, for every P1 volley.
+
 ## 2026-12-15
 
 DSR Draws:
